@@ -14,13 +14,9 @@ From then on, the charter is yours. You can keep it in step with the kernel, or 
 
 The kernel is a small set of markdown documents. It contains no code.
 
-An agent reads the kernel and builds the factory from nothing. At first, the agent does each job by hand, as the documents describe. Then the factory replaces its manual steps with code, one step at a time. When the factory runs, it maintains itself and your other projects.
-
-The kernel is an experiment. We change it as we learn which principles and defaults make a healthy factory.
+An agent reads the kernel and builds the factory. It starts with the agent setup that you already have: one agent in one session, or your own tools and workers. Over time, the factory takes over that work, one step at a time, and replaces agent steps with code. When the factory runs, it maintains itself and your other projects.
 
 ## How to use it
-
-> **Status:** early design. The kernel is not complete, and a bootstrap does not work yet. See the [issues](https://github.com/hamishmorgan/fab-kernel/issues).
 
 Start a coding agent in an empty directory, and give it this prompt:
 
@@ -32,7 +28,7 @@ Read that file first and follow it.
 
 `KERNEL.md` tells the agent everything else. When the agent needs a decision from you, it stops and asks.
 
-The repository is private at the moment, so the agent must have access to it through your git credentials.
+The agent needs read access to this repository.
 
 ## Key concepts
 
@@ -41,9 +37,8 @@ This is a summary. The kernel itself is the authority.
 - **Recommendations, defaults, and questions.** The kernel contains three kinds of guidance. A recommendation is a principle that we think is important, with the reason. A default is a reasonable starting value. A question has no good answer without your context, so the factory asks you. You can change all of them.
 - **Charter.** Each fab has a charter: its principles and decisions. Bootstrap makes the first charter from the kernel and your answers. The charter is the main source of trust in a fab.
 - **Trust levels.** Not all parts of a fab have the same level of trust. A change to a part needs approval that matches its level. The charter and the files that protect it are protected paths, at the highest level. Bootstrap helps you protect them.
-- **Self-building.** Each component starts as a manual procedure that an agent follows (L0). Then it becomes a simple script (L1). Then it becomes a full implementation (L2).
-- **Gates and risk.** Each change goes through gates: tests, lint, reviews, and more. A risk estimate decides if the change merges automatically or if a human must look at it. Your charter sets how much risk can merge without you.
-- **Friction.** Agents do not work around a gate. They report the problem. Changes that make a gate less strict are welcome when the evidence supports them.
+- **Self-building.** Each job starts with your existing agent setup (L0). Then it becomes a simple script (L1). Then it becomes a full component (L2).
+- **Deliberate friction.** A factory works by friction in the right places. Each gate adds friction to a change: tests, lint, reviews, and more. A risk estimate decides where friction is worth its cost. A low-risk change merges automatically, and a high-risk change waits for a human. Your charter sets how much risk can merge without you. Friction in the wrong place makes agents work around it. So agents report it instead, and the charter changes.
 - **Kernel tracking.** A fab can track the kernel. When the kernel changes, the fab proposes matching changes to its charter, and you accept or reject each one. A fab can also stop tracking the kernel.
 - **One fab, many projects.** One fab can serve many projects. The fab is its own first project.
 

@@ -6,7 +6,7 @@ This document tells you how work on the kernel is done. It applies to humans and
 
 The kernel is a set of recommendations, defaults, and questions. It is our best current attempt to bootstrap a factory in a healthy state. It has no authority over a fab. Each fab has its own charter, and the owner of the fab decides what goes in it.
 
-So the work in this repository is an experiment: we find out which principles and defaults make a healthy starting point, and we change them when we learn more.
+We change the guidance when evidence shows a better starting point.
 
 ### Kinds of guidance
 
@@ -64,7 +64,7 @@ Fabs that track the kernel follow `main`. Kernel development occurs on branches.
 
 ## Issues
 
-Trial results, friction reports, and discussion stay in issues. They never go into files.
+Trial results, friction reports, decisions, plans, and discussion stay in issues. They never go into files. Closed `decision` issues are the decision log.
 
 | Label | Use |
 |---|---|
@@ -87,8 +87,13 @@ Trial results, friction reports, and discussion stay in issues. They never go in
 
 ## Conventions
 
-- `main` contains only current truth. History is in git.
-- Do not add changelogs, `old/` directories, or "superseded" documents. Delete text that is no longer true.
+- **Evergreen.** Each file states the permanent truth, as far as we can tell: how things are and will be. This applies to documents, code, and code comments. There are no exceptions.
+  - Write in the present tense.
+  - Do not write status notes, dates, or words such as "currently", "for now", "new", "planned", or "not yet".
+  - Do not add TODO comments, changelogs, decision logs, ADRs, `old/` directories, or "superseded" documents.
+  - When text is no longer true, correct it or delete it. History is in git.
+  - Records that belong to a time go in issues: decisions, plans, status, trial results. When the files describe something that does not work yet, an issue records the gap.
+- In the kernel, each recommendation states its reason next to it, in the present tense.
 - In `kernel/`, use markdown. For structured data, use markdown with frontmatter.
 - Write in the style of ASD-STE100 Simplified Technical English: short sentences, active voice, and one term for one concept.
 
