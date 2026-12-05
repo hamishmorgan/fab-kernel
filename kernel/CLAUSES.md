@@ -20,16 +20,16 @@ A charter is a directory:
 
 ```text
 charter/
-├── CHARTER.md        the areas, in order
+├── README.md         the areas, in order
 └── <area>/
-    ├── AREA.md       what the area covers, and its clauses, in order
+    ├── README.md     what the area covers, and its clauses, in order
     └── <clause>.md   one clause
 ```
 
 - **One clause in each file.** Each clause then has its own history, its own change proposals, and its own trust level. Also, agents that change different clauses at the same time do not conflict.
 - **The identity of a clause is its path in the charter,** without the extension, for example `trust/levels`. The identity links a fab clause to the kernel clause that it came from. So do not rename or move a clause file. To replace a clause, delete it and add a new clause.
-- **Order.** `CHARTER.md` lists the areas, and each `AREA.md` lists its clauses, broadest and most important first. Bootstrap asks the questions of open clauses in this order.
-- **Names.** File and directory names are lowercase words, separated by hyphens.
+- **Order.** The `README.md` of the charter lists the areas, and the `README.md` of each area lists its clauses, broadest and most important first. Bootstrap asks the questions of open clauses in this order.
+- **Names.** File and directory names are lowercase words, separated by hyphens. The exception is `README.md`.
 
 ## Clause file
 
@@ -114,7 +114,7 @@ A default or recommended clause has the same form as the fab clause above, witho
 
 ## Kernel tracking
 
-A fab that tracks the kernel records the last kernel commit that it compared its charter with. It records the commit in the `kernel` field in the frontmatter of its `CHARTER.md`.
+A fab that tracks the kernel records the last kernel commit that it compared its charter with. It records the commit in the `kernel` field in the frontmatter of the `README.md` of its charter.
 
 When the kernel changes, the fab compares the kernel charter at `kernel` with the kernel charter at the new commit. For each clause that changed, it makes one proposal:
 
