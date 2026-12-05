@@ -34,7 +34,7 @@ Only `kernel/` is part of the kernel.
 - Name no specific tool, agent harness, or service. A fab discovers what is available, and the owner chooses.
 - Use markdown only, with frontmatter for structured data.
 - Put no agent instruction file, such as `AGENTS.md` or `CLAUDE.md`, in `kernel/`. Bootstrap copies `kernel/` into each fab, and some agent harnesses load such files automatically.
-- A bootstrap starts from one prompt that contains the URL of `kernel/KERNEL.md`. So `KERNEL.md` tells the agent how to get the kernel, which commit to record, and to ignore everything outside `kernel/`.
+- A bootstrap starts from one prompt that contains the URL of `kernel/KERNEL.md`. So `KERNEL.md` tells the agent to get only the `kernel/` directory, and to record its version. A fab never has the other files of this repository.
 - Fabs that track the kernel read only `kernel/`.
 
 ## Conventions
