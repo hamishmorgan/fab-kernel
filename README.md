@@ -73,6 +73,7 @@ Trial results, friction reports, and discussion stay in issues. They never go in
 
 | Label | Use |
 |---|---|
+| `kernel` | Work on the contents of `kernel/`. |
 | `trial` | Report from a trial bootstrap. Include the kernel commit, the last milestone reached, each block, each spec that the agent misread, and usage. |
 | `friction` | A gate or rule blocked a solution that seemed better. Include the gate, the blocked solution, the reason, and what was done instead. |
 | `spec-gap` | Part of the kernel is unclear, contradictory, or incomplete. |
