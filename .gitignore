@@ -3,3 +3,6 @@
 
 # direnv cache
 .direnv/
+
+# Local secrets, for example the agent token for trials
+.env

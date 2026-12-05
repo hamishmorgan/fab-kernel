@@ -17,7 +17,7 @@
     {
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShellNoCC {
-          packages = [
+          packages = pkgs.lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.bubblewrap ++ [
             pkgs.lychee
             pkgs.markdownlint-cli2
             pkgs.shellcheck
