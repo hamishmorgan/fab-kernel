@@ -1,6 +1,6 @@
 # fab-kernel
 
-A starting point for **fab**: a software factory that builds itself.
+The kernel for **fab**, a software factory that builds itself. The kernel is the starting point for each new fab.
 
 ## Why
 

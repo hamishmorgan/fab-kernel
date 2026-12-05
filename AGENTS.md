@@ -7,7 +7,7 @@ These instructions are for agents that help to develop the fab kernel.
 ## Before you start
 
 1. Read [`README.md`](README.md) for the purpose of the project and its key concepts.
-2. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for what we develop here, clauses, the layout, workflow, labels, review rules, conventions, and terms. Obey all of it.
+2. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for what we develop here, clauses, the layout, conventions, workflow, labels, review rules, and terms. Obey all of it.
 
 This file adds rules and context for agents. It does not repeat the other documents.
 
@@ -17,40 +17,9 @@ Each principle and each known problem below is a statement that a reviewer can c
 
 A directory can have its own `AGENTS.md` with rules that apply only to that directory. Keep each rule at the highest directory where it applies, and do not repeat it lower down. Exception: never put an `AGENTS.md`, `CLAUDE.md`, or other agent-harness instruction file in `kernel/`. Bootstrap copies `kernel/` into each new fab. Some harnesses load such files automatically, so the bootstrap agent would get the rules for kernel development. `kernel/KERNEL.md` is the only entry point to the kernel.
 
-## Principles
-
-1. **Evergreen.** The change obeys the evergreen convention in `CONTRIBUTING.md`. Each file states the permanent truth as far as we can tell. Records that belong to a time go in issues.
-2. **Owner autonomy.** The kernel has no authority over a fab. The change does not stop an owner from changing any part of their fab, or from leaving the kernel. Where the kernel thinks a choice is unwise, it explains the risk. It does not prevent the choice.
-3. **Weakest sufficient strength.** Each clause has the weakest strength that fits: open before default, default before recommended. Each clause states its reason.
-4. **Precise language.** A charter is a contract between the owner and the fab. Each clause says exactly one thing, and each term means exactly one thing. Prefer a narrow, exact clause to a broad, vague one.
-5. **Portable kernel.** Nothing in `kernel/` names a specific tool, agent harness, or service.
-6. **One authority for each concept.** The kernel defines its concepts. The README only summarises them. When a concept in the kernel changes, the summary in the README changes in the same pull request.
-7. **One term for each concept.** The change uses the terms in `CONTRIBUTING.md`. A new term is added to the table in the same pull request.
-8. **One job for each component.** Each component has one job and a stated list of non-goals.
-9. **Simplified Technical English.** Documents, commit messages, issues, and pull requests use short sentences, active voice, and consistent terms.
-10. **Owner merges.** Agents never push to `main` and never merge. When a decision belongs to the owner of this repository, an agent opens a `decision` issue and continues with other work.
-
-## Known problems
-
-A reviewer checks that a change contains none of these:
-
-- A status note, date, or word that belongs to a time, such as "currently", "for now", "new", "planned", or "not yet".
-- A TODO comment, changelog entry, decision record, or other history in a file.
-- A trial result, friction report, or plan in a file instead of an issue.
-- A personal preference written as a recommended clause.
-- A clause without its reason.
-- A clause that says more than one thing, or that uses a term loosely.
-- Guidance that stops an owner from changing their fab.
-- A specific tool, harness, or service named in `kernel/`.
-- A detailed definition in the README instead of in the kernel.
-- A new term for a concept that already has a term.
-- A component that does more than one job.
-- An agent-harness instruction file in `kernel/`.
-- Rationale that exists only in a commit message.
-
 ## Context
 
-This section gives background for decisions that the principles do not settle.
+This section gives the background for the principles below. Use it also for decisions that the principles do not settle.
 
 ### Why the kernel has no authority
 
@@ -76,3 +45,36 @@ The owner of this repository has strong preferences. They are **choices for the 
 
 - The kernel works in environments that nobody can predict, with any agent harness.
 - Model providers restrict how their subscriptions are used. They forbid the use of subscription credentials outside their official tools. So the kernel does not depend on any one provider or tool.
+
+## Principles
+
+1. **Owner autonomy.** The kernel has no authority over a fab. The change does not stop an owner from changing any part of their fab, or from leaving the kernel. Where the kernel thinks a choice is unwise, it explains the risk. It does not prevent the choice.
+2. **Weakest sufficient strength.** Each clause has the weakest strength that fits: open before default, default before recommended. Each clause states its reason.
+3. **Portable kernel.** Nothing in `kernel/` names a specific tool, agent harness, or service.
+4. **Evergreen.** The change obeys the evergreen convention in `CONTRIBUTING.md`. Each file states the permanent truth as far as we can tell. Records that belong to a time go in issues.
+5. **Precise language.** A charter is a contract between the owner and the fab. Each clause says exactly one thing, and each term means exactly one thing. Prefer a narrow, exact clause to a broad, vague one.
+6. **Broad concepts first, and define before use.** This applies to every document, section, list, and table, and to code. Put the broadest and most important concepts first, and narrower concepts after the concepts that they depend on. Each concept refers only to concepts that the reader already knows. A short, plain introduction at the first use is sufficient, and the full definition can come later. A reference section, such as a table of terms, can be at the end of a document, but its entries obey the same order.
+7. **One term for each concept.** The change uses the terms in `CONTRIBUTING.md`. A new term is added to the table in the same pull request.
+8. **One authority for each concept.** The kernel defines its concepts. The README only summarises them. When a concept in the kernel changes, the summary in the README changes in the same pull request.
+9. **One job for each component.** Each component has one job and a stated list of non-goals.
+10. **Simplified Technical English.** Documents, commit messages, issues, and pull requests use short sentences, active voice, and consistent terms.
+11. **Owner merges.** Agents never push to `main` and never merge. When a decision belongs to the owner of this repository, an agent opens a `decision` issue and continues with other work.
+
+## Known problems
+
+A reviewer checks that a change contains none of these:
+
+- A status note, date, or word that belongs to a time, such as "currently", "for now", "new", "planned", or "not yet".
+- A TODO comment, changelog entry, decision record, or other history in a file.
+- A trial result, friction report, or plan in a file instead of an issue.
+- A personal preference written as a recommended clause.
+- A clause without its reason.
+- A clause that says more than one thing, or that uses a term loosely.
+- Guidance that stops an owner from changing their fab.
+- A specific tool, harness, or service named in `kernel/`.
+- A detailed definition in the README instead of in the kernel.
+- A new term for a concept that already has a term, or one term used for two concepts.
+- A concept that is used before the reader knows it, or a narrow concept before the broad concept that it depends on.
+- A component that does more than one job.
+- An agent-harness instruction file in `kernel/`.
+- Rationale that exists only in a commit message.
