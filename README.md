@@ -39,8 +39,6 @@ The kernel must not name specific tools, agent harnesses, or services. A fab dis
 | `.github/` | Issue templates and repository configuration. | GitHub-specific. |
 | `README.md` | This charter. | Applies to work on the kernel, not to fabs. |
 | `AGENTS.md` | Instructions for agents that help to develop the kernel. | Applies to work on the kernel, not to fabs. |
-| `CLAUDE.md` | Imports `AGENTS.md` for one agent harness. | Contains nothing else. |
-
 Fabs track changes in `kernel/` only. A change outside `kernel/` never causes work in a fab.
 
 To give the kernel to an agent, give it the `kernel/` directory only. Do not give it the full repository. Otherwise the agent can mistake this charter or the tools for rules that apply to it.
