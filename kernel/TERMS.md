@@ -1,0 +1,24 @@
+# Terms
+
+The kernel uses these terms, with these meanings only. The most important terms come first.
+
+| Term | Meaning |
+| --- | --- |
+| fab | A software factory: agents that build and maintain software projects. |
+| owner | The person who owns a fab and makes its decisions. |
+| project | A codebase that a fab builds and maintains. The fab is one of its own projects. |
+| kernel | The documents that each fab starts from: a first charter, and the procedures that build and update a fab. |
+| bootstrap | The procedure that builds a new fab from the kernel. |
+| charter | The principles and decisions of one fab. It lives in the fab, the owner controls it, and it is the main source of trust in the fab. |
+| clause | The smallest unit of a charter: one principle or one decision. [`CLAUSES.md`](CLAUSES.md) defines the format. |
+| strength | How strongly the kernel recommends a clause: open, default, or recommended. |
+| area | A group of related clauses: one directory in a charter. |
+| indicator | A concrete signal that usually agrees with the value of a clause. It is evidence only. |
+| friction | The cost that a check or an approval adds to a change. |
+| gate | A check that a change must pass, for example tests, lint, or a review. |
+| friction report | A record of friction that blocked a solution that seemed better. |
+| trust level | How much approval a change to a part of a fab needs. |
+| protected path | A part of a fab at the highest trust level, for example the charter. |
+| kernel tracking | A fab's option to receive kernel changes as proposals for its charter. |
+| component | A part of a fab that does one job. |
+| agent harness | The program that runs an agent and gives it tools. |
