@@ -47,6 +47,7 @@ Only `kernel/` is part of the kernel.
 - **Broad first, and define before use.** In every document, section, list, and table, and in code, put the broadest and most important concepts first. Refer only to concepts that the reader already knows. A plain introduction at first use is sufficient. A table of terms can be at the end of a document, and its rows also go broad first.
 - **One term for each concept, and one concept for each term.** Use the terms in [`kernel/TERMS.md`](kernel/TERMS.md) and in [Terms](#terms). Add a term in the pull request that first uses it.
 - **A `README.md` in each directory where a reader can ask "what is all this?".** It says what the directory contains. Instructions and other subjects go in other files.
+- **Do not record what a reader can find again by looking**, for example which tools are installed. Such a record becomes wrong when the facts change, and nothing tells the reader.
 - **Small files with one subject each.** When several agents change the same tree at the same time, small files rarely conflict, and a long shared file conflicts often.
 - **Simplified Technical English.** Use short sentences and the active voice.
 
