@@ -12,6 +12,8 @@
 #                          If it is not set, the script reads it from .env in the repository root.
 #   FAB_TRIAL_AGENT        the agent command. It gets the prompt as its last argument.
 #   FAB_TRIAL_TIMEOUT      the time limit for the agent, as for timeout(1). The default is 30m.
+#   FAB_TRIAL_MODEL        the model, so that trials can be compared. Clean trials use claude-sonnet-5-5
+#                          if it is not set. Trials as the owner use the owner's model if it is not set.
 #   FAB_TRIAL_DIR          the directory for trials. The default is ~/.cache/fab-trials.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 1
@@ -86,7 +88,11 @@ If you need a decision that the answers do not give, stop, and say which decisio
 
 # The agent runs without permission prompts, because nobody is present to answer them.
 default_agent="claude -p --output-format stream-json --verbose --permission-mode bypassPermissions"
-((clean)) && default_agent+=" --strict-mcp-config"
+if ((clean)); then
+  default_agent+=" --strict-mcp-config --model ${FAB_TRIAL_MODEL:-claude-sonnet-5-5}"
+elif [[ -n "${FAB_TRIAL_MODEL:-}" ]]; then
+  default_agent+=" --model $FAB_TRIAL_MODEL"
+fi
 read -r -a agent <<< "${FAB_TRIAL_AGENT:-$default_agent}"
 
 if ((clean)); then

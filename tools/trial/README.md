@@ -19,6 +19,8 @@ A clean trial needs an agent token. Make it once with `claude setup-token`. Then
 FAB_TRIAL_OAUTH_TOKEN=<the token>
 ```
 
+Clean trials use one fixed model, so that trials can be compared. `FAB_TRIAL_MODEL` chooses another one.
+
 To test the kernel with the setup of the current user instead, use `--as-owner`.
 
 The agent runs without permission prompts, as the current user. Run trials only on a machine where that is acceptable.
