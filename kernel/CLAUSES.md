@@ -1,0 +1,131 @@
+# Clauses
+
+A charter is made of clauses. A clause is the smallest unit of a charter: one principle or one decision. This document defines the clause format. The kernel and each fab use the same format.
+
+## Strengths
+
+Each kernel clause has a strength. The strength tells how strongly the kernel recommends the clause. The strengths, weakest first:
+
+| Strength | Meaning | Effect in a fab |
+| --- | --- | --- |
+| Open | A good value depends on the owner's context. | Bootstrap asks the owner the question of the clause. |
+| Default | A reasonable value exists, but no strong reason prefers it. | Bootstrap copies the clause. |
+| Recommended | A strong reason that applies to most owners supports the value. | Bootstrap copies the clause. Before the owner changes it, the fab shows the reason. |
+
+An open clause never suggests an answer. A suggestion is a hidden default, and it biases the owner. If the kernel has a good answer, the clause is a default clause.
+
+## Files
+
+A charter is a directory:
+
+```text
+charter/
+├── CHARTER.md        the areas, in order
+└── <area>/
+    ├── AREA.md       what the area covers, and its clauses, in order
+    └── <clause>.md   one clause
+```
+
+- **One clause in each file.** Each clause then has its own history, its own change proposals, and its own trust level. Also, agents that change different clauses at the same time do not conflict.
+- **The identity of a clause is its path in the charter,** without the extension, for example `trust/levels`. The identity links a fab clause to the kernel clause that it came from. So do not rename or move a clause file. To replace a clause, delete it and add a new clause.
+- **Order.** `CHARTER.md` lists the areas, and each `AREA.md` lists its clauses, broadest and most important first. Bootstrap asks the questions of open clauses in this order.
+- **Names.** File and directory names are lowercase words, separated by hyphens.
+
+## Clause file
+
+A clause file has frontmatter and a body.
+
+### Frontmatter
+
+| Field | Use | Value |
+| --- | --- | --- |
+| `strength` | In each clause that came from the kernel | `open`, `default`, or `recommended` |
+| `source` | In a fab, in each clause that came from the kernel | The kernel commit that the clause is based on |
+
+A clause that the owner adds to a fab has neither field.
+
+### Body
+
+The body has these sections, in this order:
+
+| Section | Use | Content |
+| --- | --- | --- |
+| `# <topic>` | Always | The topic of the clause, as the title. |
+| `## Question` | Open clauses | The question that the owner answers. |
+| `## Factors` | Open clauses, optional | What the owner considers when they answer. State each factor neutrally. Do not suggest an answer, and do not choose or order the factors to favour one. |
+| `## Value` | Always, except in an open clause in the kernel | What the clause states. The value is precise, but it can be abstract. |
+| `## Reason` | Always | Why the value is correct. In an open clause in the kernel: why no good value exists without the owner's context. In a fab, the owner can replace the reason with their own. |
+| `## Indicators` | Optional | Concrete signals that usually agree with the value. Gates check indicators, and reviewers apply the value. When an indicator and the value disagree, the value wins, and the gate needs a fix. |
+
+### Templates
+
+The templates use placeholders, not real values, so that they do not suggest an answer.
+
+An open clause in the kernel:
+
+```markdown
+---
+strength: open
+---
+
+# <topic>
+
+## Question
+
+<the question that the owner answers>
+
+## Factors
+
+- <a factor>
+
+## Reason
+
+<why no good value exists without the owner's context>
+```
+
+The same clause in a fab, after the owner answers:
+
+```markdown
+---
+strength: open
+source: <kernel commit>
+---
+
+# <topic>
+
+## Question
+
+<the question that the owner answers>
+
+## Factors
+
+- <a factor>
+
+## Value
+
+<the owner's answer>
+
+## Reason
+
+<the owner's reason>
+```
+
+A default or recommended clause has the same form as the fab clause above, without `## Question` and `## Factors`. In the kernel, it also has no `source`.
+
+## Kernel tracking
+
+A fab that tracks the kernel records the last kernel commit that it compared its charter with. It records the commit in the `kernel` field in the frontmatter of its `CHARTER.md`.
+
+When the kernel changes, the fab compares the kernel charter at `kernel` with the kernel charter at the new commit. For each clause that changed, it makes one proposal:
+
+| Kernel change | Clause in the fab | Proposal |
+| --- | --- | --- |
+| Clause added | Not applicable | Add the clause. For an open clause, ask its question. |
+| Clause changed | Not changed by the owner | Replace the clause. |
+| Clause changed | Changed by the owner | Show the kernel change next to the owner's version. |
+| Clause deleted | Present | Delete the clause. |
+| Clause changed or deleted | Deleted by the owner | No proposal. |
+
+Then the fab sets `kernel` to the new commit, so that it does not make the same proposals again. Each proposal stays open until the owner accepts or rejects it. When the owner accepts a proposal, the fab sets the `source` of the clause to the new commit.
+
+The owner changed a clause if a section that came from the kernel differs from the kernel clause at `source`. In an open clause, the `Value` and `Reason` sections are the owner's, so they do not count.
