@@ -23,7 +23,7 @@ You need these four capabilities. If one is missing, stop, and tell the owner wh
 
 The kernel is the `kernel/` directory of the repository that contains this file. Get only that directory.
 
-Record which version of the kernel you got, so that you can get the same files again.
+Record which version of the kernel you got. Keep your copy of the kernel outside the fab, and delete it when you finish: with the version that you recorded, you can get the same files again.
 
 ## Contents
 

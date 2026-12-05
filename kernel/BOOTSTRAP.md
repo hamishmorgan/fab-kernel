@@ -28,4 +28,5 @@ Before you start, do the steps in [Requirements](KERNEL.md#requirements) and [Ge
    - each open clause that has no value
 
    The owner can change, delete, or add clauses. Before the owner changes a recommended clause, show its reason.
-5. **Commit the charter, with the owner's approval.** This is the first change to the fab. Record the owner's approval with it.
+5. **Verify the charter.** Make sure that the charter follows [`CLAUSES.md`](CLAUSES.md): each clause from the kernel has `source`, the `README.md` of the charter has `kernel`, and each open clause has a `Value` or the owner chose to answer later. Correct each problem before the commit.
+6. **Commit the charter, with the owner's approval.** This is the first change to the fab. Record the owner's approval with it.
