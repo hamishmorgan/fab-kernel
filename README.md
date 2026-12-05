@@ -34,12 +34,12 @@ The agent needs read access to this repository.
 
 This is a summary. The kernel itself is the authority.
 
+- **Charter.** Each fab has a charter: the principles and decisions that the fab obeys. Bootstrap makes the first charter from the kernel and your answers. After that, the charter belongs to your fab. It is the main source of trust in the fab.
 - **Clauses.** A charter is made of clauses. Each clause has a strength: *recommended* (we think it matters, and we say why), *default* (a reasonable start), or *open* (only you can answer it, so the factory asks you). You can change every clause.
-- **Charter.** Each fab has a charter: its principles and decisions, written as clauses. Bootstrap makes the first charter from the kernel and your answers. The charter is the main source of trust in a fab.
-- **Trust levels.** Not all parts of a fab have the same level of trust. A change to a part needs approval that matches its level. The charter and the files that protect it are protected paths, at the highest level. Bootstrap helps you protect them.
+- **Deliberate friction.** A factory works by friction in the right places. Each gate adds friction to a change: tests, lint, reviews, and more. A risk estimate decides where friction is worth its cost. A low-risk change merges automatically, and a high-risk change waits for a human. Clauses in your charter set how much risk can merge without you. Friction in the wrong place makes agents work around it. So agents report it instead, and you can change the clause.
+- **Trust levels.** Not all parts of a fab need the same friction. Each part has a trust level, and a change to a part needs approval that matches its level. The charter and the files that protect it are protected paths, at the highest level. Bootstrap helps you protect them.
 - **Self-building.** Each job starts with your existing agent setup (L0). Then it becomes a simple script (L1). Then it becomes a full component (L2).
-- **Deliberate friction.** A factory works by friction in the right places. Each gate adds friction to a change: tests, lint, reviews, and more. A risk estimate decides where friction is worth its cost. A low-risk change merges automatically, and a high-risk change waits for a human. Your charter sets how much risk can merge without you. Friction in the wrong place makes agents work around it. So agents report it instead, and the charter changes.
-- **Kernel tracking.** A fab can track the kernel. When the kernel changes, the fab proposes matching changes to its charter, and you accept or reject each one. A fab can also stop tracking the kernel.
+- **Kernel tracking.** A fab can track the kernel. When the kernel changes, the fab proposes matching changes to the clauses in its charter, and you accept or reject each one. A fab can also stop tracking the kernel.
 - **One fab, many projects.** One fab can serve many projects. The fab is its own first project.
 
 ## Contributing
