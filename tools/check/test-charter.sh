@@ -52,6 +52,47 @@ expect "has a Question" 'sed -i "s/^## Value$/## Question\n\nA question?\n\n## V
 expect "no Question" 'sed -i "/^## Question$/,/^A question?$/d" trust/mechanism.md'
 expect "open clause has a Value" 'sed -i "s/^## Reason$/## Value\n\nA value.\n\n## Reason/" trust/mechanism.md'
 
+# Fab mode. The fab sample is the kernel sample after bootstrap: each clause
+# has a source, and the README of the charter has the kernel field.
+make_fab() {
+  sed -i "1s/^/---\nkernel: abc123\n---\n\n/" README.md
+  for clause in trust/levels.md trust/mechanism.md; do
+    sed -i "s/^strength: \(.*\)$/strength: \1\nsource: abc123/" "$clause"
+  done
+}
+
+# expect_fab <expected error text, or "" for no error> <change to make>
+expect_fab() {
+  local want=$1 change=$2 out
+  rm -rf "$tmp/c"
+  cp -r "$sample" "$tmp/c"
+  (cd "$tmp/c" && make_fab && eval "$change")
+  if out=$("$check" --fab "$tmp/c" 2>&1); then
+    if [[ -n "$want" ]]; then
+      echo "FAIL: no error in fab mode for: $change"
+      failures=$((failures + 1))
+    fi
+  elif [[ -z "$want" ]]; then
+    echo "FAIL: unexpected error in fab mode for: $change"
+    echo "$out"
+    failures=$((failures + 1))
+  elif [[ "$out" != *"$want"* ]]; then
+    echo "FAIL: expected \"$want\" in fab mode for: $change"
+    echo "$out"
+    failures=$((failures + 1))
+  fi
+}
+
+expect_fab "" 'true'
+expect_fab "" 'echo "See [the notes](../notes.md)." >> README.md'
+expect_fab "" 'sed -i "s/^## Reason$/## Value\n\nAn answer.\n\n## Reason/" trust/mechanism.md'
+expect_fab "" 'printf "# Owner clause\n\n## Value\n\nA value.\n\n## Reason\n\nA reason.\n" > trust/owner.md && echo "3. [Owner](owner.md)" >> trust/README.md'
+expect_fab "no kernel field" 'sed -i "/^kernel:/d" README.md'
+expect_fab "no source" 'sed -i "/^source:/d" trust/levels.md'
+expect_fab "source without strength" 'sed -i "/^strength:/d" trust/levels.md'
+expect_fab "no Value" 'sed -i "/^## Value$/,/^A value\.$/d" trust/levels.md'
+expect "unexpected frontmatter field source" 'sed -i "s/^strength: default/strength: default\nsource: abc123/" trust/levels.md'
+
 if ((failures)); then
   echo "$failures test(s) failed"
   exit 1

@@ -21,6 +21,7 @@
             pkgs.lychee
             pkgs.markdownlint-cli2
             pkgs.shellcheck
+            pkgs.jq
           ];
         };
       });

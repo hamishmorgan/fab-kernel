@@ -1,10 +1,17 @@
 #!/usr/bin/env bash
 # Checks a charter against the format in kernel/CLAUSES.md.
-# Usage: charter.sh [charter directory]. The default is kernel/charter.
+# Usage: charter.sh [--fab] [charter directory]. The default is kernel/charter.
+# With --fab, it checks the charter of a fab: clauses have a source, open clauses can
+# have a value, the owner can add clauses, and the README of the charter has the kernel field.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 shopt -s nullglob
 
+fab=0
+if [[ "${1:-}" == --fab ]]; then
+  fab=1
+  shift
+fi
 charter="${1:-kernel/charter}"
 [[ -d "$charter" ]] || exit 0
 
@@ -25,19 +32,26 @@ headings() {
 links() { grep -o '](\([^)]*\))' "$1" | sed 's/^](//; s/)$//' || true; }
 
 check_clause() {
-  local file=$1 strength="" key value
+  local file=$1 strength="" source="" key value
   while IFS=: read -r key value; do
     value="${value#"${value%%[![:space:]]*}"}"
     case "$key" in
       strength) strength=$value ;;
+      source) if ((fab)); then source=$value; else fail "$file" "unexpected frontmatter field source"; fi ;;
       *) fail "$file" "unexpected frontmatter field $key" ;;
     esac
   done < <(frontmatter "$file")
-  case "$strength" in
-    open | default | recommended) ;;
-    "") fail "$file" "no strength" ;;
-    *) fail "$file" "invalid strength $strength" ;;
-  esac
+  if ((fab)) && [[ -z "$strength" ]]; then
+    # A clause that the owner added has no strength and no source.
+    [[ -z "$source" ]] || fail "$file" "source without strength"
+  else
+    case "$strength" in
+      open | default | recommended) ;;
+      "") fail "$file" "no strength" ;;
+      *) fail "$file" "invalid strength $strength" ;;
+    esac
+    if ((fab)) && [[ -z "$source" ]]; then fail "$file" "no source"; fi
+  fi
 
   local order=(Question Factors Value Reason Indicators) titles=0 last=-1 section i found
   local -A has=()
@@ -64,7 +78,7 @@ check_clause() {
   [[ -n "${has[Reason]:-}" ]] || fail "$file" "no Reason"
   if [[ "$strength" == open ]]; then
     [[ -n "${has[Question]:-}" ]] || fail "$file" "open clause has no Question"
-    [[ -z "${has[Value]:-}" ]] || fail "$file" "open clause has a Value"
+    if ((!fab)) && [[ -n "${has[Value]:-}" ]]; then fail "$file" "open clause has a Value"; fi
   else
     [[ -n "${has[Value]:-}" ]] || fail "$file" "no Value"
     [[ -z "${has[Question]:-}" && -z "${has[Factors]:-}" ]] || fail "$file" "clause that is not open has a Question or Factors"
@@ -74,8 +88,11 @@ check_clause() {
 
 charter_file="$charter/README.md"
 [[ -f "$charter_file" ]] || fail "$charter" "no README.md"
+if ((fab)) && [[ -f "$charter_file" ]] && ! frontmatter "$charter_file" | grep -q '^kernel:'; then
+  fail "$charter_file" "no kernel field"
+fi
 
-for target in $( [[ -f "$charter_file" ]] && links "$charter_file"); do
+for target in $( [[ -f "$charter_file" ]] && links "$charter_file" | grep -E "^[^/]+/README\.md$"); do
   [[ -f "$charter/$target" ]] || fail "$charter_file" "lists missing area ${target%%/*}"
 done
 

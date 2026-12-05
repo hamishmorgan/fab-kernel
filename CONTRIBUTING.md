@@ -69,7 +69,7 @@ Fabs that track the kernel follow `main`. A trial fab can follow a branch.
 
 ## Trials
 
-A trial bootstraps a trial fab from one kernel commit or branch, in an empty directory, with scratch projects only. The trial harness in `tools/` runs trials. Each trial gives a `trial` issue.
+A trial bootstraps a trial fab from one kernel version, with fixed answers for the owner. [`tools/trial/README.md`](tools/trial/README.md) describes how to run one. Each trial gives a `trial` issue.
 
 ## Issues
 
@@ -89,5 +89,5 @@ A trial bootstraps a trial fab from one kernel commit or branch, in an empty dir
 
 | Term | Meaning |
 | --- | --- |
-| trial fab | A temporary fab that tests one kernel commit or branch. |
+| trial fab | A temporary fab that tests one kernel version. |
 | maintainer | The owner of this repository. |
