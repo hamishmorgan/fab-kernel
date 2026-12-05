@@ -28,10 +28,17 @@ An agent reads the kernel and builds the factory from nothing. At first, the age
 
 > **Status:** early design. The kernel is not complete, and a bootstrap does not work yet. See the [issues](https://github.com/hamishmorgan/fab-kernel/issues).
 
-1. Make an empty directory, and put it under version control.
-2. Copy the `kernel/` directory into it. Copy only `kernel/`.
-3. Start a coding agent in that directory. Tell it: *"Read `KERNEL.md` and follow `BOOTSTRAP.md`."*
-4. When the agent needs a decision from you, it writes `BLOCKED.md` and stops.
+Start a coding agent in an empty directory, and give it this prompt:
+
+```text
+Build a fab in this directory from the kernel at
+https://github.com/hamishmorgan/fab-kernel/blob/main/kernel/KERNEL.md
+Read that file first and follow it.
+```
+
+`KERNEL.md` tells the agent everything else. When the agent needs a decision from you, it stops and asks.
+
+The repository is private at the moment, so the agent must have access to it through your git credentials.
 
 An existing fab updates itself. It finds changes to the kernel and changes itself until it conforms.
 

@@ -22,7 +22,7 @@ This document tells you how work on the kernel is done. It applies to humans and
   4. command execution
 - The kernel must not name specific tools, agent harnesses, or services. A fab discovers what is available and records its choices.
 - Fabs track changes in `kernel/` only. A change outside `kernel/` never causes work in a fab.
-- To give the kernel to an agent, give it the `kernel/` directory only, never the full repository. Otherwise the agent can mistake these documents or the tools for rules that apply to it.
+- An agent starts a bootstrap from one prompt that contains the URL of `kernel/KERNEL.md` (see the README). `KERNEL.md` must therefore tell the agent how to get the kernel, which commit to record, and to use only the `kernel/` directory. Otherwise the agent can mistake these documents or the tools for rules that apply to it.
 
 ## Workflow
 
