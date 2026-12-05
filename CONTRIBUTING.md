@@ -4,29 +4,29 @@ This document tells you how work on the kernel is done. It applies to humans and
 
 ## What we develop here
 
-The kernel is a set of recommendations, defaults, and questions. It is our best current attempt to bootstrap a factory in a healthy state. It has no authority over a fab. Each fab has its own charter, and the owner of the fab decides what goes in it.
+The kernel is a set of clauses for a first charter, and the procedure to bootstrap a fab from them. It is our best attempt to bootstrap a factory in a healthy state. It has no authority over a fab. Each fab has its own charter, and the owner of the fab decides what goes in it.
 
 We change the guidance when evidence shows a better starting point.
 
-### Kinds of guidance
+### Clauses
 
-Each item of guidance in the kernel is one of three kinds:
+A clause is the smallest unit of a charter. Each clause has a topic, a strength, and a reason. A recommended clause or a default clause also has a value. An open clause has no value until the owner gives one.
 
-| Kind | Meaning | What bootstrap does |
+| Strength | Meaning | What bootstrap does |
 |---|---|---|
-| **Recommendation** | A principle that we think is important for a healthy fab. It always includes the reason. | Adds it to the charter. If the owner wants to change it, explains the reason first. |
-| **Default** | A reasonable starting value. No strong reason to prefer it. | Adds it to the charter. The owner can change it freely. |
-| **Question** | A decision that has no principled answer without the owner's context. | Asks the owner, and records the answer in the charter. |
+| **Recommended** | We think that the value is important for a healthy fab. | Copies the clause into the charter. If the owner wants to change it, explains the reason first. |
+| **Default** | A reasonable starting value, with no strong reason to prefer it. | Copies the clause into the charter. The owner can change it freely. |
+| **Open** | No principled value exists without the owner's context. | Asks the owner, and records the answer in the charter. |
 
-The owner can change all of them. Some are more recommended than others.
+The owner can change every clause.
 
-Before you add guidance, ask:
+Before you add a clause, ask:
 
-1. **Could a reasonable person decide this differently?** If yes, it is probably a default or a question, not a recommendation.
-2. **Will this probably be different in six months?** If yes, make it a question, or make it something that a fab discovers.
-3. **Can we state the reason?** A recommendation without a reason is a default.
+1. **Could a reasonable person decide this differently?** If yes, the clause is probably default or open, not recommended.
+2. **Will this probably be different in six months?** If yes, make the clause open, or make the value something that a fab discovers.
+3. **Can we state a strong reason?** If not, the clause is not recommended.
 
-If you are not sure, choose the weaker kind.
+If you are not sure, choose the weaker strength.
 
 ## Layout
 
@@ -72,14 +72,14 @@ Trial results, friction reports, decisions, plans, and discussion stay in issues
 | `trial` | Report from a trial bootstrap. Include the kernel commit, the last milestone reached, each block, each part of the kernel that the agent misread, and usage. |
 | `friction` | A gate or rule blocked a solution that seemed better. Include the gate, the blocked solution, the reason, and what was done instead. |
 | `spec-gap` | Part of the kernel is unclear, contradictory, or incomplete. |
-| `policy` | A change to a recommendation or default about gates, risk, or trust, in either direction. |
+| `policy` | A change to a clause about gates, risk, or trust, in either direction. |
 | `decision` | A question that the owner of this repository must decide. |
 | `tooling` | Work on `tools/` or on repository setup. |
 
 ## Review
 
-- All changes are welcome. This includes changes that make a recommendation weaker or a gate less strict. A gate that is too strict causes agents to work around it, and workarounds cause as much damage as weak gates.
-- Changes are judged on evidence. A pull request that changes a recommendation about gates, risk, or trust must show:
+- All changes are welcome. This includes changes that make a clause weaker or a gate less strict. A gate that is too strict causes agents to work around it, and workarounds cause as much damage as weak gates.
+- Changes are judged on evidence. A pull request that changes a clause about gates, risk, or trust must show:
   - the data: friction reports, trial results, or escaped defects
   - the risk that the change adds
   - why a narrower change is not sufficient
@@ -93,7 +93,7 @@ Trial results, friction reports, decisions, plans, and discussion stay in issues
   - Do not add TODO comments, changelogs, decision logs, ADRs, `old/` directories, or "superseded" documents.
   - When text is no longer true, correct it or delete it. History is in git.
   - Records that belong to a time go in issues: decisions, plans, status, trial results. When the files describe something that does not work yet, an issue records the gap.
-- In the kernel, each recommendation states its reason next to it, in the present tense.
+- In the kernel, each clause states its reason next to it, in the present tense.
 - In `kernel/`, use markdown. For structured data, use markdown with frontmatter.
 - Write in the style of ASD-STE100 Simplified Technical English: short sentences, active voice, and one term for one concept.
 
@@ -103,11 +103,13 @@ Trial results, friction reports, decisions, plans, and discussion stay in issues
 |---|---|
 | fab | One instance of the software factory. |
 | owner | The person who owns a fab and decides what goes in its charter. |
-| kernel | The contents of `kernel/`: recommendations, defaults, questions, and the bootstrap procedure. |
-| charter | The principles and decisions of one fab. It lives in the fab. It is the main source of trust in the fab. |
-| recommendation | Guidance that we think is important, with its reason. The owner can change it. |
-| default | A reasonable starting value. The owner can change it freely. |
-| question | A decision that the owner must make, because no principled default exists. |
+| kernel | The contents of `kernel/`: the clauses for a first charter, and the bootstrap procedure. |
+| charter | The principles and decisions of one fab, written as clauses. It lives in the fab. It is the main source of trust in the fab. |
+| clause | The smallest unit of a charter: a topic, a strength, a reason, and a value. An open clause has no value until the owner gives one. |
+| strength | How strongly the kernel recommends a clause: recommended, default, or open. |
+| recommended | A clause that we think is important for a healthy fab. The owner can change it after bootstrap explains the reason. |
+| default | A clause with a reasonable starting value. The owner can change it freely. |
+| open | A clause that has no value until the owner decides, because no principled value exists without the owner's context. |
 | trust level | The level of approval that a change to a part of a fab needs. |
 | protected path | A part of a fab at the highest trust level, for example the charter. |
 | kernel tracking | A fab's choice to receive kernel changes as proposals for its charter. |

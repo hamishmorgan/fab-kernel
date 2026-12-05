@@ -6,7 +6,7 @@ A starting point for **fab**: a software factory that builds itself.
 
 Everyone who builds with agents makes different choices: which agents and models, which tracker, how much to review, what good code means, and how much to spend. These choices are not cosmetic. They decide how the whole factory works. And many of them will be different in six months.
 
-So the kernel does not make those choices for you. It is our best current attempt at a healthy starting point: principles that we recommend, sensible defaults, and the questions that only you can answer. The factory asks you those questions, writes your answers into its own charter, and builds itself to fit.
+So the kernel does not make those choices for you. It is our best attempt at a healthy starting point: a first charter, made of clauses. Some clauses we recommend, some are sensible defaults, and some are open questions that only you can answer. The factory asks you the open questions, writes your answers into its own charter, and builds itself to fit.
 
 From then on, the charter is yours. You can keep it in step with the kernel, or take it somewhere completely different. Both are valid.
 
@@ -34,8 +34,8 @@ The agent needs read access to this repository.
 
 This is a summary. The kernel itself is the authority.
 
-- **Recommendations, defaults, and questions.** The kernel contains three kinds of guidance. A recommendation is a principle that we think is important, with the reason. A default is a reasonable starting value. A question has no good answer without your context, so the factory asks you. You can change all of them.
-- **Charter.** Each fab has a charter: its principles and decisions. Bootstrap makes the first charter from the kernel and your answers. The charter is the main source of trust in a fab.
+- **Clauses.** A charter is made of clauses. Each clause has a strength: *recommended* (we think it matters, and we say why), *default* (a reasonable start), or *open* (only you can answer it, so the factory asks you). You can change every clause.
+- **Charter.** Each fab has a charter: its principles and decisions, written as clauses. Bootstrap makes the first charter from the kernel and your answers. The charter is the main source of trust in a fab.
 - **Trust levels.** Not all parts of a fab have the same level of trust. A change to a part needs approval that matches its level. The charter and the files that protect it are protected paths, at the highest level. Bootstrap helps you protect them.
 - **Self-building.** Each job starts with your existing agent setup (L0). Then it becomes a simple script (L1). Then it becomes a full component (L2).
 - **Deliberate friction.** A factory works by friction in the right places. Each gate adds friction to a change: tests, lint, reviews, and more. A risk estimate decides where friction is worth its cost. A low-risk change merges automatically, and a high-risk change waits for a human. Your charter sets how much risk can merge without you. Friction in the wrong place makes agents work around it. So agents report it instead, and the charter changes.
