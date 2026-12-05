@@ -73,6 +73,13 @@ fi
 
 repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 commit=$(gh api "repos/$repo/commits/$ref" --jq .sha)
+# Run only commits on a branch of this repository. A commit from a fork can have any
+# content, and the agent runs it without permission prompts.
+git fetch -q origin
+if [[ -z "$(git branch -r --contains "$commit" 2> /dev/null)" ]]; then
+  echo "Commit $commit is not on a branch of $repo. Trials run only commits on its branches." >&2
+  exit 1
+fi
 short=${commit:0:7}
 
 id="trial-$short-$(date -u +%Y%m%d-%H%M%S)"
@@ -102,11 +109,18 @@ if ((clean)); then
   home="$dir/home"
   mkdir -p "$home" "$dir/agent-config"
   printf '[user]\n\tname = Trial owner\n\temail = trial-owner@example.invalid\n' > "$home/.gitconfig"
-  # Only these variables reach the agent. The sandbox makes the host read-only, except
-  # for the trial directory and a private /tmp.
+  # The agent program can be in a home directory, which the sandbox hides. Use its real
+  # path, and make the directory of its package visible.
+  agent[0]=$(readlink -f "$(command -v "${agent[0]}")")
+  agent_pkg=$(dirname "$(dirname "${agent[0]}")")
+  # Only these variables reach the agent: no GitHub token, because the repository is public.
+  # The sandbox makes the host read-only, and hides the home directories and the runtime
+  # directories of users, where keys, tokens and agent sockets are. Only the trial directory
+  # and a private /tmp are writable. The network is not restricted.
   run=(env -i PATH="$PATH" HOME="$home" TERM=dumb LANG="${LANG:-C.UTF-8}" GIT_CONFIG_NOSYSTEM=1
-    CLAUDE_CONFIG_DIR="$dir/agent-config" CLAUDE_CODE_OAUTH_TOKEN="$token" GH_TOKEN="$(gh auth token)"
-    bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --bind "$dir" "$dir"
+    CLAUDE_CONFIG_DIR="$dir/agent-config" CLAUDE_CODE_OAUTH_TOKEN="$token"
+    bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home --tmpfs /run/user
+    --ro-bind "$agent_pkg" "$agent_pkg" --bind "$dir" "$dir"
     --chdir "$fab" --die-with-parent)
 else
   mode="as owner"
@@ -124,7 +138,6 @@ minutes=$((($(date +%s) - start + 59) / 60))
 
 # The checks use only what is in the trial fab. Each prints one line of the report.
 mark() { if eval "$2" > /dev/null 2>&1; then echo "- [x] $1"; else echo "- [ ] $1"; fi; }
-git fetch -q origin "$commit"
 kernel_clauses=$(git ls-tree -r --name-only "$commit" kernel/charter | grep -c -v "README.md$")
 fab_clauses=$( [[ -d "$fab/charter" ]] && find "$fab/charter" -name '*.md' ! -name README.md | wc -l || echo 0)
 open_total=$(git grep -l "^strength: open" "$commit" -- kernel/charter | wc -l)
