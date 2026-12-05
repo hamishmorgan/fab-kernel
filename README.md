@@ -6,7 +6,7 @@ This repository is the project to develop the **fab kernel**.
 
 The product of this repository is the `kernel/` directory. All other files are for work on the kernel.
 
-> **Agents:** If you were told to bootstrap or update a fab, this README does not apply to you. Read `kernel/KERNEL.md` and nothing outside `kernel/`. If you help to develop the kernel, continue to read.
+Agents: read [`AGENTS.md`](AGENTS.md).
 
 ## The kernel
 
@@ -38,6 +38,8 @@ The kernel must not name specific tools, agent harnesses, or services. A fab dis
 | `tools/` | Tools for work on the kernel, for example the trial harness. | Any language, tool, or service. Never part of the kernel contract. |
 | `.github/` | Issue templates and repository configuration. | GitHub-specific. |
 | `README.md` | This charter. | Applies to work on the kernel, not to fabs. |
+| `AGENTS.md` | Instructions for agents that help to develop the kernel. | Applies to work on the kernel, not to fabs. |
+| `CLAUDE.md` | Imports `AGENTS.md` for one agent harness. | Contains nothing else. |
 
 Fabs track changes in `kernel/` only. A change outside `kernel/` never causes work in a fab.
 
