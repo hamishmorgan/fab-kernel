@@ -21,11 +21,9 @@ You need these four capabilities. If one is missing, stop, and tell the owner wh
 
 ## Get the kernel
 
-You received a link to this file, in a repository.
+The kernel is the `kernel/` directory of the repository that contains this file. Get only that directory.
 
-1. Get the repository at one exact commit. If the link names a branch, use the commit that the branch points to when you get it.
-2. Record that commit. It identifies the kernel that you use.
-3. Use only the `kernel/` directory. Ignore all other files in the repository: they are for the development of the kernel, and they do not apply to a fab.
+Record which version of the kernel you got, so that you can get the same files again.
 
 ## Contents
 
