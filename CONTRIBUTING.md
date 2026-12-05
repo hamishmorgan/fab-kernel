@@ -61,7 +61,7 @@ Only `kernel/` is part of the kernel.
 
 1. Start from an issue. A change that does not change meaning, such as a typo fix, can go directly to a pull request.
 2. Keep one topic in each branch and pull request.
-3. Explain the change in the pull request.
+3. Explain the change in the pull request description. Keep the description correct until the merge, because it becomes the commit message.
 4. Only the maintainer merges. Agents and fabs open issues and pull requests. They never merge.
 5. Each commit on `main` is a complete, reviewed kernel version, and its message describes the change. The repository allows only squash merges, and the pull request title and description become the commit message.
 
