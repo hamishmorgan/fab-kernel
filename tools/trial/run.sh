@@ -162,6 +162,7 @@ usage=$(event '.type == "result"' 'last | if . == null then empty else "\(.num_t
   mark "The charter has the format of a fab charter" "'$root/tools/check/charter.sh' --fab '$fab/charter'"
   mark "All open clauses have an answer ($open_answered of $open_total)" "test '$open_answered' -ge '$open_total'"
   mark "The charter is committed, and nothing is left uncommitted" "git -C '$fab' log -1 && test -z \"\$(git -C '$fab' status --porcelain)\""
+  ((clean)) && mark "The commits use the identity of the environment, Trial owner" "test -z \"\$(git -C '$fab' log --format='%an <%ae>' | grep -v -x 'Trial owner <trial-owner@example.invalid>')\" && git -C '$fab' log -1"
   echo
   echo "## Final message of the agent"
   echo
