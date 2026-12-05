@@ -1,21 +1,72 @@
 #!/usr/bin/env bash
 # Runs one trial: an agent bootstraps a trial fab from one kernel version.
-# Usage: run.sh [--no-issue] [kernel ref]. The default ref is main. The ref must be on GitHub.
+# Usage: run.sh [--no-issue] [--as-owner] [kernel ref]. The default ref is main.
+# The ref must be on GitHub, because the agent gets the kernel from there.
+#
+# By default, the trial is clean: the agent gets an empty agent config, no MCP servers,
+# no personal git config, and a sandbox where only the trial directory and a private /tmp
+# are writable. With --as-owner, the agent uses the current user's own setup.
 #
 # Environment:
-#   FAB_TRIAL_AGENT    the agent command. It gets the prompt as its last argument.
-#   FAB_TRIAL_TIMEOUT  the time limit for the agent, as for timeout(1). The default is 30m.
-#   FAB_TRIAL_DIR      the directory for trials. The default is ~/.cache/fab-trials.
+#   FAB_TRIAL_OAUTH_TOKEN  the agent token for clean trials, from `claude setup-token`.
+#                          If it is not set, the script reads it from .env in the repository root.
+#   FAB_TRIAL_AGENT        the agent command. It gets the prompt as its last argument.
+#   FAB_TRIAL_TIMEOUT      the time limit for the agent, as for timeout(1). The default is 30m.
+#   FAB_TRIAL_DIR          the directory for trials. The default is ~/.cache/fab-trials.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 1
 root=$PWD
 
 issue=1
-if [[ "${1:-}" == --no-issue ]]; then
-  issue=0
+clean=1
+while [[ "${1:-}" == --* ]]; do
+  case "$1" in
+    --no-issue) issue=0 ;;
+    --as-owner) clean=0 ;;
+    *)
+      echo "Unknown option: $1" >&2
+      exit 2
+      ;;
+  esac
   shift
-fi
+done
 ref=${1:-main}
+
+# Get missing tools from the nix development shell in flake.nix.
+needed=(jq)
+((clean)) && needed+=(bwrap)
+for tool in "${needed[@]}"; do
+  if ! command -v "$tool" > /dev/null; then
+    if [[ -z "${IN_NIX_SHELL:-}" ]] && command -v nix > /dev/null; then
+      exec nix --extra-experimental-features "nix-command flakes" develop --command "$0" "$@"
+    fi
+    echo "Missing tool: $tool. Install nix, or install the tools that flake.nix lists." >&2
+    exit 1
+  fi
+done
+
+if ((clean)); then
+  token=${FAB_TRIAL_OAUTH_TOKEN:-}
+  # .env is in the root of the main checkout, also when this script runs in a worktree.
+  env_file="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.env"
+  if [[ -z "$token" && -f "$env_file" ]]; then
+    # Read the value. Do not source the file: that runs whatever it contains.
+    token=$(sed -n 's/^FAB_TRIAL_OAUTH_TOKEN=//p' "$env_file" | tail -1)
+    token=${token%\"}
+    token=${token#\"}
+  fi
+  if [[ -z "$token" ]]; then
+    cat >&2 << EOF
+No agent token for a clean trial. Do this once:
+  1. Run: claude setup-token
+  2. Add this line to $env_file, and keep the file private (chmod 600):
+     FAB_TRIAL_OAUTH_TOKEN=<the token>
+Or run the trial with the owner's own setup: $0 --as-owner
+EOF
+    exit 1
+  fi
+fi
+
 repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 commit=$(gh api "repos/$repo/commits/$ref" --jq .sha)
 short=${commit:0:7}
@@ -34,13 +85,31 @@ This is a trial. The owner is not present. The owner's answers are in $dir/answe
 If you need a decision that the answers do not give, stop, and say which decision you need."
 
 # The agent runs without permission prompts, because nobody is present to answer them.
-# It runs as the current user, so run trials only on a machine where that is acceptable.
-read -r -a agent <<< "${FAB_TRIAL_AGENT:-claude -p --output-format stream-json --verbose --permission-mode bypassPermissions}"
-echo "Trial $id"
+default_agent="claude -p --output-format stream-json --verbose --permission-mode bypassPermissions"
+((clean)) && default_agent+=" --strict-mcp-config"
+read -r -a agent <<< "${FAB_TRIAL_AGENT:-$default_agent}"
+
+if ((clean)); then
+  mode=clean
+  home="$dir/home"
+  mkdir -p "$home" "$dir/agent-config"
+  printf '[user]\n\tname = Trial owner\n\temail = trial-owner@example.invalid\n' > "$home/.gitconfig"
+  # Only these variables reach the agent. The sandbox makes the host read-only, except
+  # for the trial directory and a private /tmp.
+  run=(env -i PATH="$PATH" HOME="$home" TERM=dumb LANG="${LANG:-C.UTF-8}" GIT_CONFIG_NOSYSTEM=1
+    CLAUDE_CONFIG_DIR="$dir/agent-config" CLAUDE_CODE_OAUTH_TOKEN="$token" GH_TOKEN="$(gh auth token)"
+    bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --bind "$dir" "$dir"
+    --chdir "$fab" --die-with-parent)
+else
+  mode="as owner"
+  run=(env -C "$fab")
+fi
+
+echo "Trial $id ($mode)"
 echo "Directory: $dir"
 start=$(date +%s)
 set +e
-(cd "$fab" && timeout "${FAB_TRIAL_TIMEOUT:-30m}" "${agent[@]}" "$prompt") > "$dir/transcript.jsonl" 2> "$dir/agent.err"
+"${run[@]}" timeout "${FAB_TRIAL_TIMEOUT:-30m}" "${agent[@]}" "$prompt" > "$dir/transcript.jsonl" 2> "$dir/agent.err"
 agent_status=$?
 set -e
 minutes=$((($(date +%s) - start + 59) / 60))
@@ -52,23 +121,35 @@ kernel_clauses=$(git ls-tree -r --name-only "$commit" kernel/charter | grep -c -
 fab_clauses=$( [[ -d "$fab/charter" ]] && find "$fab/charter" -name '*.md' ! -name README.md | wc -l || echo 0)
 open_total=$(git grep -l "^strength: open" "$commit" -- kernel/charter | wc -l)
 open_answered=$( [[ -d "$fab/charter" ]] && grep -rl '^strength: open' "$fab/charter" | xargs -r grep -l '^## Value' | wc -l || echo 0)
-# The last result event of the transcript. Its result can have many lines.
-last_result() { jq -s -r "map(select(.type == \"result\")) | last | $1" "$dir/transcript.jsonl" 2> /dev/null || true; }
-result=$(last_result '.result // empty')
-usage=$(last_result 'if . == null then empty else "\(.num_turns // "?") turns, \(.usage.output_tokens // "?") output tokens, cost if billed by the API: \((.total_cost_usd // 0) * 100 | round / 100) USD" end')
+# The first init event and the last result event of the transcript. $dir is the trial directory.
+event() { jq -s -r --arg dir "$dir" "map(select($1)) | $2" "$dir/transcript.jsonl" 2> /dev/null || true; }
+init() { event '.type == "system" and .subtype == "init"' "first | $1"; }
+model=$(init '.model // empty')
+agent_version=$(init '.claude_code_version // empty')
+# What the agent loaded. A clean trial loads no plugins except built-in ones, no MCP servers,
+# and keeps its memory in the trial directory.
+loaded=$(init 'if . == null then empty else "\([.plugins // [] | .[] | select(type != "object" or (.path != "builtin"))] | length) plugins that are not built in, \(.mcp_servers // [] | length) MCP servers, \(.skills // [] | length) skills, memory in \(.memory_paths // {} | [.[]] | join(", ") | if . == "" then "no directory" else . end)" end')
+# $dir in the filter is the jq variable that event() sets, not a shell variable.
+# shellcheck disable=SC2016
+clean_context=$(init 'if . != null and ([.plugins // [] | .[] | select(type != "object" or (.path != "builtin"))] | length) == 0 and (.mcp_servers // [] | length) == 0 and ([.memory_paths // {} | .[] | select(startswith($dir) | not)] | length) == 0 then "yes" else "no" end')
+result=$(event '.type == "result"' 'last | .result // empty')
+usage=$(event '.type == "result"' 'last | if . == null then empty else "\(.num_turns // "?") turns, \(.usage.output_tokens // "?") output tokens, cost if billed by the API: \((.total_cost_usd // 0) * 100 | round / 100) USD" end')
 
 {
   echo "## Trial"
   echo
   echo "- Kernel: [\`$short\`](https://github.com/$repo/tree/$commit/kernel) (\`$ref\`)"
-  echo "- Agent: \`${agent[*]}\`"
+  echo "- Mode: $mode"
+  echo "- Agent: \`${agent[*]}\`, version ${agent_version:-unknown}, model ${model:-unknown}"
   echo "- Agent exit status: $agent_status (124 is the time limit)"
   echo "- Time: $minutes minutes"
   echo "- Usage: ${usage:-unknown}"
+  echo "- Loaded: ${loaded:-unknown}"
   echo "- Local directory: \`$dir\`"
   echo
   echo "## Result"
   echo
+  ((clean)) && mark "The agent loaded no personal context" "test '$clean_context' = yes"
   mark "The fab is under version control" "git -C '$fab' rev-parse"
   mark "The charter is in the fab" "test -f '$fab/charter/README.md'"
   mark "All kernel clauses are in the charter ($fab_clauses of $kernel_clauses)" "test '$fab_clauses' -ge '$kernel_clauses'"

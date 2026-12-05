@@ -4,6 +4,23 @@ A trial tests one version of the kernel: an agent bootstraps a trial fab from it
 
 Run a trial with `tools/trial/run.sh [kernel ref]`. The ref must be on GitHub, because the agent gets the kernel from there. Use `--no-issue` to see the report without an issue. The comments in `run.sh` describe the environment variables.
 
+## Clean trials
+
+By default, a trial is clean, so that it tests the kernel and not the setup of one person:
+
+- The agent gets an empty agent config: no personal instructions, memory, plugins, settings, hooks, or MCP servers.
+- git has no personal config, and the commit identity is "Trial owner".
+- A sandbox makes the host read-only, except for the trial directory and a private `/tmp`.
+- The report checks that the agent loaded no personal context.
+
+A clean trial needs an agent token. Make it once with `claude setup-token`. Then add this line to `.env` in the repository root, and make the file private with `chmod 600 .env`. Git ignores `.env`.
+
+```text
+FAB_TRIAL_OAUTH_TOKEN=<the token>
+```
+
+To test the kernel with the setup of the current user instead, use `--as-owner`.
+
 The agent runs without permission prompts, as the current user. Run trials only on a machine where that is acceptable.
 
 | File | Content |
