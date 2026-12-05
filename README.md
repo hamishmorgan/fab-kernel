@@ -38,3 +38,7 @@ This is a summary. The kernel defines these concepts.
 ## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md). Agents: see [`AGENTS.md`](AGENTS.md).
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
