@@ -8,11 +8,13 @@ Each kernel clause has a strength. The strength tells how strongly the kernel re
 
 | Strength | Meaning | Effect in a fab |
 | --- | --- | --- |
-| Open | A good value depends on the owner's context. | Bootstrap asks the owner the question of the clause. |
+| Open | A good value depends on the owner's context. | Bootstrap asks the owner the question of the clause. The owner can answer later. |
 | Default | A reasonable value exists, but no strong reason prefers it. | Bootstrap copies the clause. |
 | Recommended | A strong reason that applies to most owners supports the value. | Bootstrap copies the clause. Before the owner changes it, the fab shows the reason. |
 
 An open clause never suggests an answer. A suggestion is a hidden default, and it biases the owner. If the kernel has a good answer, the clause is a default clause.
+
+The owner can answer an open clause later. Until then, the clause has no value, and the fab asks the owner when it needs the decision.
 
 ## Files
 
@@ -40,7 +42,7 @@ A clause file has frontmatter and a body.
 | Field | Use | Value |
 | --- | --- | --- |
 | `strength` | In each clause that came from the kernel | `open`, `default`, or `recommended` |
-| `source` | In a fab, in each clause that came from the kernel | The kernel commit that the clause is based on |
+| `source` | In a fab, in each clause that came from the kernel | The kernel version that the clause is based on |
 
 A clause that the owner adds to a fab has neither field.
 
@@ -53,7 +55,7 @@ The body has these sections, in this order:
 | `# <topic>` | Always | The topic of the clause, as the title. |
 | `## Question` | Open clauses | The question that the owner answers. |
 | `## Factors` | Open clauses, optional | What the owner considers when they answer. State each factor neutrally. Do not suggest an answer, and do not choose or order the factors to favour one. |
-| `## Value` | Always, except in an open clause in the kernel | What the clause states. The value is precise, but it can be abstract. |
+| `## Value` | Always, except in an open clause that the owner has not answered | What the clause states. The value is precise, but it can be abstract. |
 | `## Reason` | Always | Why the value is correct. In an open clause in the kernel: why no good value exists without the owner's context. In a fab, the owner can replace the reason with their own. |
 | `## Indicators` | Optional | Concrete signals that usually agree with the value. Gates check indicators, and reviewers apply the value. When an indicator and the value disagree, the value wins, and the gate needs a fix. |
 
@@ -88,7 +90,7 @@ The same clause in a fab, after the owner answers:
 ```markdown
 ---
 strength: open
-source: <kernel commit>
+source: <kernel version>
 ---
 
 # <topic>
@@ -114,9 +116,9 @@ A default or recommended clause has the same form as the fab clause above, witho
 
 ## Kernel tracking
 
-A fab that tracks the kernel records the last kernel commit that it compared its charter with. It records the commit in the `kernel` field in the frontmatter of the `README.md` of its charter.
+Each fab records the last kernel version that it compared its charter with, in the `kernel` field in the frontmatter of the `README.md` of its charter. Bootstrap sets the field.
 
-When the kernel changes, the fab compares the kernel charter at `kernel` with the kernel charter at the new commit. For each clause that changed, it makes one proposal:
+When the kernel changes, a fab that tracks the kernel compares the kernel charter at `kernel` with the kernel charter at the new version. For each clause that changed, it makes one proposal:
 
 | Kernel change | Clause in the fab | Proposal |
 | --- | --- | --- |
@@ -126,6 +128,6 @@ When the kernel changes, the fab compares the kernel charter at `kernel` with th
 | Clause deleted | Present | Delete the clause. |
 | Clause changed or deleted | Deleted by the owner | No proposal. |
 
-Then the fab sets `kernel` to the new commit, so that it does not make the same proposals again. Each proposal stays open until the owner accepts or rejects it. When the owner accepts a proposal, the fab sets the `source` of the clause to the new commit.
+Then the fab sets `kernel` to the new version, so that it does not make the same proposals again. Each proposal stays open until the owner accepts or rejects it. When the owner accepts a proposal, the fab sets the `source` of the clause to the new version.
 
 The owner changed a clause if a section that came from the kernel differs from the kernel clause at `source`. In an open clause, the `Value` and `Reason` sections are the owner's, so they do not count.
