@@ -52,8 +52,10 @@ kernel_clauses=$(git ls-tree -r --name-only "$commit" kernel/charter | grep -c -
 fab_clauses=$( [[ -d "$fab/charter" ]] && find "$fab/charter" -name '*.md' ! -name README.md | wc -l || echo 0)
 open_total=$(git grep -l "^strength: open" "$commit" -- kernel/charter | wc -l)
 open_answered=$( [[ -d "$fab/charter" ]] && grep -rl '^strength: open' "$fab/charter" | xargs -r grep -l '^## Value' | wc -l || echo 0)
-result=$(jq -r 'select(.type == "result") | .result // empty' "$dir/transcript.jsonl" 2> /dev/null | tail -1)
-usage=$(jq -r 'select(.type == "result") | "\(.num_turns // "?") turns, \(.usage.output_tokens // "?") output tokens, cost if billed by the API: \(.total_cost_usd // "?") USD"' "$dir/transcript.jsonl" 2> /dev/null | tail -1)
+# The last result event of the transcript. Its result can have many lines.
+last_result() { jq -s -r "map(select(.type == \"result\")) | last | $1" "$dir/transcript.jsonl" 2> /dev/null || true; }
+result=$(last_result '.result // empty')
+usage=$(last_result 'if . == null then empty else "\(.num_turns // "?") turns, \(.usage.output_tokens // "?") output tokens, cost if billed by the API: \((.total_cost_usd // 0) * 100 | round / 100) USD" end')
 
 {
   echo "## Trial"
