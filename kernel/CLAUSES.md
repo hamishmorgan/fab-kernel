@@ -121,16 +121,20 @@ A recommended clause has the same form as the fab clause above, without `## Ques
 
 Each fab records the last kernel version that it compared its charter with, in the `kernel` field in the frontmatter of the `README.md` of its charter. If the `README.md` has no frontmatter, the fab adds it. Bootstrap sets the field to the kernel version that it used. In a fab that does not track the kernel, the field stays at that version.
 
+A section of a clause is the owner's in two cases: it is the `Value` or the `Reason` of an open clause, or the owner wrote it. All other sections came from the kernel. The owner changed a clause if a section that came from the kernel differs from the kernel clause at `source`.
+
 When the kernel changes, a fab that tracks the kernel compares the kernel charter at `kernel` with the kernel charter at the new version. For each clause that changed, it makes one proposal:
 
 | Kernel change | Clause in the fab | Proposal |
 | --- | --- | --- |
 | Clause added | Not applicable | Add the clause. For an open clause, ask its question. |
-| Clause changed | Not changed by the owner | Replace the clause. |
+| Clause changed | Not changed by the owner | Replace the sections that came from the kernel. Keep the owner's sections. If the `Question` or the `Factors` of an open clause changed, ask the owner whether the answer still applies. |
 | Clause changed | Changed by the owner | Show the kernel change next to the owner's version. |
-| Clause deleted | Present | Delete the clause. |
+| Clause deleted | Present | Delete the clause. If the owner rejects this, the fab keeps the clause as a clause that the owner added: it removes `strength` and `source`. |
 | Clause changed or deleted | Deleted by the owner | No proposal. |
 
-Then the fab sets `kernel` to the new version, so that it does not make the same proposals again. Each proposal stays open until the owner accepts or rejects it. When the owner accepts a proposal, the fab sets the `source` of the clause to the new version.
+If the strength of a clause changed, the proposal shows the kernel change next to the clause in the fab, because the owner's sections can change meaning.
 
-The owner changed a clause if a section that came from the kernel differs from the kernel clause at `source`. In an open clause, the `Value` and `Reason` sections are the owner's, so they do not count.
+Then the fab sets `kernel` to the new version, so that it does not make the same proposals again. Each proposal stays open until the owner accepts or rejects it. When the owner accepts or rejects a proposal, the fab sets the `source` of the clause to the new version. After a rejection, the clause then differs from the kernel at `source`, so it counts as changed by the owner, and the next kernel change to it does not replace it.
+
+Changes to the `README.md` files and to the order of clauses make no proposals. The `README.md` files are indexes, and the fab keeps its own indexes correct when it adds or deletes a clause. A new area comes with the first clause that is added to it.
