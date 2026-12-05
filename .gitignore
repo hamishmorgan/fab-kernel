@@ -1,2 +1,5 @@
 # Local git worktrees
 .worktrees/
+
+# direnv cache
+.direnv/
