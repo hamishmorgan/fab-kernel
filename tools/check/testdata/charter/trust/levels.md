@@ -1,5 +1,5 @@
 ---
-strength: default
+strength: recommended
 ---
 
 # Levels

@@ -46,7 +46,7 @@ check_clause() {
     [[ -z "$source" ]] || fail "$file" "source without strength"
   else
     case "$strength" in
-      open | default | recommended) ;;
+      open | recommended) ;;
       "") fail "$file" "no strength" ;;
       *) fail "$file" "invalid strength $strength" ;;
     esac

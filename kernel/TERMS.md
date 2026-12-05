@@ -11,7 +11,7 @@ The kernel uses these terms, with these meanings only. The most important terms 
 | bootstrap | The procedure that builds a new fab from the kernel. |
 | charter | The principles and decisions of one fab. It lives in the fab, the owner controls it, and it is the main source of trust in the fab. |
 | clause | The smallest unit of a charter: one principle or one decision. [`CLAUSES.md`](CLAUSES.md) defines the format. |
-| strength | How strongly the kernel recommends a clause: open, default, or recommended. |
+| strength | How strongly the kernel recommends a clause: open or recommended. |
 | area | A group of related clauses: one directory in a charter. |
 | indicator | A concrete signal that usually agrees with the value of a clause. It is evidence only. |
 | friction | The cost that a check or an approval adds to a change. |

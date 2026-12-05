@@ -12,7 +12,7 @@ A charter is made of clauses. [`kernel/CLAUSES.md`](kernel/CLAUSES.md) defines t
 
 1. If a good value depends on the owner's context, the clause is open.
 2. If a strong reason that applies to most owners supports the value, the clause is recommended.
-3. Otherwise, the clause is default.
+3. Otherwise, the clause does not belong in the kernel. The fab makes the decision itself.
 
 If the value will probably change within six months, the clause is open. A fact about the environment, such as which agent harnesses are installed, is not a clause: the fab discovers it.
 
