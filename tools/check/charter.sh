@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Checks a charter against the format in kernel/CLAUSES.md.
+# Usage: charter.sh [charter directory]. The default is kernel/charter.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+shopt -s nullglob
+
+charter="${1:-kernel/charter}"
+[[ -d "$charter" ]] || exit 0
+
+status=0
+fail() {
+  echo "$1: $2"
+  status=1
+}
+is_name() { [[ "$1" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; }
+# Prints the "key: value" lines of the frontmatter.
+frontmatter() { awk 'NR == 1 && $0 != "---" { exit } NR == 1 { next } $0 == "---" { exit } { print }' "$1"; }
+# Prints the headings, outside the frontmatter and code blocks.
+headings() {
+  awk 'NR == 1 && $0 == "---" { fm = 1; next } fm && $0 == "---" { fm = 0; next } fm { next }
+       /^```/ { code = !code; next } code { next } /^#+ / { print }' "$1"
+}
+# Prints the targets of the markdown links in a file.
+links() { grep -o '](\([^)]*\))' "$1" | sed 's/^](//; s/)$//' || true; }
+
+check_clause() {
+  local file=$1 strength="" key value
+  while IFS=: read -r key value; do
+    value="${value#"${value%%[![:space:]]*}"}"
+    case "$key" in
+      strength) strength=$value ;;
+      *) fail "$file" "unexpected frontmatter field $key" ;;
+    esac
+  done < <(frontmatter "$file")
+  case "$strength" in
+    open | default | recommended) ;;
+    "") fail "$file" "no strength" ;;
+    *) fail "$file" "invalid strength $strength" ;;
+  esac
+
+  local order=(Question Factors Value Reason Indicators) titles=0 last=-1 section i found
+  local -A has=()
+  while IFS= read -r line; do
+    case "$line" in
+      "# "*) titles=$((titles + 1)) ;;
+      "## "*)
+        section=${line#"## "}
+        found=-1
+        for i in "${!order[@]}"; do [[ "${order[$i]}" == "$section" ]] && found=$i; done
+        if ((found < 0)); then
+          fail "$file" "unknown section $section"
+        elif ((found <= last)); then
+          fail "$file" "section $section is out of order"
+        else
+          last=$found
+          has[$section]=1
+        fi
+        ;;
+    esac
+  done < <(headings "$file")
+  ((titles == 0)) && fail "$file" "no title"
+  ((titles > 1)) && fail "$file" "more than one title"
+  [[ -n "${has[Reason]:-}" ]] || fail "$file" "no Reason"
+  if [[ "$strength" == open ]]; then
+    [[ -n "${has[Question]:-}" ]] || fail "$file" "open clause has no Question"
+    [[ -z "${has[Value]:-}" ]] || fail "$file" "open clause has a Value"
+  else
+    [[ -n "${has[Value]:-}" ]] || fail "$file" "no Value"
+    [[ -z "${has[Question]:-}" && -z "${has[Factors]:-}" ]] || fail "$file" "clause that is not open has a Question or Factors"
+  fi
+  return 0
+}
+
+charter_file="$charter/CHARTER.md"
+[[ -f "$charter_file" ]] || fail "$charter" "no CHARTER.md"
+
+for target in $( [[ -f "$charter_file" ]] && links "$charter_file"); do
+  [[ -f "$charter/$target" ]] || fail "$charter_file" "lists missing area ${target%%/*}"
+done
+
+for area_dir in "$charter"/*/; do
+  area_dir=${area_dir%/}
+  area=${area_dir##*/}
+  is_name "$area" || fail "$area_dir" "name is not lowercase words separated by hyphens"
+  if [[ -f "$charter_file" ]] && ! links "$charter_file" | grep -qx "$area/AREA.md"; then
+    fail "$charter_file" "does not list area $area"
+  fi
+  for nested in "$area_dir"/*/; do fail "${nested%/}" "nested directory"; done
+
+  area_file="$area_dir/AREA.md"
+  if [[ ! -f "$area_file" ]]; then
+    fail "$area_dir" "no AREA.md"
+    continue
+  fi
+  for target in $(links "$area_file"); do
+    [[ -f "$area_dir/$target" ]] || fail "$area_file" "lists missing clause ${target%.md}"
+  done
+  for file in "$area_dir"/*.md; do
+    [[ "$file" == "$area_file" ]] && continue
+    clause=${file##*/}
+    clause=${clause%.md}
+    is_name "$clause" || fail "$file" "name is not lowercase words separated by hyphens"
+    links "$area_file" | grep -qx "$clause.md" || fail "$area_file" "does not list clause $clause"
+    check_clause "$file"
+  done
+done
+exit "$status"

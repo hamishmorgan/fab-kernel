@@ -2,10 +2,10 @@
 # Runs the same checks as CI.
 # If a tool is missing, the script runs again inside the nix development shell from flake.nix.
 set -uo pipefail
-cd "$(git rev-parse --show-toplevel)"
+cd "$(git rev-parse --show-toplevel)" || exit 1
 
 missing=()
-for tool in lychee markdownlint-cli2; do
+for tool in lychee markdownlint-cli2 shellcheck; do
   command -v "$tool" > /dev/null || missing+=("$tool")
 done
 if ((${#missing[@]})); then
@@ -25,6 +25,9 @@ run() {
 
 run "kernel structure" tools/check/kernel-structure.sh
 run "evergreen words" tools/check/evergreen.sh
+run "charter format" tools/check/charter.sh
+run "charter check tests" tools/check/test-charter.sh
+run "shell scripts" shellcheck tools/check/*.sh
 run "markdown lint" markdownlint-cli2 "**/*.md"
 run "links" lychee --no-progress --config lychee.toml "./**/*.md"
 exit "$status"
