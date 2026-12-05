@@ -8,23 +8,13 @@ The kernel: a first charter, and the procedure to bootstrap a fab from it. The k
 
 ### Clauses
 
-A clause is the smallest unit of a charter. It has:
+A charter is made of clauses. [`kernel/CLAUSES.md`](kernel/CLAUSES.md) defines the clause format and the strengths. When you add a clause to the kernel, choose its strength in this order:
 
-- a **topic**
-- a **value**: what the clause states. The value is precise, but it can be abstract.
-- a **reason**
-- a **strength**
-- optional **indicators**: concrete signals that usually agree with the value. Gates check indicators, and reviewers apply the value. When an indicator and the value disagree, the value wins, and the gate needs a fix. Report it in an issue.
+1. If a good value depends on the owner's context, the clause is open.
+2. If a strong reason that applies to most owners supports the value, the clause is recommended.
+3. Otherwise, the clause is default.
 
-The strengths, weakest first:
-
-| Strength | Use when | Effect |
-| --- | --- | --- |
-| Open | A good value depends on the owner's context. | Bootstrap asks the owner. |
-| Default | A reasonable value exists, but no strong reason prefers it. | Bootstrap copies the clause. |
-| Recommended | A strong reason that applies to most owners supports the value. | Bootstrap copies the clause. Before the owner changes it, the fab shows the reason. |
-
-Choose the weakest strength that fits. If the value will probably change within six months, the clause is open. A fact about the environment, such as which agent harnesses are installed, is not a clause: the fab discovers it.
+If the value will probably change within six months, the clause is open. A fact about the environment, such as which agent harnesses are installed, is not a clause: the fab discovers it.
 
 ## Layout
 
@@ -56,6 +46,7 @@ Only `kernel/` is part of the kernel.
 - **Clear, correct, and concise.** Write only what is important, and write it once. Each statement has one reading. Precise means correct, not concrete: "seniority is the largest scope that a person can be accountable for" is abstract but precise. A vague statement has more than one reading. Do not write one.
 - **Broad first, and define before use.** In every document, section, list, and table, and in code, put the broadest and most important concepts first. Refer only to concepts that the reader already knows. A plain introduction at first use is sufficient. A table of terms can be at the end of a document, and its rows also go broad first.
 - **One term for each concept, and one concept for each term.** Use the terms in the table below. Add a term in the pull request that first uses it.
+- **Small files with one subject each.** When several agents change the same tree at the same time, small files rarely conflict, and a long shared file conflicts often.
 - **Simplified Technical English.** Use short sentences and the active voice.
 
 ## Workflow
@@ -99,8 +90,9 @@ A trial bootstraps a trial fab from one kernel commit or branch, in an empty dir
 | charter | The principles and decisions of one fab. It lives in the fab, the owner controls it, and it is the main source of trust in the fab. |
 | kernel | The contents of `kernel/`: a first charter, and the bootstrap procedure. |
 | bootstrap | The procedure that builds a fab from the kernel. |
-| clause | The smallest unit of a charter. See [Clauses](#clauses). |
-| strength | Open, default, or recommended. See [Clauses](#clauses). |
+| clause | The smallest unit of a charter: one principle or one decision. See [`kernel/CLAUSES.md`](kernel/CLAUSES.md). |
+| strength | How strongly the kernel recommends a clause: open, default, or recommended. |
+| area | A group of related clauses: one directory in a charter. |
 | indicator | A concrete signal that usually agrees with the value of a clause. It is evidence only. |
 | project | A codebase that a fab builds and maintains. The fab itself is one of its projects. |
 | component | A part of a fab that does one job. |
