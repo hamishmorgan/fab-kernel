@@ -10,7 +10,8 @@ By default, a trial is clean, so that it tests the kernel and not the setup of o
 
 - The agent gets an empty agent config: no personal instructions, memory, plugins, settings, hooks, or MCP servers.
 - git has no personal config, and the commit identity is "Trial owner".
-- A sandbox makes the host read-only, except for the trial directory and a private `/tmp`.
+- A sandbox makes the host read-only, except for the trial directory and a private `/tmp`. It hides the home directories and the runtime directories of users, where keys, tokens and agent sockets are.
+- The agent gets no GitHub token.
 - The report checks that the agent loaded no personal context.
 
 A clean trial needs an agent token. Make it once with `claude setup-token`. Then add this line to `.env` in the repository root, and make the file private with `chmod 600 .env`. Git ignores `.env`.
@@ -23,7 +24,7 @@ Clean trials use one fixed model, so that trials can be compared. `FAB_TRIAL_MOD
 
 To test the kernel with the setup of the current user instead, use `--as-owner`.
 
-The agent runs without permission prompts, as the current user. Run trials only on a machine where that is acceptable.
+The agent runs without permission prompts, as the current user, with network access. So a trial runs only a commit that is on a branch of this repository, and not a commit from a fork. Run trials only on a machine where that is acceptable.
 
 | File | Content |
 | --- | --- |
