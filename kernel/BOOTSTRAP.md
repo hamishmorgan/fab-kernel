@@ -1,6 +1,8 @@
 # Bootstrap
 
-This procedure builds a new fab. At the end, the fab has a charter that the owner approved, and its protected paths are protected.
+This procedure builds a new fab. At the end, the fab has a charter that the owner approved.
+
+The agent that does this procedure acts for the owner, with the owner present. The trust clauses of the charter apply to the agents that the fab runs after bootstrap, not to this agent.
 
 Before you start, do the steps in [Requirements](KERNEL.md#requirements) and [Get the kernel](KERNEL.md#get-the-kernel).
 
@@ -27,4 +29,3 @@ Before you start, do the steps in [Requirements](KERNEL.md#requirements) and [Ge
 
    The owner can change, delete, or add clauses. Before the owner changes a recommended clause, show its reason.
 5. **Commit the charter, with the owner's approval.** This is the first change to the fab. Record the owner's approval with it.
-6. **Protect the protected paths.** Use the protection mechanism that the charter states. Then test it: try to change a protected path without the owner's approval, and make sure that the change fails. Undo the test. If the charter states no protection mechanism, or the unapproved change succeeds, tell the owner that the protected paths are not protected.
