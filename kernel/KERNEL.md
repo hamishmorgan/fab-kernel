@@ -27,11 +27,7 @@ Record which version of the kernel you got, so that you can get the same files a
 
 ## Contents
 
-| File | Content |
-| --- | --- |
-| [`TERMS.md`](TERMS.md) | The terms of the kernel, with their meanings. |
-| [`CLAUSES.md`](CLAUSES.md) | The clause format, and kernel tracking. |
-| [`charter/CHARTER.md`](charter/CHARTER.md) | The first charter. |
+[`README.md`](README.md) lists the files of the kernel.
 
 ## Update a fab
 

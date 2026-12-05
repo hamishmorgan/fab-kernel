@@ -72,8 +72,8 @@ check_clause() {
   return 0
 }
 
-charter_file="$charter/CHARTER.md"
-[[ -f "$charter_file" ]] || fail "$charter" "no CHARTER.md"
+charter_file="$charter/README.md"
+[[ -f "$charter_file" ]] || fail "$charter" "no README.md"
 
 for target in $( [[ -f "$charter_file" ]] && links "$charter_file"); do
   [[ -f "$charter/$target" ]] || fail "$charter_file" "lists missing area ${target%%/*}"
@@ -83,14 +83,14 @@ for area_dir in "$charter"/*/; do
   area_dir=${area_dir%/}
   area=${area_dir##*/}
   is_name "$area" || fail "$area_dir" "name is not lowercase words separated by hyphens"
-  if [[ -f "$charter_file" ]] && ! links "$charter_file" | grep -qx "$area/AREA.md"; then
+  if [[ -f "$charter_file" ]] && ! links "$charter_file" | grep -qx "$area/README.md"; then
     fail "$charter_file" "does not list area $area"
   fi
   for nested in "$area_dir"/*/; do fail "${nested%/}" "nested directory"; done
 
-  area_file="$area_dir/AREA.md"
+  area_file="$area_dir/README.md"
   if [[ ! -f "$area_file" ]]; then
-    fail "$area_dir" "no AREA.md"
+    fail "$area_dir" "no README.md"
     continue
   fi
   for target in $(links "$area_file"); do

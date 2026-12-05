@@ -32,14 +32,14 @@ expect() {
   fi
 }
 
-expect "no CHARTER.md" 'rm CHARTER.md'
-expect "does not list area trust" 'sed -i "/trust/d" CHARTER.md'
-expect "lists missing area gone" 'echo "2. [Gone](gone/AREA.md)" >> CHARTER.md'
-expect "no AREA.md" 'rm trust/AREA.md'
+expect "c: no README.md" 'rm README.md'
+expect "does not list area trust" 'sed -i "/trust/d" README.md'
+expect "lists missing area gone" 'echo "2. [Gone](gone/README.md)" >> README.md'
+expect "trust: no README.md" 'rm trust/README.md'
 expect "nested directory" 'mkdir trust/sub && cp trust/levels.md trust/sub/'
-expect "does not list clause levels" 'sed -i "/levels.md/d" trust/AREA.md'
+expect "does not list clause levels" 'sed -i "/levels.md/d" trust/README.md'
 expect "lists missing clause levels" 'rm trust/levels.md'
-expect "not lowercase words" 'mv trust/levels.md trust/Levels.md && sed -i "s/levels.md/Levels.md/" trust/AREA.md'
+expect "not lowercase words" 'mv trust/levels.md trust/Levels.md && sed -i "s/levels.md/Levels.md/" trust/README.md'
 expect "no strength" 'sed -i "/^strength:/d" trust/levels.md'
 expect "invalid strength" 'sed -i "s/^strength: default/strength: strong/" trust/levels.md'
 expect "unexpected frontmatter field source" 'sed -i "s/^strength: default/strength: default\nsource: abc123/" trust/levels.md'

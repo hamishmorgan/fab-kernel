@@ -46,6 +46,7 @@ Only `kernel/` is part of the kernel.
 - **Clear, correct, and concise.** Write only what is important, and write it once. Each statement has one reading. Precise means correct, not concrete: "seniority is the largest scope that a person can be accountable for" is abstract but precise. A vague statement has more than one reading. Do not write one.
 - **Broad first, and define before use.** In every document, section, list, and table, and in code, put the broadest and most important concepts first. Refer only to concepts that the reader already knows. A plain introduction at first use is sufficient. A table of terms can be at the end of a document, and its rows also go broad first.
 - **One term for each concept, and one concept for each term.** Use the terms in [`kernel/TERMS.md`](kernel/TERMS.md) and in [Terms](#terms). Add a term in the pull request that first uses it.
+- **A `README.md` in each directory where a reader can ask "what is all this?".** It says what the directory contains. Instructions and other subjects go in other files.
 - **Small files with one subject each.** When several agents change the same tree at the same time, small files rarely conflict, and a long shared file conflicts often.
 - **Simplified Technical English.** Use short sentences and the active voice.
 
@@ -53,7 +54,7 @@ Only `kernel/` is part of the kernel.
 
 1. Start from an issue. A change that does not change meaning, such as a typo fix, can go directly to a pull request.
 2. Keep one topic in each branch and pull request.
-3. Run `tools/check/all.sh` before you push. CI runs the same script. If a tool is missing, the script gets it from the nix development shell in `flake.nix`.
+3. Run `tools/check/all.sh` before you push. [`tools/check/README.md`](tools/check/README.md) describes the checks.
 4. Explain the change in the pull request description. Keep the description correct until the merge, because it becomes the commit message.
 5. Only the maintainer merges. Agents and fabs open issues and pull requests. They never merge.
 6. Each commit on `main` is a complete, reviewed kernel version, and its message describes the change. The repository allows only squash merges, and the pull request title and description become the commit message.
