@@ -1,0 +1,5 @@
+# Check anchors, for example #clauses, as well as files and URLs.
+include_fragments = "full"
+
+# Links to this repository point at main. Relative links check the files in each change.
+exclude = ["^https://github\\.com/hamishmorgan/fab-kernel/"]

@@ -1,0 +1,7 @@
+{
+  "config": {
+    "default": true,
+    // Each paragraph and list item is one line.
+    "MD013": false
+  }
+}

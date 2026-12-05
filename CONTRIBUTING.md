@@ -19,7 +19,7 @@ A clause is the smallest unit of a charter. It has:
 The strengths, weakest first:
 
 | Strength | Use when | Effect |
-|---|---|---|
+| --- | --- | --- |
 | Open | A good value depends on the owner's context. | Bootstrap asks the owner. |
 | Default | A reasonable value exists, but no strong reason prefers it. | Bootstrap copies the clause. |
 | Recommended | A strong reason that applies to most owners supports the value. | Bootstrap copies the clause. Before the owner changes it, the fab shows the reason. |
@@ -29,9 +29,9 @@ Choose the weakest strength that fits. If the value will probably change within 
 ## Layout
 
 | Path | Purpose |
-|---|---|
+| --- | --- |
 | `kernel/` | The kernel. |
-| `tools/` | Tools for work on the kernel, for example the trial harness. |
+| `tools/` | Tools for work on the kernel, for example the checks and the trial harness. |
 | `.github/` | Issue templates and repository settings. |
 | `*.md` in the root | Documents for work on the kernel. |
 
@@ -50,7 +50,7 @@ Only `kernel/` is part of the kernel.
 
 - **Evergreen.** Every file, including code and comments, states how things are, as far as we know.
   - Use the present tense. Do not use words that mark status or time, such as "currently", "for now", "planned", or "not yet".
-  - Do not keep TODO comments, changelogs, decision logs, or ADRs in files. Correct or delete text that is no longer true. Git keeps the history.
+  - Do not keep `TODO` comments, changelogs, decision logs, or ADRs in files. Correct or delete text that is no longer true. Git keeps the history.
   - Put anything that belongs to a time in an issue: decisions, plans, status, and trial results. If the files describe something that does not work, an issue records the gap.
 - **Clear, correct, and concise.** Write only what is important, and write it once. Each statement has one reading. Precise means correct, not concrete: "seniority is the largest scope that a person can be accountable for" is abstract but precise. A vague statement has more than one reading. Do not write one.
 - **Broad first, and define before use.** In every document, section, list, and table, and in code, put the broadest and most important concepts first. Refer only to concepts that the reader already knows. A plain introduction at first use is sufficient. A table of terms can be at the end of a document, and its rows also go broad first.
@@ -61,9 +61,10 @@ Only `kernel/` is part of the kernel.
 
 1. Start from an issue. A change that does not change meaning, such as a typo fix, can go directly to a pull request.
 2. Keep one topic in each branch and pull request.
-3. Explain the change in the pull request description. Keep the description correct until the merge, because it becomes the commit message.
-4. Only the maintainer merges. Agents and fabs open issues and pull requests. They never merge.
-5. Each commit on `main` is a complete, reviewed kernel version, and its message describes the change. The repository allows only squash merges, and the pull request title and description become the commit message.
+3. Run `tools/check/all.sh` before you push. CI runs the same checks.
+4. Explain the change in the pull request description. Keep the description correct until the merge, because it becomes the commit message.
+5. Only the maintainer merges. Agents and fabs open issues and pull requests. They never merge.
+6. Each commit on `main` is a complete, reviewed kernel version, and its message describes the change. The repository allows only squash merges, and the pull request title and description become the commit message.
 
 Fabs that track the kernel follow `main`. A trial fab can follow a branch.
 
@@ -79,7 +80,7 @@ A trial bootstraps a trial fab from one kernel commit or branch, in an empty dir
 ## Issues
 
 | Label | Use |
-|---|---|
+| --- | --- |
 | `kernel` | Work on `kernel/`. |
 | `decision` | A question for the maintainer. Closed `decision` issues are the decision log. |
 | `trial` | A trial report: the kernel commit, how far bootstrap got, where it stopped, which parts of the kernel the agent misread, and usage. |
@@ -91,7 +92,7 @@ A trial bootstraps a trial fab from one kernel commit or branch, in an empty dir
 ## Terms
 
 | Term | Meaning |
-|---|---|
+| --- | --- |
 | fab | One instance of the software factory. |
 | owner | The person who owns a fab and makes its decisions. |
 | charter | The principles and decisions of one fab. It lives in the fab, the owner controls it, and it is the main source of trust in the fab. |
