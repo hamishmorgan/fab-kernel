@@ -13,7 +13,10 @@ if [[ "${1:-}" == --fab ]]; then
   shift
 fi
 charter="${1:-kernel/charter}"
-[[ -d "$charter" ]] || exit 0
+if [[ ! -d "$charter" ]]; then
+  echo "$charter: does not exist"
+  exit 1
+fi
 
 status=0
 fail() {
@@ -27,6 +30,12 @@ frontmatter() { awk 'NR == 1 && $0 != "---" { exit } NR == 1 { next } $0 == "---
 headings() {
   awk 'NR == 1 && $0 == "---" { fm = 1; next } fm && $0 == "---" { fm = 0; next } fm { next }
        /^```/ { code = !code; next } code { next } /^#+ / { print }' "$1"
+}
+# Prints the name of each section that has no content, outside the frontmatter.
+empty_sections() {
+  awk 'NR == 1 && $0 == "---" { fm = 1; next } fm && $0 == "---" { fm = 0; next } fm { next }
+       /^```/ { code = !code } !code && /^#+ / { if (s != "" && !c) print s; s = (/^## /) ? substr($0, 4) : ""; c = 0; next }
+       NF { c = 1 } END { if (s != "" && !c) print s }' "$1"
 }
 # Prints the targets of the markdown links in a file.
 links() { grep -o '](\([^)]*\))' "$1" | sed 's/^](//; s/)$//' || true; }
@@ -73,6 +82,7 @@ check_clause() {
         ;;
     esac
   done < <(headings "$file")
+  while IFS= read -r section; do fail "$file" "empty section $section"; done < <(empty_sections "$file")
   ((titles == 0)) && fail "$file" "no title"
   ((titles > 1)) && fail "$file" "more than one title"
   [[ -n "${has[Reason]:-}" ]] || fail "$file" "no Reason"
@@ -88,9 +98,19 @@ check_clause() {
 
 charter_file="$charter/README.md"
 [[ -f "$charter_file" ]] || fail "$charter" "no README.md"
-if ((fab)) && [[ -f "$charter_file" ]] && ! frontmatter "$charter_file" | grep -q '^kernel:'; then
-  fail "$charter_file" "no kernel field"
+if ((fab)) && [[ -f "$charter_file" ]]; then
+  kernel=$(frontmatter "$charter_file" | sed -n "s/^kernel:[[:space:]]*//p")
+  if ! frontmatter "$charter_file" | grep -q "^kernel:"; then
+    fail "$charter_file" "no kernel field"
+  elif [[ -z "$kernel" ]]; then
+    fail "$charter_file" "kernel field has no value"
+  fi
 fi
+
+# A charter contains only its README.md and one directory for each area.
+for file in "$charter"/*; do
+  [[ -d "$file" || "$file" == "$charter_file" ]] || fail "$file" "unexpected file"
+done
 
 for target in $( [[ -f "$charter_file" ]] && links "$charter_file" | grep -E "^[^/]+/README\.md$"); do
   [[ -f "$charter/$target" ]] || fail "$charter_file" "lists missing area ${target%%/*}"
@@ -104,6 +124,9 @@ for area_dir in "$charter"/*/; do
     fail "$charter_file" "does not list area $area"
   fi
   for nested in "$area_dir"/*/; do fail "${nested%/}" "nested directory"; done
+  for file in "$area_dir"/*; do
+    [[ -d "$file" || "$file" == *.md ]] || fail "$file" "unexpected file"
+  done
 
   area_file="$area_dir/README.md"
   if [[ ! -f "$area_file" ]]; then
