@@ -22,15 +22,15 @@ Before you start, do the steps in [Requirements](KERNEL.md#requirements) and [Ge
    2. Otherwise, ask the question, and give the factors. If a factor is about the environment, look at the environment, and tell the owner what you find.
    3. Write the answer as the `Value`, and the owner's reason as the `Reason`.
    4. If the owner wants to answer later, leave the clause without a `Value`.
-4. **Write the trust record of the fab.** Do what the clauses in the `trust` area of the charter say. The fab is one of its own projects, so it has a trust record. Its first rules make the charter and the trust record protected paths. Do not set up the protection mechanism: bootstrap only records the trust levels.
-5. **Point agents to the charter.** Do what the clause `trust/charter-first` says, for each agent harness that the fab uses. Use the instruction that the agent harness loads automatically.
+4. **Point agents to the charter.** Do what the clause `trust/charter-first` says, for each agent harness that the fab uses. Use the instruction that the agent harness loads automatically.
+5. **Write the trust record of the fab.** Do what the clauses in the `trust` area of the charter say. The fab is one of its own projects, so it has a trust record. Its first rules give the paths in `trust/protected-paths` the level `protected`. Do not set up the protection mechanism: bootstrap only records the trust levels.
 6. **Review the charter with the owner.** Show the owner:
    - each recommended clause, with its value and its reason
    - each answer that you found in an earlier source, with that source
    - each open clause that has no value
    - each answer that makes an indicator of a recommended clause false, with that indicator
-   - the trust record, and the instructions from step 5
+   - the instructions from step 4, and the trust record
 
    The owner can change, delete, or add clauses, and can keep an answer that conflicts with an indicator. Before the owner changes a recommended clause, show its reason.
-7. **Verify the fab.** Make sure that the charter follows [`CLAUSES.md`](CLAUSES.md): each clause from the kernel has `source`, the `README.md` of the charter has `kernel`, and each open clause has a `Value` or the owner chose to answer later. Make sure that the trust record and the instructions from step 5 exist. Correct each problem before the commit.
+7. **Verify the fab.** Make sure that the charter follows [`CLAUSES.md`](CLAUSES.md): each clause from the kernel has `source`, the `README.md` of the charter has `kernel`, and each open clause has a `Value` or the owner chose to answer later. Make sure that the instructions from step 4 and the trust record exist. Correct each problem before the commit.
 8. **Commit the fab, with the owner's approval.** This is the first change to the fab. Record the owner's approval with it. Use the version control identity that the environment has. Do not make one up. If the environment has none, ask the owner.
