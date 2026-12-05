@@ -1,18 +1,22 @@
 # fab-kernel
 
-The specification for **fab**: a software factory that builds itself.
+A starting point for **fab**: a software factory that builds itself.
 
 ## Why
 
 Everyone who builds with agents makes different choices: which agents and models, which tracker, how much to review, what good code means, and how much to spend. These choices are not cosmetic. They decide how the whole factory works. And many of them will be different in six months.
 
-So fab does not make those choices. The kernel defines only what any software factory needs, whoever owns it and whenever it runs. Everything else is your decision. The factory asks you, records your answers, and builds itself to fit them. When your answers change, it rebuilds itself to fit again.
+So the kernel does not make those choices for you. It is our best current attempt at a healthy starting point: principles that we recommend, sensible defaults, and the questions that only you can answer. The factory asks you those questions, writes your answers into its own charter, and builds itself to fit.
+
+From then on, the charter is yours. You can keep it in step with the kernel, or take it somewhere completely different. Both are valid.
 
 ## What this repository contains
 
 The kernel is a small set of markdown documents. It contains no code.
 
 An agent reads the kernel and builds the factory from nothing. At first, the agent does each job by hand, as the documents describe. Then the factory replaces its manual steps with code, one step at a time. When the factory runs, it maintains itself and your other projects.
+
+The kernel is an experiment. We change it as we learn which principles and defaults make a healthy factory.
 
 ## How to use it
 
@@ -30,19 +34,18 @@ Read that file first and follow it.
 
 The repository is private at the moment, so the agent must have access to it through your git credentials.
 
-An existing fab updates itself. It finds changes to the kernel and changes itself until it conforms.
-
 ## Key concepts
 
-This is a summary. `kernel/KERNEL.md` is the authority.
+This is a summary. The kernel itself is the authority.
 
-- **Kernel and choices.** The kernel contains only rules that are the same for everyone. Your choices are separate: the fab asks you for them and records them. The kernel marks each of its rules as an invariant or as a default that your choices can override.
-- **Trust root.** Humans own the kernel and your choices. A fab reads both and can propose changes to them, but a fab never applies them. The fab can rebuild everything else.
+- **Recommendations, defaults, and questions.** The kernel contains three kinds of guidance. A recommendation is a principle that we think is important, with the reason. A default is a reasonable starting value. A question has no good answer without your context, so the factory asks you. You can change all of them.
+- **Charter.** Each fab has a charter: its principles and decisions. Bootstrap makes the first charter from the kernel and your answers. The charter is the main source of trust in a fab.
+- **Trust levels.** Not all parts of a fab have the same level of trust. A change to a part needs approval that matches its level. The charter and the files that protect it are protected paths, at the highest level. Bootstrap helps you protect them.
 - **Self-building.** Each component starts as a manual procedure that an agent follows (L0). Then it becomes a simple script (L1). Then it becomes a full implementation (L2).
-- **Gates and risk tiers.** Each change goes through gates: tests, lint, reviews, and more. A risk estimate decides if the change merges automatically or if a human must look at it. Your choices set how much risk can merge without you.
-- **Friction.** Agents never work around a gate. They report the problem. Changes that make a gate less strict are welcome when the evidence supports them.
-- **Kernel sync.** Each fab records which kernel commit it conforms to. When the kernel changes, the fab changes itself until it passes the new acceptance suite.
-- **One fab, many projects.** One fab serves all projects that share the same accounts and trust level. The fab is its own first project.
+- **Gates and risk.** Each change goes through gates: tests, lint, reviews, and more. A risk estimate decides if the change merges automatically or if a human must look at it. Your charter sets how much risk can merge without you.
+- **Friction.** Agents do not work around a gate. They report the problem. Changes that make a gate less strict are welcome when the evidence supports them.
+- **Kernel tracking.** A fab can track the kernel. When the kernel changes, the fab proposes matching changes to its charter, and you accept or reject each one. A fab can also stop tracking the kernel.
+- **One fab, many projects.** One fab can serve many projects. The fab is its own first project.
 
 ## Contributing
 
