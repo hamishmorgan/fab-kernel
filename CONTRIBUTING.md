@@ -63,7 +63,7 @@ Only `kernel/` is part of the kernel.
 2. Keep one topic in each branch and pull request.
 3. Explain the change in the pull request.
 4. Only the maintainer merges. Agents and fabs open issues and pull requests. They never merge.
-5. Use squash merges, so that each kernel change is one commit.
+5. Each commit on `main` is a complete, reviewed kernel version, and its message describes the change. The repository allows only squash merges, and the pull request title and description become the commit message.
 
 Fabs that track the kernel follow `main`. A trial fab can follow a branch.
 
