@@ -1,8 +1,20 @@
 #!/usr/bin/env bash
-# Runs the same checks as CI. Markdown lint and the link check run only if
-# markdownlint-cli2 and lychee are installed.
+# Runs the same checks as CI.
+# If a tool is missing, the script runs again inside the nix development shell from flake.nix.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
+
+missing=()
+for tool in lychee markdownlint-cli2; do
+  command -v "$tool" > /dev/null || missing+=("$tool")
+done
+if ((${#missing[@]})); then
+  if [[ -z "${IN_NIX_SHELL:-}" ]] && command -v nix > /dev/null; then
+    exec nix --extra-experimental-features "nix-command flakes" develop --command "$0" "$@"
+  fi
+  echo "Missing tools: ${missing[*]}. Install nix, or install the tools that flake.nix lists." >&2
+  exit 1
+fi
 
 status=0
 run() {
@@ -10,16 +22,9 @@ run() {
   shift
   "$@" || status=1
 }
-optional() {
-  if command -v "$2" > /dev/null; then
-    run "$@"
-  else
-    echo "== $1: skipped, $2 is not installed"
-  fi
-}
 
 run "kernel structure" tools/check/kernel-structure.sh
 run "evergreen words" tools/check/evergreen.sh
-optional "markdown lint" markdownlint-cli2 "**/*.md"
-optional "links" lychee --no-progress --config lychee.toml "./**/*.md"
+run "markdown lint" markdownlint-cli2 "**/*.md"
+run "links" lychee --no-progress --config lychee.toml "./**/*.md"
 exit "$status"

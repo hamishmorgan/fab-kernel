@@ -34,6 +34,7 @@ Choose the weakest strength that fits. If the value will probably change within 
 | `tools/` | Tools for work on the kernel, for example the checks and the trial harness. |
 | `.github/` | Issue templates and repository settings. |
 | `*.md` in the root | Documents for work on the kernel. |
+| Other files in the root | Development tools, with pinned versions in `flake.nix`, and settings for the checks. |
 
 Only `kernel/` is part of the kernel.
 
@@ -61,7 +62,7 @@ Only `kernel/` is part of the kernel.
 
 1. Start from an issue. A change that does not change meaning, such as a typo fix, can go directly to a pull request.
 2. Keep one topic in each branch and pull request.
-3. Run `tools/check/all.sh` before you push. CI runs the same checks.
+3. Run `tools/check/all.sh` before you push. CI runs the same script. If a tool is missing, the script gets it from the nix development shell in `flake.nix`.
 4. Explain the change in the pull request description. Keep the description correct until the merge, because it becomes the commit message.
 5. Only the maintainer merges. Agents and fabs open issues and pull requests. They never merge.
 6. Each commit on `main` is a complete, reviewed kernel version, and its message describes the change. The repository allows only squash merges, and the pull request title and description become the commit message.

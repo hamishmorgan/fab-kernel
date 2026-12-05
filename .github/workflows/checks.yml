@@ -9,29 +9,13 @@ permissions:
   contents: read
 
 jobs:
-  scripts:
-    name: Kernel structure and evergreen words
+  checks:
+    name: Checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: tools/check/kernel-structure.sh
-      - run: tools/check/evergreen.sh
-
-  markdown-lint:
-    name: Markdown lint
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: DavidAnson/markdownlint-cli2-action@913db5cf77ef624b914090bad9e1615f7f6e099d # v25.0.0
-        with:
-          globs: "**/*.md"
-
-  links:
-    name: Links
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
-        with:
-          args: --no-progress --config lychee.toml "./**/*.md"
-          fail: true
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+      - run: tools/check/all.sh
+        env:
+          # Lychee uses the token for links to github.com, which have a low rate limit without one.
+          GITHUB_TOKEN: ${{ github.token }}
