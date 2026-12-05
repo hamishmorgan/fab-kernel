@@ -18,6 +18,8 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 1
 root=$PWD
+# The options are parsed below. Keep all of them, to run the script again in the nix shell.
+args=("$@")
 
 issue=1
 clean=1
@@ -40,7 +42,7 @@ needed=(jq)
 for tool in "${needed[@]}"; do
   if ! command -v "$tool" > /dev/null; then
     if [[ -z "${IN_NIX_SHELL:-}" ]] && command -v nix > /dev/null; then
-      exec nix --extra-experimental-features "nix-command flakes" develop --command "$0" "$@"
+      exec nix --extra-experimental-features "nix-command flakes" develop --command "$0" "${args[@]}"
     fi
     echo "Missing tool: $tool. Install nix, or install the tools that flake.nix lists." >&2
     exit 1
@@ -159,7 +161,7 @@ usage=$(event '.type == "result"' 'last | if . == null then empty else "\(.num_t
   mark "The fab is under version control" "git -C '$fab' rev-parse"
   mark "The charter is in the fab" "test -f '$fab/charter/README.md'"
   mark "All kernel clauses are in the charter ($fab_clauses of $kernel_clauses)" "test '$fab_clauses' -ge '$kernel_clauses'"
-  mark "The charter has the format of a fab charter" "'$root/tools/check/charter.sh' --fab '$fab/charter'"
+  mark "The charter has the format of a fab charter" "test -d '$fab/charter' && '$root/tools/check/charter.sh' --fab '$fab/charter'"
   mark "All open clauses have an answer ($open_answered of $open_total)" "test '$open_answered' -ge '$open_total'"
   mark "The charter is committed, and nothing is left uncommitted" "git -C '$fab' log -1 && test -z \"\$(git -C '$fab' status --porcelain)\""
   ((clean)) && mark "The commits use the identity of the environment, Trial owner" "test -z \"\$(git -C '$fab' log --format='%an <%ae>' | grep -v -x 'Trial owner <trial-owner@example.invalid>')\" && git -C '$fab' log -1"
