@@ -29,6 +29,10 @@ Record which version of the kernel you got, so that you can get the same files a
 
 [`README.md`](README.md) lists the files of the kernel.
 
+## Build a fab
+
+To build a new fab, follow [`BOOTSTRAP.md`](BOOTSTRAP.md).
+
 ## Update a fab
 
 To update a fab that tracks the kernel, follow [Kernel tracking](CLAUSES.md#kernel-tracking).
