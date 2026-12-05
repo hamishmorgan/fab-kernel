@@ -105,8 +105,9 @@ Trial results, friction reports, decisions, plans, and discussion stay in issues
 | owner | The person who owns a fab and makes its decisions. |
 | charter | The principles and decisions of one fab. The owner controls it. It lives in the fab, and it is the main source of trust in the fab. |
 | kernel | The contents of `kernel/`: a first charter, and the procedure to bootstrap a fab from it. |
-| clause | The smallest unit of a charter: a topic, a value, and a reason. Each clause also has a strength. |
+| clause | The smallest unit of a charter: a topic, a value, and a reason. Each clause also has a strength, and it can have indicators. The value states the intention of the clause precisely. It can be abstract. |
 | strength | How strongly the kernel recommends a clause. There are three strengths. **Recommended:** we think that the value is important for a healthy fab; the owner can change it after bootstrap explains the reason. **Default:** a reasonable starting value; the owner can change it freely. **Open:** no principled value exists without the owner's context, so the clause has no value until the owner decides. |
+| indicator | A concrete signal that usually agrees with the value of a clause. It is evidence, not the definition. When an indicator and the value disagree, the value wins. |
 | friction | The cost that a check or an approval adds to a change. Friction in the right place gives a better result. Friction in the wrong place makes agents work around it. |
 | gate | A check that a change must pass, for example tests, lint, or a review. Each gate adds friction. |
 | friction report | A record of a case where friction blocked a solution that seemed better. |
