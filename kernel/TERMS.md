@@ -19,6 +19,7 @@ The kernel uses these terms, with these meanings only. The most important terms 
 | gate | A check that a change must pass, for example tests, lint, or a review. |
 | friction report | A record of friction that blocked a solution that seemed better. |
 | trust level | How much approval a change to a path in a fab needs. |
+| trust record | The list of rules that gives the trust level of each path in one project. |
 | protected path | A path in a fab at the highest trust level, for example the charter. |
 | proposal | A change that waits for approval, with its evidence and its risk. |
 | kernel version | One state of the kernel. A fab records it, so that it can get the same files again. |

@@ -15,6 +15,10 @@ An open clause never suggests an answer. A suggestion biases the owner. If a str
 
 The owner can answer an open clause later. Until then, the clause has no value, and the fab asks the owner when it needs the decision.
 
+## Conflicts
+
+If two clauses conflict, an agent does not choose between them. It stops, and asks the owner. The kernel gives no rule for which clause wins, because such a rule makes a decision for the owner.
+
 ## Files
 
 A charter is a directory:
