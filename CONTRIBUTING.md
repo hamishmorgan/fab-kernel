@@ -23,6 +23,7 @@ If the value will probably change within six months, the clause is open. A fact 
 | `kernel/` | The kernel. |
 | `tools/` | Tools for work on the kernel, for example the checks and the trial harness. |
 | `.github/` | Issue templates and repository settings. |
+| `.githooks/` | Git hooks, for example the secret check before each commit. |
 | `*.md` in the root | Documents for work on the kernel. |
 | `LICENSE` | The license of the repository: MIT. |
 | Other files in the root | Development tools, with pinned versions in `flake.nix`, and settings for the checks. |

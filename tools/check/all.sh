@@ -5,7 +5,7 @@ set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
 missing=()
-for tool in lychee markdownlint-cli2 shellcheck jq; do
+for tool in lychee markdownlint-cli2 shellcheck jq gitleaks; do
   command -v "$tool" > /dev/null || missing+=("$tool")
 done
 if ((${#missing[@]})); then
@@ -27,7 +27,8 @@ run "kernel structure" tools/check/kernel-structure.sh
 run "evergreen words" tools/check/evergreen.sh
 run "charter format" tools/check/charter.sh
 run "charter check tests" tools/check/test-charter.sh
-run "shell scripts" shellcheck tools/*/*.sh
+run "shell scripts" shellcheck tools/*/*.sh .githooks/pre-commit
+run "secrets" gitleaks git --no-banner --redact .
 run "markdown lint" markdownlint-cli2 "**/*.md"
 run "links" lychee --no-progress --config lychee.toml "./**/*.md"
 exit "$status"
