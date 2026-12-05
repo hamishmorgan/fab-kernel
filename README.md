@@ -4,17 +4,15 @@ The kernel for **fab**, a software factory that builds itself. The kernel is the
 
 ## Why
 
-Everyone who builds with agents makes different choices: which agents and models, which tracker, how much to review, what good code means, and how much to spend. These choices are not cosmetic. They decide how the whole factory works. And many of them will be different in six months.
+Everyone who builds with agents makes different choices: which agents and models, which tracker, how much to review, what good code means, and how much to spend. These choices shape the whole factory, and many of them change within months.
 
-So the kernel does not make those choices for you. It is our best attempt at a healthy starting point: a first charter, made of clauses. Some clauses we recommend, some are sensible defaults, and some are open questions that only you can answer. The factory asks you the open questions, writes your answers into its own charter, and builds itself to fit.
+So the kernel does not make these choices for you. It gives a first charter, made of clauses. We recommend some clauses, some are defaults, and some are open questions that only you can answer. The factory asks you the open questions, writes your answers into its own charter, and builds itself to fit.
 
-From then on, the charter is yours. You can keep it in step with the kernel, or take it somewhere completely different. Both are valid.
+From then on, the charter is yours. You can keep it in step with the kernel, or take it somewhere different.
 
-## What this repository contains
+## What the kernel is
 
-The kernel is a small set of markdown documents. It contains no code.
-
-An agent reads the kernel and builds the factory. It starts with the agent setup that you already have: one agent in one session, or your own tools and workers. Over time, the factory takes over that work, one step at a time, and replaces agent steps with code. When the factory runs, it maintains itself and your other projects.
+The kernel is a small set of markdown documents, with no code. An agent reads it and builds the factory, starting with the agent setup that you already have. Over time, the factory takes over that work and replaces agent steps with code. Then it maintains itself and your other projects.
 
 ## How to use it
 
@@ -26,21 +24,19 @@ https://github.com/hamishmorgan/fab-kernel/blob/main/kernel/KERNEL.md
 Read that file first and follow it.
 ```
 
-`KERNEL.md` tells the agent everything else. When the agent needs a decision from you, it stops and asks.
-
-The agent needs read access to this repository.
+The agent needs read access to this repository. When it needs a decision from you, it stops and asks.
 
 ## Key concepts
 
-This is a summary. The kernel itself is the authority.
+This is a summary. The kernel is the authority.
 
-- **Charter.** Each fab has a charter: the principles and decisions that the fab obeys. Bootstrap makes the first charter from the kernel and your answers. After that, the charter belongs to your fab. It is the main source of trust in the fab.
-- **Clauses.** A charter is made of clauses. Each clause has a strength: *recommended* (we think it matters, and we say why), *default* (a reasonable start), or *open* (only you can answer it, so the factory asks you). You can change every clause.
-- **Deliberate friction.** A factory works by friction in the right places. Each gate adds friction to a change: tests, lint, reviews, and more. A risk estimate decides where friction is worth its cost. A low-risk change merges automatically, and a high-risk change waits for a human. Clauses in your charter set how much risk can merge without you. Friction in the wrong place makes agents work around it. So agents report it instead, and you can change the clause.
-- **Trust levels.** Not all parts of a fab need the same friction. Each part has a trust level, and a change to a part needs approval that matches its level. The charter and the files that protect it are protected paths, at the highest level. Bootstrap helps you protect them.
-- **Self-building.** Each job starts with your existing agent setup (L0). Then it becomes a simple script (L1). Then it becomes a full component (L2).
-- **Kernel tracking.** A fab can track the kernel. When the kernel changes, the fab proposes matching changes to the clauses in its charter, and you accept or reject each one. A fab can also stop tracking the kernel.
-- **One fab, many projects.** One fab can serve many projects. The fab is its own first project.
+- **Charter.** The principles and decisions that a fab obeys. Bootstrap writes the first charter from the kernel and your answers. After that, the charter belongs to your fab, and it is the main source of trust in the fab.
+- **Clauses.** The parts of a charter. Each clause is *recommended* (we think it matters, and we say why), *default* (a reasonable start), or *open* (you decide). You can change every clause.
+- **Deliberate friction.** Gates, such as tests, lint, and reviews, add friction to each change. A risk estimate puts friction where it is worth its cost: low-risk changes merge automatically, and high-risk changes wait for you. Your charter sets the threshold. When friction blocks a better solution, agents report it instead of working around it.
+- **Trust levels.** Different parts of a fab get different amounts of friction. The charter and the files that protect it get the most: the kernel recommends that only you can approve changes to them.
+- **Self-building.** Each job starts with your existing agent setup, then becomes a script, then a full component.
+- **Kernel tracking.** This is optional. When the kernel changes, the fab proposes matching changes to its charter, and you accept or reject each one.
+- **One fab, many projects.** The fab is its own first project.
 
 ## Contributing
 
