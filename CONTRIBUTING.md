@@ -32,7 +32,7 @@ Only `kernel/` is part of the kernel.
 
 ### Rules for `kernel/`
 
-- Bootstrap needs only four capabilities: files, disk read and write, version control with atomic commits and revert, and command execution. These are requirements of bootstrap, not rules for a fab.
+- Bootstrap needs only the capabilities in the requirements of [`kernel/KERNEL.md`](kernel/KERNEL.md#requirements). These are requirements of bootstrap, not rules for a fab.
 - Name no specific tool, agent harness, or service. A fab discovers what is available, and the owner chooses.
 - Use markdown only, with frontmatter for structured data.
 - Put no agent instruction file, such as `AGENTS.md` or `CLAUDE.md`, in `kernel/`. Bootstrap copies `kernel/` into each fab, and some agent harnesses load such files automatically.
@@ -62,11 +62,11 @@ Only `kernel/` is part of the kernel.
 5. Only the maintainer merges. Agents and fabs open issues and pull requests. They never merge.
 6. Each commit on `main` is a complete, reviewed kernel version, and its message describes the change. The repository allows only squash merges, and the pull request title and description become the commit message.
 
-Fabs that track the kernel follow `main`. A trial fab can follow a branch.
+Each commit on `main` is a kernel version that a fab can use. A trial fab can use a branch.
 
 ## Review
 
-- All changes are welcome, including changes that weaken a clause or a gate. A gate that is too strict makes agents work around it, and that does as much damage as a weak gate.
+- All changes are welcome, including changes that weaken a clause or a gate. The clause [`trust/change-proposals`](kernel/charter/trust/change-proposals.md) gives the reason.
 - We judge changes to `kernel/` on evidence: friction reports, trial results, or escaped defects. A change to a clause about gates, risk, or trust also shows the risk that it adds, and why a narrower change is not sufficient.
 
 ## Trials

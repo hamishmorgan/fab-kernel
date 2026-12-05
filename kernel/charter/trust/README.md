@@ -1,6 +1,6 @@
 # Trust
 
-Who approves each change to a fab, and how the fab protects the parts that need the most approval.
+Who approves each change to a fab, and how the fab protects the paths that need the most approval.
 
 1. [Trust levels](levels.md)
 2. [Protected paths](protected-paths.md)

@@ -115,7 +115,7 @@ A recommended clause has the same form as the fab clause above, without `## Ques
 
 ## Kernel tracking
 
-Each fab records the last kernel version that it compared its charter with, in the `kernel` field in the frontmatter of the `README.md` of its charter. If the `README.md` has no frontmatter, the fab adds it. Bootstrap sets the field.
+Each fab records the last kernel version that it compared its charter with, in the `kernel` field in the frontmatter of the `README.md` of its charter. If the `README.md` has no frontmatter, the fab adds it. Bootstrap sets the field to the kernel version that it used. In a fab that does not track the kernel, the field stays at that version.
 
 When the kernel changes, a fab that tracks the kernel compares the kernel charter at `kernel` with the kernel charter at the new version. For each clause that changed, it makes one proposal:
 
