@@ -45,7 +45,7 @@ Only `kernel/` is part of the kernel.
   - Put anything that belongs to a time in an issue: decisions, plans, status, and trial results. If the files describe something that does not work, an issue records the gap.
 - **Clear, correct, and concise.** Write only what is important, and write it once. Each statement has one reading. Precise means correct, not concrete: "seniority is the largest scope that a person can be accountable for" is abstract but precise. A vague statement has more than one reading. Do not write one.
 - **Broad first, and define before use.** In every document, section, list, and table, and in code, put the broadest and most important concepts first. Refer only to concepts that the reader already knows. A plain introduction at first use is sufficient. A table of terms can be at the end of a document, and its rows also go broad first.
-- **One term for each concept, and one concept for each term.** Use the terms in the table below. Add a term in the pull request that first uses it.
+- **One term for each concept, and one concept for each term.** Use the terms in [`kernel/TERMS.md`](kernel/TERMS.md) and in [Terms](#terms). Add a term in the pull request that first uses it.
 - **Small files with one subject each.** When several agents change the same tree at the same time, small files rarely conflict, and a long shared file conflicts often.
 - **Simplified Technical English.** Use short sentences and the active voice.
 
@@ -83,25 +83,9 @@ A trial bootstraps a trial fab from one kernel commit or branch, in an empty dir
 
 ## Terms
 
+[`kernel/TERMS.md`](kernel/TERMS.md) defines the terms of the kernel. This repository also uses these terms:
+
 | Term | Meaning |
 | --- | --- |
-| fab | One instance of the software factory. |
-| owner | The person who owns a fab and makes its decisions. |
-| charter | The principles and decisions of one fab. It lives in the fab, the owner controls it, and it is the main source of trust in the fab. |
-| kernel | The contents of `kernel/`: a first charter, and the bootstrap procedure. |
-| bootstrap | The procedure that builds a fab from the kernel. |
-| clause | The smallest unit of a charter: one principle or one decision. See [`kernel/CLAUSES.md`](kernel/CLAUSES.md). |
-| strength | How strongly the kernel recommends a clause: open, default, or recommended. |
-| area | A group of related clauses: one directory in a charter. |
-| indicator | A concrete signal that usually agrees with the value of a clause. It is evidence only. |
-| project | A codebase that a fab builds and maintains. The fab itself is one of its projects. |
-| component | A part of a fab that does one job. |
-| friction | The cost that a check or an approval adds to a change. |
-| gate | A check that a change must pass, for example tests, lint, or a review. |
-| friction report | A record of friction that blocked a solution that seemed better. |
-| trust level | How much approval a change to a part of a fab needs. |
-| protected path | A part of a fab at the highest trust level, for example the charter. |
-| kernel tracking | A fab's option to receive kernel changes as proposals for its charter. |
-| agent harness | The program that runs an agent and gives it tools. |
 | trial fab | A temporary fab that tests one kernel commit or branch. |
 | maintainer | The owner of this repository. |
