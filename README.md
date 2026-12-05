@@ -4,19 +4,9 @@ The specification for **fab**: a software factory that builds itself.
 
 ## Why
 
-Coding agents can now write most code. The limit has moved to three other places: review, verification, and cost.
+Everyone who builds with agents makes different choices: which agents and models, which tracker, how much to review, what good code means, and how much to spend. These choices are not cosmetic. They decide how the whole factory works. And many of them will be different in six months.
 
-Most software factory tools have the same three problems:
-
-- **They do too much in one tool.** You cannot replace one part without the rest.
-- **They need a human to review each change in detail.** The factory can go only as fast as its reviewer.
-- **They assume one vendor, one agent harness, and a large token budget.**
-
-fab takes the opposite approach to each problem:
-
-- **Small components with one job each**, joined by plain contracts. You can replace each component independently.
-- **Strong automatic verification, and a risk estimate for each change.** Humans review only where the risk makes it necessary. The factory earns more trust over time.
-- **Portable and economical.** The kernel assumes only files, disk access, version control, and commands. It works with any agent harness, and it is designed to run on flat-price subscriptions.
+So fab does not make those choices. The kernel defines only what any software factory needs, whoever owns it and whenever it runs. Everything else is your decision. The factory asks you, records your answers, and builds itself to fit them. When your answers change, it rebuilds itself to fit again.
 
 ## What this repository contains
 
@@ -46,9 +36,10 @@ An existing fab updates itself. It finds changes to the kernel and changes itsel
 
 This is a summary. `kernel/KERNEL.md` is the authority.
 
-- **Kernel and trust root.** A human owns the kernel. A fab reads the kernel and can propose changes to it, but a fab never applies them. The fab can rebuild everything else.
+- **Kernel and choices.** The kernel contains only rules that are the same for everyone. Your choices are separate: the fab asks you for them and records them. The kernel marks each of its rules as an invariant or as a default that your choices can override.
+- **Trust root.** Humans own the kernel and your choices. A fab reads both and can propose changes to them, but a fab never applies them. The fab can rebuild everything else.
 - **Self-building.** Each component starts as a manual procedure that an agent follows (L0). Then it becomes a simple script (L1). Then it becomes a full implementation (L2).
-- **Gates and risk tiers.** Each change goes through gates: tests, lint, reviews, and more. A risk estimate decides if the change merges automatically or if a human must look at it.
+- **Gates and risk tiers.** Each change goes through gates: tests, lint, reviews, and more. A risk estimate decides if the change merges automatically or if a human must look at it. Your choices set how much risk can merge without you.
 - **Friction.** Agents never work around a gate. They report the problem. Changes that make a gate less strict are welcome when the evidence supports them.
 - **Kernel sync.** Each fab records which kernel commit it conforms to. When the kernel changes, the fab changes itself until it passes the new acceptance suite.
 - **One fab, many projects.** One fab serves all projects that share the same accounts and trust level. The fab is its own first project.

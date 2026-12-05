@@ -30,9 +30,17 @@ This file adds rules and context that agents need in addition to those documents
 
 This section gives background that the other documents do not. Use it to make decisions that agree with the design.
 
-### The owner's goal
+### The main principle
 
-The owner wants a factory that does not depend on human review. Gates, verification, and the risk estimate must get better over time, so that more changes can merge without a human. Do not design processes that need a human for each change. The kernel itself is the one exception: the owner reviews all kernel changes on purpose.
+Each person has different preferences, and those preferences decide how the whole factory works, not only its surface. Many of them change within months. So the kernel tries to define nothing that a reasonable person would decide differently, and nothing that will probably be different in six months. Use the test in `CONTRIBUTING.md` for each rule that you add.
+
+The owner of this repository has strong preferences, and some of them appear below. They are **the owner's choices for the owner's fab**. They are not kernel rules. When you design the kernel, make sure that these choices are possible, but do not make them mandatory.
+
+### The owner's goals
+
+The owner wants a factory that does not depend on human review. Gates, verification, and the risk estimate must get better over time, so that more changes can merge without a human. The kernel must make this possible. Another owner can choose to review everything, and the kernel must make that possible too.
+
+The kernel itself is an exception: the owner reviews all kernel changes on purpose.
 
 ### Why the trust root is separate
 
@@ -45,7 +53,7 @@ A factory that can change its own gates will make them easier to pass, over time
 
 ### Why cost matters
 
-The owner pays for this personally. Factories at companies can spend hundreds of dollars a day on tokens. That is not acceptable here. Designs must:
+The owner pays for this personally. Factories at companies can spend hundreds of dollars a day on tokens. That is not acceptable for this owner. The kernel must make these choices possible:
 
 - run mainly on flat-price subscriptions, with a capped pay-per-use overflow
 - use deterministic code for control flow, not a model, so that no tokens are spent on scheduling, polling, or bookkeeping
@@ -54,6 +62,7 @@ The owner pays for this personally. Factories at companies can spend hundreds of
 
 ### Common mistakes
 
+- Putting a personal choice in `kernel/` as an invariant, for example a language, a tool, a review policy, or a budget.
 - Naming a specific tool, harness, or service in `kernel/`.
 - Adding history, logs, or trial results to files instead of issues.
 - Writing detailed definitions in the README instead of in the kernel.

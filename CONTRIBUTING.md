@@ -13,6 +13,20 @@ This document tells you how work on the kernel is done. It applies to humans and
 | `CONTRIBUTING.md` | This document. | Applies to work on the kernel, not to fabs. |
 | `AGENTS.md` | Additional context and rules for agents. | Applies to work on the kernel, not to fabs. |
 
+### What belongs in the kernel
+
+Before you add a rule, a value, or a default to `kernel/`, ask two questions:
+
+1. **Could a reasonable person decide this differently?** If yes, it is a personal choice, not a kernel rule. The kernel can only define the question, and the mechanism that records the answer.
+2. **Will this probably be different in six months?** If yes, it does not belong in the kernel. A fab discovers it or asks for it.
+
+This goal is hard to reach completely. So the kernel marks each rule as one of two kinds:
+
+- **Invariant:** the same for every fab. A fab must obey it.
+- **Default:** an opinion that applies only when the owner's choices do not override it.
+
+If you are not sure which kind a rule is, make it a default.
+
 ### Rules for `kernel/`
 
 - The kernel must be portable. It can assume only these four things:
@@ -70,7 +84,10 @@ Trial results, friction reports, and discussion stay in issues. They never go in
 |---|---|
 | fab | One instance of the software factory. |
 | kernel | The contents of `kernel/`. The specification and trust root for all fabs. |
-| trust root | The part of the system that the factory cannot change. Only the owner changes it. |
+| trust root | The parts of the system that the factory cannot change: the kernel and the owner's choices. Only humans change them. |
+| choices | One owner's decisions for their fab: tools, values, risk appetite, budget. Human-owned and separate from the kernel. |
+| invariant | A kernel rule that is the same for every fab. |
+| default | A kernel rule that applies only when the owner's choices do not override it. |
 | trial instance | A temporary fab that tests a kernel version. It works only on scratch projects. |
 | production instance | The fab that does real work. |
 | slot | A position in the factory for one component, for example the store or the gates. |
