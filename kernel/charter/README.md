@@ -4,3 +4,4 @@ The first charter for a fab. Bootstrap copies it into the fab, and asks the owne
 
 1. [Trust](trust/README.md): who approves each change, and how the fab protects the parts that need the most approval.
 2. [Records](records/README.md): what the fab writes down, and what it finds again when it needs it.
+3. [Kernel](kernel/README.md): how the fab relates to the kernel after bootstrap.
