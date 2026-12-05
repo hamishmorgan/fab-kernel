@@ -14,11 +14,14 @@ The kernel uses these terms, with these meanings only. The most important terms 
 | strength | How strongly the kernel recommends a clause: open or recommended. |
 | area | A group of related clauses: one directory in a charter. |
 | indicator | A concrete signal that usually agrees with the value of a clause. It is evidence only. |
+| approval | A recorded decision that a change can merge. |
 | friction | The cost that a check or an approval adds to a change. |
 | gate | A check that a change must pass, for example tests, lint, or a review. |
 | friction report | A record of friction that blocked a solution that seemed better. |
-| trust level | How much approval a change to a part of a fab needs. |
-| protected path | A part of a fab at the highest trust level, for example the charter. |
+| trust level | How much approval a change to a path in a fab needs. |
+| protected path | A path in a fab at the highest trust level, for example the charter. |
+| proposal | A change that waits for approval, with its evidence and its risk. |
+| kernel version | One state of the kernel. A fab records it, so that it can get the same files again. |
 | kernel tracking | A fab's option to receive kernel changes as proposals for its charter. |
 | component | A part of a fab that does one job. |
 | agent harness | The program that runs an agent and gives it tools. |

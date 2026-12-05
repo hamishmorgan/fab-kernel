@@ -14,4 +14,4 @@ A record of a fact that can be found again becomes wrong when the fact changes, 
 
 ## Indicators
 
-- The fab contains no list of installed tools, of versions, or of other facts about its environment.
+- The fab contains no record of a fact about its environment, such as which tools or versions are installed. A version that the fab chose and pinned is a decision, not such a fact.

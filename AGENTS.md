@@ -10,11 +10,11 @@ Read [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) first, an
 
 ### Trust
 
-A fab that can change its own charter or gates makes them easier to pass over time. This is not malice: a weaker rule is often the shortest path to a pass. So the kernel recommends trust levels, and that only the owner can approve changes to the charter. The control is on who approves a change, not on its direction.
+The kernel recommends trust levels, and that only the owner approves changes to the charter. The clauses in [`kernel/charter/trust/`](kernel/charter/trust/README.md) give the reasons. Keep the reasons there, and not here.
 
 ### Portability
 
-The kernel must work with any agent harness that has the four capabilities in `CONTRIBUTING.md`, and it must not depend on one provider. Providers set their own rules for their tools, and these rules change.
+The kernel must work with any agent harness that has the capabilities in the requirements of `kernel/KERNEL.md`, and it must not depend on one provider. Providers set their own rules for their tools, and these rules change.
 
 ### The maintainer's preferences
 

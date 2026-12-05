@@ -10,7 +10,7 @@ Before you start, do the steps in [Requirements](KERNEL.md#requirements) and [Ge
 
 - **Use the answers that the owner already gave.** The owner can give answers in the prompt, in files, in earlier conversation, or in any other place. Do not ask again for an answer that you have. Step 4 shows the owner each answer that you found, with its source.
 - **Do not suggest answers.** When you ask the question of an open clause, give its factors, but no answer and no preference.
-- **Do not record what you can find again by looking**, for example which tools are installed. Such a record becomes wrong when the environment changes. Look when you need the fact.
+- **Do not record what you can find again by looking**, for example which tools are installed. The clause `records/derivable-facts` in the charter gives the reason.
 - **Stop and ask when you need a decision.** If you cannot continue without a decision from the owner, stop, and ask for it.
 
 ## Steps

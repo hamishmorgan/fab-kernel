@@ -12,12 +12,13 @@ A charter is made of **clauses**. Each clause is one principle or one decision. 
 
 ## Requirements
 
-You need these four capabilities. If one is missing, stop, and tell the owner which one is missing.
+You need these capabilities. If one is missing, stop, and tell the owner which one is missing.
 
 1. Files on a filesystem.
 2. Disk read and write.
 3. Version control with atomic commits and revert.
 4. Command execution.
+5. Access to the repository of the kernel, to get the kernel.
 
 ## Get the kernel
 
