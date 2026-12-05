@@ -4,15 +4,14 @@ A charter is made of clauses. A clause is the smallest unit of a charter: one pr
 
 ## Strengths
 
-Each kernel clause has a strength. The strength tells how strongly the kernel recommends the clause. The strengths, weakest first:
+Each kernel clause has a strength. The strength tells how strongly the kernel recommends the clause. There are two strengths:
 
 | Strength | Meaning | Effect in a fab |
 | --- | --- | --- |
 | Open | A good value depends on the owner's context. | Bootstrap asks the owner the question of the clause. The owner can answer later. |
-| Default | A reasonable value exists, but no strong reason prefers it. | Bootstrap copies the clause. |
 | Recommended | A strong reason that applies to most owners supports the value. | Bootstrap copies the clause. Before the owner changes it, the fab shows the reason. |
 
-An open clause never suggests an answer. A suggestion is a hidden default, and it biases the owner. If the kernel has a good answer, the clause is a default clause.
+An open clause never suggests an answer. A suggestion biases the owner. If a strong reason supports one answer for most owners, the clause is recommended.
 
 The owner can answer an open clause later. Until then, the clause has no value, and the fab asks the owner when it needs the decision.
 
@@ -41,7 +40,7 @@ A clause file has frontmatter and a body.
 
 | Field | Use | Value |
 | --- | --- | --- |
-| `strength` | In each clause that came from the kernel | `open`, `default`, or `recommended` |
+| `strength` | In each clause that came from the kernel | `open` or `recommended` |
 | `source` | In a fab, in each clause that came from the kernel | The kernel version that the clause is based on |
 
 A clause that the owner adds to a fab has neither field.
@@ -112,7 +111,7 @@ source: <kernel version>
 <the owner's reason>
 ```
 
-A default or recommended clause has the same form as the fab clause above, without `## Question` and `## Factors`. In the kernel, it also has no `source`.
+A recommended clause has the same form as the fab clause above, without `## Question` and `## Factors`. In the kernel, it also has no `source`.
 
 ## Kernel tracking
 

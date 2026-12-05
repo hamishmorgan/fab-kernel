@@ -8,7 +8,7 @@ The **kernel** is the starting point for each fab. It contains a first charter, 
 
 Each fab has its own **charter**: the principles and decisions that the fab obeys. The charter lives in the fab, and the owner controls it. The first charter comes from the kernel. After that, the owner can change any part of it.
 
-A charter is made of **clauses**. Each clause is one principle or one decision. Each clause from the kernel has a **strength**: open, default, or recommended. The strength tells how strongly the kernel recommends the clause. [`CLAUSES.md`](CLAUSES.md) defines the strengths and the clause format.
+A charter is made of **clauses**. Each clause is one principle or one decision. Each clause from the kernel has a **strength**: open or recommended. The strength tells how strongly the kernel recommends the clause. [`CLAUSES.md`](CLAUSES.md) defines the strengths and the clause format.
 
 ## Requirements
 

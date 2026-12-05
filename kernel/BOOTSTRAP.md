@@ -23,7 +23,7 @@ Before you start, do the steps in [Requirements](KERNEL.md#requirements) and [Ge
    3. Write the answer as the `Value`, and the owner's reason as the `Reason`.
    4. If the owner wants to answer later, leave the clause without a `Value`.
 4. **Review the charter with the owner.** Show the owner:
-   - each recommended clause and each default clause, with its value and its reason
+   - each recommended clause, with its value and its reason
    - each answer that you found in an earlier source, with that source
    - each open clause that has no value
 
