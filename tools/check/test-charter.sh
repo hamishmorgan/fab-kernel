@@ -44,7 +44,7 @@ expect "does not list decision stray" 'printf -- "# Stray\n\n## Value\n\nA value
 expect "unexpected file" 'touch notes.txt'
 expect "empty section Reason" 'sed -i "/^## Reason$/,/^## /{/^[^#]/d}" levels.md'
 expect "more than one title" 'sed -i "s/^## Reason$/# Other\n\n## Reason/" levels.md'
-expect "unknown section Notes" 'sed -i "s/^## Indicators$/## Notes/" levels.md'
+expect "unknown section Notes" 'printf "\n## Notes\n\nA note.\n" >> levels.md'
 expect "out of order" 'sed -i "s/^## Value$/## TEMP/; s/^## Reason$/## Value/; s/^## TEMP$/## Reason/" levels.md'
 expect "no Question and no Value" 'sed -i "/^## Value$/,/^A value\.$/d" levels.md'
 expect "no Reason" 'sed -i "/^## Reason$/,/^A reason\.$/d" levels.md'

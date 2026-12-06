@@ -7,7 +7,3 @@ Any agent in the fab can propose a change to a protected path, in either directi
 ## Reason
 
 A rule that is too strict makes agents work around it, and workarounds cause as much damage as a weak rule. Proposals bring these problems to the owner. Protection controls who approves a change, not the direction of the change.
-
-## Indicators
-
-- Each proposal to change a protected path states its evidence and its risk.

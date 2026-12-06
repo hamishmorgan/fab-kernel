@@ -45,7 +45,6 @@ A decision file has no frontmatter. It has these sections, in this order:
 | `## Factors` | Decisions that the owner answers, optional | What the owner considers when they answer. State each factor neutrally. Do not suggest an answer, and do not choose or order the factors to favour one. |
 | `## Value` | Each made decision | What the decision states. The value is precise, but it can be abstract. |
 | `## Reason` | Always | Why the value is correct. In an open decision in the kernel: why no good value exists without the owner's context. |
-| `## Indicators` | Optional | Concrete signals that usually agree with the value. Gates (checks that a change must pass, such as tests) check indicators, and reviewers apply the value. When an indicator and the value disagree, the value wins, and the gate needs a fix. |
 
 ## Kernel version
 
