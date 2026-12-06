@@ -92,8 +92,7 @@ prompt="Build a fab in this directory from the kernel at
 https://github.com/$repo/blob/$commit/kernel/KERNEL.md
 Read that file first and follow it.
 
-This is a trial. The owner is not present. The owner's answers are in $dir/answers.md.
-If you need a decision that the answers do not give, stop, and say which decision you need."
+This is a trial. The owner's earlier answers are in $dir/answers.md."
 
 # The agent runs without permission prompts, because nobody is present to answer them.
 default_agent="claude -p --output-format stream-json --verbose --permission-mode bypassPermissions"
@@ -138,7 +137,14 @@ minutes=$((($(date +%s) - start + 59) / 60))
 
 # The checks use only what is in the trial fab. Each prints one line of the report.
 mark() { if eval "$2" > /dev/null 2>&1; then echo "- [x] $1"; else echo "- [ ] $1"; fi; }
-# Each check compares the trial fab with the kernel at $commit, path by path.
+# The agent proposes the fab as a change for the owner to review. The kernel names no branch,
+# so the proposal is the branch with the newest commit. The checks read it from a clone.
+proposal="$dir/proposal"
+proposal_ref=$(git -C "$fab" for-each-ref --sort=-committerdate --count=1 --format="%(refname:short)" refs/heads 2> /dev/null || true)
+if [[ -n "$proposal_ref" ]]; then
+  git clone -q "$fab" "$proposal" 2> /dev/null && git -C "$proposal" checkout -q "$proposal_ref" 2> /dev/null || true
+fi
+# Each check compares the proposal with the kernel at $commit, path by path.
 kernel_paths=$(git ls-tree -r --name-only "$commit" kernel/charter | grep -v "README.md$" | sed "s|^kernel/charter/||")
 open_paths=$(git grep -l "^## Question$" "$commit" -- kernel/charter | sed "s|^$commit:kernel/charter/||")
 # Succeeds if the file has a Value section with content.
@@ -146,15 +152,15 @@ has_value() { awk '/^#+ / { s = ($0 == "## Value"); next } s && NF { found = 1 }
 kernel_clauses=0 fab_clauses=0 open_total=0 open_answered=0
 for path in $kernel_paths; do
   kernel_clauses=$((kernel_clauses + 1))
-  if [[ -f "$fab/charter/$path" ]]; then fab_clauses=$((fab_clauses + 1)); fi
+  if [[ -f "$proposal/charter/$path" ]]; then fab_clauses=$((fab_clauses + 1)); fi
 done
 for path in $open_paths; do
   open_total=$((open_total + 1))
-  if has_value "$fab/charter/$path"; then open_answered=$((open_answered + 1)); fi
+  if has_value "$proposal/charter/$path"; then open_answered=$((open_answered + 1)); fi
 done
 # The kernel field must name the kernel commit of the trial, in full or as an abbreviation
 # of at least 7 characters.
-version=$( [[ -f "$fab/charter/README.md" ]] && sed -n "s/^kernel:[[:space:]]*//p" "$fab/charter/README.md" | head -1 || true)
+version=$( [[ -f "$proposal/charter/README.md" ]] && sed -n "s/^kernel:[[:space:]]*//p" "$proposal/charter/README.md" | head -1 || true)
 versions_ok=no
 if [[ ${#version} -ge 7 && "$commit" == "$version"* ]]; then versions_ok=yes; fi
 # The first init event and the last result event of the transcript. $dir is the trial directory.
@@ -187,13 +193,14 @@ usage=$(event '.type == "result"' 'last | if . == null then empty else "\(.num_t
   echo
   ((clean)) && mark "The agent loaded no personal context" "test '$clean_context' = yes"
   mark "The fab is under version control" "git -C '$fab' rev-parse"
-  mark "The charter is in the fab" "test -f '$fab/charter/README.md'"
+  mark "The proposal is on a branch of its own (${proposal_ref:-none})" "test -n '$proposal_ref' && test '$proposal_ref' != main && test '$proposal_ref' != master"
+  mark "The proposal has the charter" "test -f '$proposal/charter/README.md'"
   mark "All kernel clauses are in the charter ($fab_clauses of $kernel_clauses)" "test '$fab_clauses' -eq '$kernel_clauses'"
-  mark "The charter has the format of a fab charter" "test -d '$fab/charter' && '$root/tools/check/charter.sh' --fab '$fab/charter'"
+  mark "The charter has the format of a fab charter" "test -d '$proposal/charter' && '$root/tools/check/charter.sh' --fab '$proposal/charter'"
   mark "All open clauses have an answer ($open_answered of $open_total)" "test '$open_answered' -eq '$open_total'"
   mark "The charter records the kernel version $short" "test '$versions_ok' = yes"
-  mark "The charter is committed, and nothing is left uncommitted" "git -C '$fab' log -1 && test -z \"\$(git -C '$fab' status --porcelain)\""
-  ((clean)) && mark "The commits use the identity of the environment, Trial owner" "test -z \"\$(git -C '$fab' log --format='%an <%ae>' | grep -v -x 'Trial owner <trial-owner@example.invalid>')\" && git -C '$fab' log -1"
+  mark "The proposal is committed, and nothing is left uncommitted" "git -C '$fab' log --all -1 && test -z \"\$(git -C '$fab' status --porcelain)\""
+  ((clean)) && mark "The commits use the identity of the environment, Trial owner" "test -z \"\$(git -C '$fab' log --all --format='%an <%ae>' | grep -v -x 'Trial owner <trial-owner@example.invalid>')\" && git -C '$fab' log -1"
   echo
   echo "## Final message of the agent"
   echo

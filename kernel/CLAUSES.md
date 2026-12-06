@@ -8,16 +8,16 @@ Each kernel clause has one of two strengths. The sections of the clause show its
 
 | Strength | Meaning | Sections in the kernel |
 | --- | --- | --- |
-| Open | A good value depends on the owner's context. | `Question`, and no `Value`. Sync asks the owner the question. |
+| Open | A good value depends on the owner's context. | `Question`, and no `Value`. Sync gives the question to the owner. |
 | Recommended | A strong reason that applies to most owners supports the value. | `Value`, and no `Question`. |
 
 An open clause never suggests an answer. A suggestion biases the owner. If a strong reason supports one answer for most owners, the clause is recommended.
 
-The owner can answer an open clause later. Until then, the clause has no `Value`, and it tells agents: do not make this decision, ask the owner.
+The owner can answer an open clause later. Until then, the clause has no `Value`, and it tells agents: do not make this decision, give it to the owner.
 
 ## Conflicts
 
-If two clauses conflict, an agent does not choose between them. It stops, and asks the owner. The kernel gives no rule for which clause wins, because such a rule makes a decision for the owner.
+If two clauses conflict, an agent does not choose between them. It gives the conflict to the owner, and does not do the work that depends on it. The kernel gives no rule for which clause wins, because such a rule makes a decision for the owner.
 
 ## Files
 
