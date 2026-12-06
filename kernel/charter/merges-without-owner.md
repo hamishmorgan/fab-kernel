@@ -9,7 +9,7 @@ Which changes can merge without the owner's approval?
 - The time that the owner has to review changes.
 - The cost of a defect in each project.
 - How quickly the owner can find and revert a bad change.
-- The evidence about how many defects the gates catch.
+- The evidence about how many defects the [gates](independent-review.md) catch.
 
 ## Reason
 

@@ -2,7 +2,7 @@
 
 ## Question
 
-How does the fab prevent a change to a protected path that the owner did not approve?
+How does the fab prevent a change to a [protected path](protected-paths.md) that the owner did not approve?
 
 ## Factors
 

@@ -23,15 +23,15 @@ A charter is a directory, with one file for each decision:
 
 ```text
 charter/
-├── README.md        the decisions, in order
+├── README.md        links to each decision
 └── <decision>.md    one decision
 ```
 
 The charter has no subdirectories, because a category in a path forces a choice that does not matter.
 
 - **One decision in each file.** Each decision then has its own history, its own change proposals, and its own trust level. Also, agents that change different decisions at the same time do not conflict.
-- **The identity of a decision is its file name,** without the extension, for example `trust-levels`. The identity links a fab decision to the kernel decision that it came from. So do not rename or move a decision file. To replace a decision, delete it and add a new decision.
-- **Order.** The `README.md` of the charter links to each decision once, by its file name. It lists them broadest and most important first. Sync gives the questions of open decisions to the owner in this order.
+- **The identity of a decision is its file name,** without the extension, for example `trust-levels`. The identity matches a fab decision to the kernel decision that it came from. So do not rename or move a decision file. To replace a decision, delete it and add a new decision.
+- **A graph, not a list.** The `README.md` of the charter links to each decision once, by its file name, in alphabetical order of file name. The decisions have no other order. Where a decision depends on another decision, or on a file in the fab, its text links to it. Then an agent that reads one decision finds what it depends on.
 - **Names.** File names are lowercase words, separated by hyphens, and make sense without a category.
 
 ## Decision file

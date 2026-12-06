@@ -34,7 +34,7 @@ expect() {
 
 expect "c: no README.md" 'rm README.md'
 expect "does not list decision levels" 'sed -i "/levels.md/d" README.md'
-expect "lists missing decision gone" 'echo "3. [Gone](gone.md)" >> README.md'
+expect "lists missing decision gone" 'echo "- [Gone](gone.md)" >> README.md'
 expect "unexpected directory" 'mkdir sub'
 expect "lists missing decision levels" 'rm levels.md'
 expect "not lowercase words" 'mv levels.md Levels.md && sed -i "s/levels.md/Levels.md/" README.md'
@@ -83,7 +83,7 @@ expect_fab() {
 expect_fab "" 'true'
 expect_fab "" 'echo "See [the notes](../notes.md)." >> README.md'
 expect_fab "" 'sed -i "s/^## Reason$/## Value\n\nAn answer.\n\n## Reason/" mechanism.md'
-expect_fab "" 'printf "# Owner decision\n\n## Value\n\nA value.\n\n## Reason\n\nA reason.\n" > owner.md && echo "3. [Owner](owner.md)" >> README.md'
+expect_fab "" 'printf "# Owner decision\n\n## Value\n\nA value.\n\n## Reason\n\nA reason.\n" > owner.md && echo "- [Owner](owner.md)" >> README.md'
 expect_fab "no kernel field" 'sed -i "/^kernel:/d" README.md'
 expect_fab "kernel field has no value" 'sed -i "s/^kernel:.*/kernel:/" README.md'
 expect_fab "empty section Value" 'sed -i "s/^## Reason$/## Value\n\n## Reason/" mechanism.md'
