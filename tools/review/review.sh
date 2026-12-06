@@ -82,7 +82,7 @@ $goal
 $diff
 \`\`\`"
   # --restricted removes the tools that run commands, ignores settings files, and keeps the file tools
-  # in the checkout. The prompt goes on stdin, because a long diff is too long for
+  # in the checkout and, with FAB_REVIEW_RULES, in the rules directory. The prompt goes on stdin, because a long diff is too long for
   # one argument.
   "$agent" -p --restricted --strict-mcp-config --tools Read,Grep,Glob --permission-prompts none "${rules_args[@]}" \
     --model "$model" --max-budget-usd "$budget" --output-format json --json-schema "$schema" \
