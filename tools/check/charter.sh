@@ -23,7 +23,6 @@ fail() {
   echo "$1: $2"
   status=1
 }
-is_name() { [[ "$1" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; }
 # Prints the "key: value" lines of the frontmatter.
 frontmatter() { awk 'NR == 1 && $0 != "---" { exit } NR == 1 { next } $0 == "---" { exit } { print }' "$1"; }
 # Prints the headings, outside the frontmatter and code blocks.
@@ -38,6 +37,7 @@ empty_sections() {
        NF { c = 1 } END { if (s != "" && !c) print s }' "$1"
 }
 # Prints the targets of the markdown links in a file.
+is_name() { [[ "$1" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; }
 links() { grep -o '](\([^)]*\))' "$1" | sed 's/^](//; s/)$//' || true; }
 
 check_decision() {
