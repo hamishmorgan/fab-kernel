@@ -108,7 +108,8 @@ jobs:
           # The earlier reviews, to collapse as outdated after the new review is posted, so that only the
           # newest review is open. The count of reviews below still reads them.
           earlier=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
-            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- fab-review: "))) | .node_id')
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- fab-review: "))) | .node_id') ||
+            { echo "Could not list the earlier reviews."; earlier=""; }
           gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
           for id in $earlier; do
             # shellcheck disable=SC2016 # $id is a GraphQL variable.
