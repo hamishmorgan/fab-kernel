@@ -12,7 +12,7 @@ A charter is a set of decisions. [`kernel/DECISIONS.md`](kernel/DECISIONS.md) de
 
 1. If a good value depends on the owner's context, the decision is open.
 2. If a strong reason that applies to most owners supports the value, the decision is recommended.
-3. Otherwise, the decision does not belong in the kernel. The fab makes the decision itself.
+3. Otherwise, the decision does not belong in the kernel. The fab chooses the value itself.
 
 If the value will probably change within six months, the decision is open. A fact about the environment, such as which agent harnesses are installed, is not a decision: the fab discovers it.
 
@@ -44,8 +44,8 @@ Only `kernel/` is part of the kernel.
 
 - **Evergreen.** Every file, including code and comments, states how things are, as far as we know.
   - Use the present tense. Do not use words that mark status or time, such as "currently", "for now", "planned", or "not yet".
-  - Do not keep `TODO` comments, changelogs, decision logs, or ADRs in files. Correct or delete text that is no longer true. Git keeps the history.
-  - Put anything that belongs to a time in an issue: decisions, plans, status, and trial results. If the files describe something that does not work, an issue records the gap.
+  - Do not keep `TODO` comments, changelogs, logs of choices, or ADRs in files. Correct or delete text that is no longer true. Git keeps the history.
+  - Put anything that belongs to a time in an issue: choices of the maintainer, plans, status, and trial results. If the files describe something that does not work, an issue records the gap.
 - **Clear, correct, and concise.** Write only what is important, and write it once. Each statement has one reading. Precise means correct, not concrete: "seniority is the largest scope that a person can be accountable for" is abstract but precise. A vague statement has more than one reading. Do not write one.
 - **Broad first, and define before use.** In every document, section, list, and table, and in code, put the broadest and most important concepts first. Refer only to concepts that the reader already knows. A plain introduction at first use is sufficient. A table of terms can be at the end of a document, and its rows also go broad first.
 - **One term for each concept, and one concept for each term.** Use the terms in [`kernel/TERMS.md`](kernel/TERMS.md) and in [Terms](#terms). Add a term in the pull request that first uses it.
@@ -80,7 +80,7 @@ A trial bootstraps a trial fab from one kernel version, with fixed answers for t
 | Label | Use |
 | --- | --- |
 | `kernel` | Work on `kernel/`. |
-| `decision` | A question for the maintainer. Closed `decision` issues are the decision log. |
+| `maintainer` | A question for the maintainer. Closed `maintainer` issues record the choices of the maintainer. |
 | `trial` | A trial report: the kernel commit, how far bootstrap got, where it stopped, which parts of the kernel the agent misread, and usage. |
 | `friction` | A friction report: the gate, the blocked solution, why it seemed better, and what was done instead. |
 | `spec-gap` | Part of the kernel is unclear, contradictory, or incomplete. |

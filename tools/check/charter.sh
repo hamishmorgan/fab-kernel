@@ -99,8 +99,18 @@ for file in "$charter"/*; do
   fi
 done
 
-for target in $( [[ -f "$charter_file" ]] && links "$charter_file" | grep -E '^[^/]+\.md$'); do
-  [[ -f "$charter/$target" ]] || fail "$charter_file" "lists missing decision ${target%.md}"
+# The README links to each decision once. Links that leave the charter, such as a URL or
+# a path that starts with "../", are allowed.
+declare -A listed=()
+for target in $( [[ -f "$charter_file" ]] && links "$charter_file" | grep -v -E '^([a-z]+:|\.\./|#)'); do
+  if [[ ! "$target" =~ ^[^/#]+\.md$ || "$target" == README.md ]]; then
+    fail "$charter_file" "lists unexpected target $target"
+  elif [[ -n "${listed[$target]:-}" ]]; then
+    fail "$charter_file" "lists decision ${target%.md} more than once"
+  else
+    listed[$target]=1
+    [[ -f "$charter/$target" ]] || fail "$charter_file" "lists missing decision ${target%.md}"
+  fi
 done
 
 for file in "$charter"/*.md; do

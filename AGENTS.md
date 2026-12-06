@@ -10,7 +10,7 @@ Read [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) first, an
 
 ### Trust
 
-The kernel recommends trust levels, and that only the owner approves changes to the charter. The trust decisions in [`kernel/charter/`](kernel/charter/README.md) give the reasons. Keep the reasons there, and not here.
+The kernel recommends trust levels, and that only the owner approves changes to the charter. The decisions in [`kernel/charter/`](kernel/charter/README.md) give the reasons. Keep the reasons there, and not here.
 
 ### Portability
 
@@ -36,7 +36,7 @@ A reviewer, human or agent, answers each question for a change. Each answer must
 6. **One authority.** Does the README only summarise concepts, and does the summary change in the same pull request as the concept?
 7. **One job.** Does each component have one job and stated non-goals?
 8. **Rationale in files.** Is each reason in a file, and not only in a commit message?
-9. **Maintainer merges.** Did agents leave pushes to `main` and merges to the maintainer, and put decisions for the maintainer in `decision` issues?
+9. **Maintainer merges.** Did agents leave pushes to `main` and merges to the maintainer, and put questions for the maintainer in `maintainer` issues?
 
 ## Nested instruction files
 

@@ -1,6 +1,6 @@
 # Decisions
 
-A charter is a set of decisions. A decision is one choice that the fab obeys, with its reason. This document defines the decision format. The kernel and each fab use the same format.
+A charter is a set of decisions. A decision is one choice about a fab: a value that the fab obeys, and the reason for it. An open decision has no value until the owner answers it. This document defines the decision format. The kernel and each fab use the same format.
 
 ## Strengths
 
@@ -13,11 +13,11 @@ Each kernel decision has one of two strengths. The sections of the decision show
 
 An open decision never suggests an answer. A suggestion biases the owner. If a strong reason supports one answer for most owners, the decision is recommended.
 
-The owner can answer an open decision later. Until then, the decision has no `Value`, and it tells agents: do not make this decision, give it to the owner.
+The owner can answer an open decision later. Until then, the decision has no `Value`, and it tells agents: do not choose a value, give the question to the owner.
 
 ## Conflicts
 
-If two decisions conflict, an agent does not choose between them. It gives the conflict to the owner, and does not do the work that depends on it. The kernel gives no rule for which decision wins, because such a rule makes a decision for the owner.
+If two decisions conflict, an agent does not choose between them. It gives the conflict to the owner, and does not do the work that depends on it. The kernel gives no rule for which decision wins, because such a rule chooses for the owner.
 
 ## Files
 
