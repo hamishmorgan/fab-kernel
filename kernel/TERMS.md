@@ -12,7 +12,7 @@ The kernel uses these terms, with these meanings only. The most important terms 
 | bootstrap | The task that builds a new fab from the kernel. |
 | sync | The task that updates the charter of a fab to a kernel version, and keeps the owner's changes. |
 | charter | The decisions of one fab. It lives in the fab, the owner controls it, and it is the main source of trust in the fab. |
-| decision | One choice about a fab: a value that the fab obeys, and its reason. An open decision has no value until the owner answers it. A charter is a set of decisions. [`DECISIONS.md`](DECISIONS.md) defines the format. |
+| decision | One topic of a fab, with a value that the fab obeys and the reason for that value. An open decision has no value until the owner answers it. A charter is a set of decisions. [`DECISIONS.md`](DECISIONS.md) defines the format. |
 | strength | Who gives the value of a kernel decision: the owner (open) or the kernel (recommended). |
 | indicator | A concrete signal that usually agrees with the value of a decision. It is evidence only. |
 | approval | A record that a person or agent agrees that a change can merge. |

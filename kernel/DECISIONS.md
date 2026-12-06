@@ -1,6 +1,6 @@
 # Decisions
 
-A charter is a set of decisions. A decision is one choice about a fab: a value that the fab obeys, and the reason for it. An open decision has no value until the owner answers it. This document defines the decision format. The kernel and each fab use the same format.
+A charter is a set of decisions. A decision is one topic of a fab, with a value that the fab obeys and the reason for that value. An open decision has no value until the owner answers it. This document defines the decision format. The kernel and each fab use the same format.
 
 ## Strengths
 
@@ -29,7 +29,7 @@ charter/
 └── <decision>.md    one decision
 ```
 
-The charter has no subdirectories. A decision often concerns more than one subject, so a category in its path forces a choice that does not matter, and a change of category changes its identity.
+The charter has no subdirectories. A decision often concerns more than one subject. So a category in its path forces a choice that does not matter. Also, a change of category changes the identity of the decision.
 
 - **One decision in each file.** Each decision then has its own history, its own change proposals, and its own trust level. Also, agents that change different decisions at the same time do not conflict.
 - **The identity of a decision is its file name,** without the extension, for example `trust-levels`. The identity links a fab decision to the kernel decision that it came from. So do not rename or move a decision file. To replace a decision, delete it and add a new decision.

@@ -45,7 +45,7 @@ Only `kernel/` is part of the kernel.
 - **Evergreen.** Every file, including code and comments, states how things are, as far as we know.
   - Use the present tense. Do not use words that mark status or time, such as "currently", "for now", "planned", or "not yet".
   - Do not keep `TODO` comments, changelogs, logs of choices, or ADRs in files. Correct or delete text that is no longer true. Git keeps the history.
-  - Put anything that belongs to a time in an issue: choices of the maintainer, plans, status, and trial results. If the files describe something that does not work, an issue records the gap.
+  - Put anything that belongs to a time in an issue: choices, plans, status, and trial results. If the files describe something that does not work, an issue records the gap.
 - **Clear, correct, and concise.** Write only what is important, and write it once. Each statement has one reading. Precise means correct, not concrete: "seniority is the largest scope that a person can be accountable for" is abstract but precise. A vague statement has more than one reading. Do not write one.
 - **Broad first, and define before use.** In every document, section, list, and table, and in code, put the broadest and most important concepts first. Refer only to concepts that the reader already knows. A plain introduction at first use is sufficient. A table of terms can be at the end of a document, and its rows also go broad first.
 - **One term for each concept, and one concept for each term.** Use the terms in [`kernel/TERMS.md`](kernel/TERMS.md) and in [Terms](#terms). Add a term in the pull request that first uses it.

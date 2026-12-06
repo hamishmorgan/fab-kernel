@@ -2,13 +2,13 @@
 
 A **fab** is a software factory. Agents in a fab build and maintain software projects. The fab is also one of its own projects: it builds and maintains itself.
 
-Each fab has an **owner**: the person who controls the fab and its charter.
+Each fab has an **owner**: the person who controls the fab, including its charter.
 
 The **kernel** is the starting point for each fab. It contains a first charter, and the tasks that build and update a fab. The kernel has no authority over a fab.
 
-Each fab has its own **charter**: the choices that the fab obeys. The charter lives in the fab, and the owner controls it. The first charter comes from the kernel. After that, the owner can change any part of it.
+Each fab has its own **charter**: a set of **decisions** that the fab obeys. A decision is one topic of the fab, with a value and the reason for that value. The charter lives in the fab, and the owner controls it. The first charter comes from the kernel. After that, the owner can change any part of it.
 
-A charter is a set of **decisions**. Each decision is one choice about the fab: a value that the fab obeys, and the reason for it. Each decision from the kernel is **open**, if the owner answers it, or **recommended**, if the kernel gives the value, with a strong reason. [`DECISIONS.md`](DECISIONS.md) defines open and recommended decisions, and the decision format.
+Each decision from the kernel has a **strength**: it is **open**, if the owner answers it, or **recommended**, if the kernel gives the value, with a strong reason. [`DECISIONS.md`](DECISIONS.md) defines open and recommended decisions, and the decision format.
 
 ## Requirements
 
