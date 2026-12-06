@@ -11,7 +11,7 @@ The proposal:
 - contains each change from the kernel version, combined with the owner's earlier changes
 - keeps each change that the owner made, except where the proposal shows otherwise
 - gives each open decision an answer from a source that the owner gave, or leaves it open
-- gives the fab the files that two decisions need: the instructions of `charter-first`, and the trust record of `trust-levels`
+- gives the fab the files that two decisions need: the instructions of `charter-first`, and the trust record (the list of the trust level of each path) of `trust-levels`
 - sets the `kernel` field of the charter to the kernel version
 - tells the owner what to review
 
@@ -20,7 +20,7 @@ This task needs judgement. The steps give the inputs and the checks, not each ch
 ## Rules
 
 - **Use the answers that the owner already gave.** The owner can give answers in the prompt, in files, in earlier conversation, or in any other place. Give the source of each answer in the proposal.
-- **Do not suggest answers.** For an open decision without an answer, give its question and its factors, but no answer and no preference.
+- **Do not suggest answers.** For an open decision, give its question and its factors, but no answer and no preference.
 - **Do not record what you can find again by looking**, for example which tools are installed. The decision `derivable-facts` gives the reason.
 - **Do not wait for the owner.** When a choice belongs to the owner, do not make it. Put it in the proposal. Stop only when you cannot make a proposal at all, and say why.
 
@@ -35,7 +35,7 @@ The change from base to new is what the kernel changed. The change from base to 
 ## Steps
 
 1. **Combine the changes.** Apply the kernel changes to the current charter, and keep the owner's changes. Where the kernel and the owner changed the same decision, write a combined version, and keep the owner's version and the kernel's version for the proposal. If the kernel deleted a decision that the owner changed, keep the decision, and put the deletion in the proposal.
-2. **Answer the open decisions.** In charter order, for each open decision that has no answer, and each answered open decision whose `Question` or `Factors` changed:
+2. **Answer the open decisions.** In charter order, for each open decision, and each decision that the owner answered whose `Question` or `Factors` changed:
    1. If a source that the owner gave has the answer, write it as the `Value`, and the owner's reason as the `Reason`.
    2. Otherwise, leave the decision without a `Value`. If a factor is about the environment, look at the environment, and put what you find in the proposal.
 3. **Make the files that `charter-first` and `trust-levels` need.** For each agent harness that the fab uses, make sure that it loads the instructions of `charter-first`. Make sure that the fab has a trust record, and that its rules give the paths in `protected-paths` the level `protected`. Do not set up the protection mechanism.
@@ -44,7 +44,7 @@ The change from base to new is what the kernel changed. The change from base to 
    - each change to the charter, with its reason
    - each decision where you combined changes, with the owner's version and the kernel's version
    - each answer that you found, with its source
-   - each open decision without an answer, with its question and its factors
+   - each open decision, with its question and its factors
    - each answer that makes an indicator of a decision false, with that indicator
    - each change to the files from step 3
    - each review finding that remains, or why no review was done

@@ -1,15 +1,15 @@
 # Decisions
 
-A charter is a set of decisions. A decision is one topic of a fab, with a value that the fab obeys and the reason for that value. An open decision has no value until the owner answers it. This document defines the decision format. The kernel and each fab use the same format.
+A charter is a set of decisions. A decision is one topic of a fab, with a value that the fab obeys and the reason for that value. An open decision has a question and no value. When the owner answers it, it is made. This document defines the decision format. The kernel and each fab use the same format.
 
 ## Open and made decisions
 
 A decision is open until it has a value. Then it is made. The sections show which it is, so the file does not record it:
 
 - An open decision has a `Question`, and no `Value`.
-- A made decision has a `Value`. When the owner answers an open decision, it keeps its `Question`, and it is made.
+- A made decision has a `Value`. When the owner answers an open decision, the decision keeps its `Question`, and gets a `Value`.
 
-The kernel makes a decision only if a strong reason that applies to most owners supports one value. Otherwise, it leaves the decision open, for the owner. An open decision never suggests an answer, because a suggestion biases the owner.
+The kernel makes a decision only if a strong reason that applies to most owners supports one value. If a good value depends on the owner, the kernel leaves the decision open. An open decision never suggests an answer, because a suggestion biases the owner.
 
 Until the owner answers an open decision, it tells agents: do not choose a value, give the question to the owner.
 
@@ -41,11 +41,11 @@ A decision file has no frontmatter. It has these sections, in this order:
 | Section | Use | Content |
 | --- | --- | --- |
 | `# <topic>` | Always | The topic of the decision, as the title. |
-| `## Question` | Open decisions only | The question that the owner answers. |
-| `## Factors` | Open decisions, optional | What the owner considers when they answer. State each factor neutrally. Do not suggest an answer, and do not choose or order the factors to favour one. |
-| `## Value` | Each decision, except an open decision that the owner has not answered | What the decision states. The value is precise, but it can be abstract. |
+| `## Question` | Decisions that the owner answers | The question that the owner answers. It stays after the answer. |
+| `## Factors` | Decisions that the owner answers, optional | What the owner considers when they answer. State each factor neutrally. Do not suggest an answer, and do not choose or order the factors to favour one. |
+| `## Value` | Each made decision | What the decision states. The value is precise, but it can be abstract. |
 | `## Reason` | Always | Why the value is correct. In an open decision in the kernel: why no good value exists without the owner's context. In a fab, the owner can replace the reason with their own. |
-| `## Indicators` | Optional | Concrete signals that usually agree with the value. Gates check indicators, and reviewers apply the value. When an indicator and the value disagree, the value wins, and the gate needs a fix. |
+| `## Indicators` | Optional | Concrete signals that usually agree with the value. Gates (checks that a change must pass, such as tests) check indicators, and reviewers apply the value. When an indicator and the value disagree, the value wins, and the gate needs a fix. |
 
 ## Templates
 

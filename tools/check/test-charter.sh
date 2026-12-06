@@ -50,7 +50,7 @@ expect "lists decision levels more than once" 'echo "3. [Levels](levels.md)" >> 
 expect "" 'echo "See [the site](https://example.invalid), [the order](#charter), and [the notes](../notes.md)." >> README.md'
 expect "lists missing decision levels" 'rm levels.md'
 expect "not lowercase words" 'mv levels.md Levels.md && sed -i "s/levels.md/Levels.md/" README.md'
-expect "decision has frontmatter" 'sed -i "1s/^/---\nstrength: open\n---\n\n/" levels.md'
+expect "decision has frontmatter" 'sed -i "1s/^/---\nx: y\n---\n\n/" levels.md'
 expect "does not exist" 'cd .. && rm -rf c'
 expect "does not list decision stray" 'printf -- "# Stray\n\n## Value\n\nA value.\n\n## Reason\n\nA reason.\n" > stray.md'
 expect "unexpected file" 'touch notes.txt'
@@ -60,9 +60,9 @@ expect "unknown section Notes" 'sed -i "s/^## Indicators$/## Notes/" levels.md'
 expect "out of order" 'sed -i "s/^## Value$/## TEMP/; s/^## Reason$/## Value/; s/^## TEMP$/## Reason/" levels.md'
 expect "no Question and no Value" 'sed -i "/^## Value$/,/^A value\.$/d" levels.md'
 expect "no Reason" 'sed -i "/^## Reason$/,/^A reason\.$/d" levels.md'
-expect "open decision has a Value" 'sed -i "s/^## Value$/## Question\n\nA question?\n\n## Value/" levels.md'
+expect "kernel decision has a Question and a Value" 'sed -i "s/^## Value$/## Question\n\nA question?\n\n## Value/" levels.md'
 expect "Factors without a Question" 'sed -i "/^## Question$/,/^A question?$/d" mechanism.md'
-expect "open decision has a Value" 'sed -i "s/^## Reason$/## Value\n\nA value.\n\n## Reason/" mechanism.md'
+expect "kernel decision has a Question and a Value" 'sed -i "s/^## Reason$/## Value\n\nA value.\n\n## Reason/" mechanism.md'
 
 # Fab mode. The fab sample is the kernel sample after sync: the README of the charter
 # has the kernel field.

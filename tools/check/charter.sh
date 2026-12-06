@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks a charter against the format in kernel/DECISIONS.md.
 # Usage: charter.sh [--fab] [charter directory]. The default is kernel/charter.
-# With --fab, it checks the charter of a fab: open decisions can have a value, and the README
+# With --fab, it checks the charter of a fab: a decision with a question can have a value, and the README
 # of the charter has the kernel field.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -70,8 +70,8 @@ check_decision() {
   ((titles > 1)) && fail "$file" "more than one title"
   [[ -n "${has[Reason]:-}" ]] || fail "$file" "no Reason"
   if [[ -n "${has[Question]:-}" ]]; then
-    # An open decision. In a fab, the owner's answer is its Value.
-    if ((!fab)) && [[ -n "${has[Value]:-}" ]]; then fail "$file" "open decision has a Value"; fi
+    # A decision for the owner. In the kernel it is open. In a fab, the owner's answer is its Value.
+    if ((!fab)) && [[ -n "${has[Value]:-}" ]]; then fail "$file" "kernel decision has a Question and a Value"; fi
   else
     [[ -n "${has[Value]:-}" ]] || fail "$file" "no Question and no Value"
     [[ -z "${has[Factors]:-}" ]] || fail "$file" "Factors without a Question"
