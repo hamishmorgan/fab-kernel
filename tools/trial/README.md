@@ -4,6 +4,8 @@ A trial tests one version of the kernel: an agent bootstraps a trial fab from it
 
 Run a trial with `tools/trial/run.sh [kernel ref]`. The ref must be on GitHub, because the agent gets the kernel from there. Use `--no-issue` to see the report without an issue. The comments in `run.sh` describe the environment variables.
 
+An update trial tests sync on a fab that already has a charter: `tools/trial/run.sh --from <base ref> [kernel ref]`. An agent bootstraps the fab from the base ref. Then the script acts as the owner: it accepts the proposal, changes one decision that the kernel also changes, and deletes one that the kernel does not change. Then a second agent syncs the fab with the kernel ref, and the report checks that the owner's changes are kept.
+
 ## Clean trials
 
 By default, a trial is clean, so that it tests the kernel and not the setup of one person:
