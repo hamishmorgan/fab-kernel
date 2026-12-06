@@ -31,6 +31,10 @@ model=${FAB_REVIEW_MODEL:-claude-opus-5-5}
 budget=${FAB_REVIEW_BUDGET:-5}
 rules_args=() rules_note=""
 if [[ -n "$rules" ]]; then
+  if [[ ! -f "$rules/AGENTS.md" || ! -f "$rules/CONTRIBUTING.md" ]]; then
+    echo "$rules does not contain AGENTS.md and CONTRIBUTING.md." >&2
+    exit 2
+  fi
   rules_args=(--add-dir "$rules")
   rules_note="
 
