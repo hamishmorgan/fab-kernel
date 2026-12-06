@@ -22,7 +22,7 @@ https://github.com/hamishmorgan/fab-kernel/blob/main/kernel/KERNEL.md
 Read that file first and follow it.
 ```
 
-The agent does not wait for you. It proposes the fab as one change for you to review, with each open decision for you to answer.
+The agent does not wait for you. It proposes the fab as one change for you to review, with each open decision.
 
 ## Key concepts
 

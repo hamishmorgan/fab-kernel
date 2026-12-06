@@ -1,6 +1,6 @@
 # Bootstrap
 
-This task builds a new fab. The result is a proposal for the owner to review: a charter, a trust record (the rules that give each path its trust level), and instructions that point agents to the charter.
+This task builds a new fab.
 
 Before you start, do the steps in [Requirements](KERNEL.md#requirements).
 

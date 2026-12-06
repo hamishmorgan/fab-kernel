@@ -2,7 +2,7 @@
 
 This task syncs the charter of a fab with one kernel version. Bootstrap does it once, to make the first charter. A fab that tracks the kernel does it again for each new kernel version.
 
-The owner is not present. The result of this task is a proposal: one change to the fab that the owner reviews later, and accepts or rejects. The charter is a protected path, so the proposal needs the owner's approval, as the decision `protected-paths` says.
+The owner is not present. The result of this task is a proposal: one change to the fab that the owner reviews later, and accepts or rejects.
 
 ## Goal
 

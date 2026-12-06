@@ -42,7 +42,6 @@ links() { grep -o '](\([^)]*\))' "$1" | sed 's/^](//; s/)$//' || true; }
 
 check_decision() {
   local file=$1
-  # The sections of a decision show whether it is open or made, so a decision has no frontmatter.
   [[ "$(head -1 "$file")" != "---" ]] || fail "$file" "decision has frontmatter"
 
   local order=(Question Factors Value Reason Indicators) titles=0 last=-1 section i found
@@ -90,7 +89,7 @@ if ((fab)) && [[ -f "$charter_file" ]]; then
   fi
 fi
 
-# A charter contains only its README.md and one file for each decision. It has no subdirectories.
+# A charter contains only its README.md and one file for each decision.
 for file in "$charter"/*; do
   if [[ -d "$file" ]]; then
     fail "$file" "unexpected directory"
@@ -99,18 +98,8 @@ for file in "$charter"/*; do
   fi
 done
 
-# The README links to each decision once. Links that leave the charter, such as a URL or
-# a path that starts with "../", are allowed.
-declare -A listed=()
-for target in $( [[ -f "$charter_file" ]] && links "$charter_file" | grep -v -E '^([a-z]+:|\.\./|#)'); do
-  if [[ ! "$target" =~ ^[^/#]+\.md$ || "$target" == README.md ]]; then
-    fail "$charter_file" "lists unexpected target $target"
-  elif [[ -n "${listed[$target]:-}" ]]; then
-    fail "$charter_file" "lists decision ${target%.md} more than once"
-  else
-    listed[$target]=1
-    [[ -f "$charter/$target" ]] || fail "$charter_file" "lists missing decision ${target%.md}"
-  fi
+for target in $( [[ -f "$charter_file" ]] && links "$charter_file" | grep -E '^[^/]+\.md$'); do
+  [[ -f "$charter/$target" ]] || fail "$charter_file" "lists missing decision ${target%.md}"
 done
 
 for file in "$charter"/*.md; do

@@ -8,9 +8,9 @@ The kernel: a first charter, and the tasks that build and update a fab. The kern
 
 ### Decisions
 
-A charter is a set of decisions. [`kernel/KERNEL.md`](kernel/KERNEL.md) says which decisions the kernel makes, and which it leaves open. [`kernel/DECISIONS.md`](kernel/DECISIONS.md) defines the decision format. When you add a decision to the kernel, also obey these rules:
+[`kernel/KERNEL.md`](kernel/KERNEL.md) says which decisions the kernel makes, and which it leaves open. [`kernel/DECISIONS.md`](kernel/DECISIONS.md) defines the decision format. When you add a decision to the kernel, also obey these rules:
 
-- If `KERNEL.md` neither makes the decision nor leaves it open, the decision does not belong in the kernel. The fab chooses the value itself.
+- If `KERNEL.md` neither makes the decision nor leaves it open, the decision does not belong in the kernel. The fab chooses the value.
 - If the value will probably change within six months, leave the decision open. A fact about the environment, such as which agent harnesses are installed, is not a decision: the fab discovers it.
 
 ## Layout

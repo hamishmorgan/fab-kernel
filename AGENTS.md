@@ -10,7 +10,7 @@ Read [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) first, an
 
 ### Trust
 
-The first charter makes decisions about trust levels, and says that only the owner approves changes to the charter. The decisions `charter-first`, `trust-levels`, `protected-paths`, `merges-without-owner`, `protection-mechanism`, and `change-proposals` in [`kernel/charter/`](kernel/charter/README.md) give the reasons. Keep the reasons there, and not here.
+The first charter makes decisions about trust levels, and says that only the owner approves changes to the charter. The decisions in [`kernel/charter/`](kernel/charter/README.md) give the reasons. Keep the reasons there, and not here.
 
 ### Portability
 
@@ -29,7 +29,7 @@ The maintainer has strong preferences. They are choices for the maintainer's own
 A reviewer, human or agent, answers each question for a change. Each answer must be yes.
 
 1. **Owner autonomy.** Can an owner still change any part of their fab, and leave the kernel? Where the kernel thinks a choice is unwise, does it explain the risk instead of preventing the choice?
-2. **Open or made.** Does each kernel decision obey the rules for kernel decisions in `kernel/KERNEL.md` and `CONTRIBUTING.md`, and state its reason?
+2. **Open or made.** Does each kernel decision obey the rules in `kernel/KERNEL.md` and `CONTRIBUTING.md`, and state its reason?
 3. **Values over proxies.** Does each decision value state its intention, with indicators only as evidence?
 4. **Kernel rules.** Does `kernel/` obey the rules for `kernel/` in `CONTRIBUTING.md`?
 5. **Conventions.** Does the change obey the conventions in `CONTRIBUTING.md`?
