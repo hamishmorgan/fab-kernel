@@ -10,7 +10,7 @@ Read [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) first, an
 
 ### Trust
 
-The kernel recommends trust levels, and that only the owner approves changes to the charter. The clauses in [`kernel/charter/trust/`](kernel/charter/trust/README.md) give the reasons. Keep the reasons there, and not here.
+The kernel recommends trust levels, and that only the owner approves changes to the charter. The trust decisions in [`kernel/charter/`](kernel/charter/README.md) give the reasons. Keep the reasons there, and not here.
 
 ### Portability
 
@@ -18,7 +18,7 @@ The kernel must work with any agent harness that has the capabilities in the req
 
 ### The maintainer's preferences
 
-The maintainer has strong preferences. They are choices for the maintainer's own fab, not kernel clauses. The kernel must make them possible. A preference becomes a recommended clause only if it meets the strength rules in `CONTRIBUTING.md`.
+The maintainer has strong preferences. They are choices for the maintainer's own fab, not kernel decisions. The kernel must make them possible. A preference becomes a recommended decision only if it meets the strength rules in `CONTRIBUTING.md`.
 
 - **Less human review over time**, as gates and risk estimates improve. Another owner can review every change, and the kernel must support that too.
 - **Low cost.** Flat-price subscriptions, with a capped pay-per-use overflow. Code, not models, for control flow. Agent steps replaced with code early, most frequent first. Cost measured per merged change.
@@ -29,8 +29,8 @@ The maintainer has strong preferences. They are choices for the maintainer's own
 A reviewer, human or agent, answers each question for a change. Each answer must be yes.
 
 1. **Owner autonomy.** Can an owner still change any part of their fab, and leave the kernel? Where the kernel thinks a choice is unwise, does it explain the risk instead of preventing the choice?
-2. **Strength.** Does each clause have the weakest strength that fits, and state its reason?
-3. **Values over proxies.** Does each clause value state its intention, with indicators only as evidence?
+2. **Strength.** Does each decision have the weakest strength that fits, and state its reason?
+3. **Values over proxies.** Does each decision value state its intention, with indicators only as evidence?
 4. **Kernel rules.** Does `kernel/` obey the rules for `kernel/` in `CONTRIBUTING.md`?
 5. **Conventions.** Does the change obey the conventions in `CONTRIBUTING.md`?
 6. **One authority.** Does the README only summarise concepts, and does the summary change in the same pull request as the concept?

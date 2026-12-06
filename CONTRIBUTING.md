@@ -6,15 +6,15 @@ How to work on the kernel, for humans and agents. Agents also read [`AGENTS.md`]
 
 The kernel: a first charter, and the tasks that build and update a fab. The kernel has no authority over a fab. The owner of each fab controls its charter.
 
-### Clauses
+### Decisions
 
-A charter is made of clauses. [`kernel/CLAUSES.md`](kernel/CLAUSES.md) defines the clause format and the strengths. When you add a clause to the kernel, choose its strength in this order:
+A charter is a set of decisions. [`kernel/DECISIONS.md`](kernel/DECISIONS.md) defines the decision format and the strengths. When you add a decision to the kernel, choose its strength in this order:
 
-1. If a good value depends on the owner's context, the clause is open.
-2. If a strong reason that applies to most owners supports the value, the clause is recommended.
-3. Otherwise, the clause does not belong in the kernel. The fab makes the decision itself.
+1. If a good value depends on the owner's context, the decision is open.
+2. If a strong reason that applies to most owners supports the value, the decision is recommended.
+3. Otherwise, the decision does not belong in the kernel. The fab makes the decision itself.
 
-If the value will probably change within six months, the clause is open. A fact about the environment, such as which agent harnesses are installed, is not a clause: the fab discovers it.
+If the value will probably change within six months, the decision is open. A fact about the environment, such as which agent harnesses are installed, is not a decision: the fab discovers it.
 
 ## Layout
 
@@ -60,7 +60,7 @@ Only `kernel/` is part of the kernel.
 2. Keep one topic in each branch and pull request.
 3. Run `tools/check/all.sh` before you push. [`tools/check/README.md`](tools/check/README.md) describes the checks.
 4. Explain the change in the pull request description. Keep the description correct until the merge, because it becomes the commit message.
-5. Before you open the pull request, get the review that [`quality/independent-review`](kernel/charter/quality/independent-review.md) describes, of the change and its description. The description is part of the change, because it becomes the commit message. The reviewer also gets the [review checklist](AGENTS.md#review-checklist). Put each finding that remains in the pull request description.
+5. Before you open the pull request, get the review that [`independent-review`](kernel/charter/independent-review.md) describes, of the change and its description. The description is part of the change, because it becomes the commit message. The reviewer also gets the [review checklist](AGENTS.md#review-checklist). Put each finding that remains in the pull request description.
 6. Only the maintainer merges. Agents and fabs open issues and pull requests. They never merge.
 7. Each commit on `main` is a complete, reviewed kernel version, and its message describes the change. The repository allows only squash merges, and the pull request title and description become the commit message.
 
@@ -68,8 +68,8 @@ Each commit on `main` is a kernel version that a fab can use. A trial fab can us
 
 ## Review
 
-- All changes are welcome, including changes that weaken a clause or a gate. The clause [`trust/change-proposals`](kernel/charter/trust/change-proposals.md) gives the reason.
-- We judge changes to `kernel/` on evidence: friction reports, trial results, or escaped defects. A change to a clause about gates, risk, or trust also shows the risk that it adds, and why a narrower change is not sufficient.
+- All changes are welcome, including changes that weaken a decision or a gate. The decision [`change-proposals`](kernel/charter/change-proposals.md) gives the reason.
+- We judge changes to `kernel/` on evidence: friction reports, trial results, or escaped defects. A change to a decision about gates, risk, or trust also shows the risk that it adds, and why a narrower change is not sufficient.
 
 ## Trials
 
@@ -84,7 +84,7 @@ A trial bootstraps a trial fab from one kernel version, with fixed answers for t
 | `trial` | A trial report: the kernel commit, how far bootstrap got, where it stopped, which parts of the kernel the agent misread, and usage. |
 | `friction` | A friction report: the gate, the blocked solution, why it seemed better, and what was done instead. |
 | `spec-gap` | Part of the kernel is unclear, contradictory, or incomplete. |
-| `policy` | A change to a clause about gates, risk, or trust, in either direction. |
+| `policy` | A change to a decision about gates, risk, or trust, in either direction. |
 | `tooling` | Work on `tools/` or on repository setup. |
 
 ## Terms

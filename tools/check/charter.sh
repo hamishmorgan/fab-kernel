@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Checks a charter against the format in kernel/CLAUSES.md.
+# Checks a charter against the format in kernel/DECISIONS.md.
 # Usage: charter.sh [--fab] [charter directory]. The default is kernel/charter.
-# With --fab, it checks the charter of a fab: open clauses can have a value, and the README
+# With --fab, it checks the charter of a fab: open decisions can have a value, and the README
 # of the charter has the kernel field.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -40,10 +40,10 @@ empty_sections() {
 # Prints the targets of the markdown links in a file.
 links() { grep -o '](\([^)]*\))' "$1" | sed 's/^](//; s/)$//' || true; }
 
-check_clause() {
+check_decision() {
   local file=$1
-  # The sections of a clause show its strength, so a clause has no frontmatter.
-  [[ "$(head -1 "$file")" != "---" ]] || fail "$file" "clause has frontmatter"
+  # The sections of a decision show its strength, so a decision has no frontmatter.
+  [[ "$(head -1 "$file")" != "---" ]] || fail "$file" "decision has frontmatter"
 
   local order=(Question Factors Value Reason Indicators) titles=0 last=-1 section i found
   local -A has=()
@@ -70,8 +70,8 @@ check_clause() {
   ((titles > 1)) && fail "$file" "more than one title"
   [[ -n "${has[Reason]:-}" ]] || fail "$file" "no Reason"
   if [[ -n "${has[Question]:-}" ]]; then
-    # An open clause. In a fab, the owner's answer is its Value.
-    if ((!fab)) && [[ -n "${has[Value]:-}" ]]; then fail "$file" "open clause has a Value"; fi
+    # An open decision. In a fab, the owner's answer is its Value.
+    if ((!fab)) && [[ -n "${has[Value]:-}" ]]; then fail "$file" "open decision has a Value"; fi
   else
     [[ -n "${has[Value]:-}" ]] || fail "$file" "no Question and no Value"
     [[ -z "${has[Factors]:-}" ]] || fail "$file" "Factors without a Question"
@@ -90,42 +90,27 @@ if ((fab)) && [[ -f "$charter_file" ]]; then
   fi
 fi
 
-# A charter contains only its README.md and one directory for each area.
+# A charter contains only its README.md and one file for each decision. It has no subdirectories.
 for file in "$charter"/*; do
-  [[ -d "$file" || "$file" == "$charter_file" ]] || fail "$file" "unexpected file"
+  if [[ -d "$file" ]]; then
+    fail "$file" "unexpected directory"
+  elif [[ "$file" != *.md ]]; then
+    fail "$file" "unexpected file"
+  fi
 done
 
-for target in $( [[ -f "$charter_file" ]] && links "$charter_file" | grep -E "^[^/]+/README\.md$"); do
-  [[ -f "$charter/$target" ]] || fail "$charter_file" "lists missing area ${target%%/*}"
+for target in $( [[ -f "$charter_file" ]] && links "$charter_file" | grep -E '^[^/]+\.md$'); do
+  [[ -f "$charter/$target" ]] || fail "$charter_file" "lists missing decision ${target%.md}"
 done
 
-for area_dir in "$charter"/*/; do
-  area_dir=${area_dir%/}
-  area=${area_dir##*/}
-  is_name "$area" || fail "$area_dir" "name is not lowercase words separated by hyphens"
-  if [[ -f "$charter_file" ]] && ! links "$charter_file" | grep -qx "$area/README.md"; then
-    fail "$charter_file" "does not list area $area"
+for file in "$charter"/*.md; do
+  [[ "$file" == "$charter_file" ]] && continue
+  decision=${file##*/}
+  decision=${decision%.md}
+  is_name "$decision" || fail "$file" "name is not lowercase words separated by hyphens"
+  if [[ -f "$charter_file" ]] && ! links "$charter_file" | grep -qx "$decision.md"; then
+    fail "$charter_file" "does not list decision $decision"
   fi
-  for nested in "$area_dir"/*/; do fail "${nested%/}" "nested directory"; done
-  for file in "$area_dir"/*; do
-    [[ -d "$file" || "$file" == *.md ]] || fail "$file" "unexpected file"
-  done
-
-  area_file="$area_dir/README.md"
-  if [[ ! -f "$area_file" ]]; then
-    fail "$area_dir" "no README.md"
-    continue
-  fi
-  for target in $(links "$area_file"); do
-    [[ -f "$area_dir/$target" ]] || fail "$area_file" "lists missing clause ${target%.md}"
-  done
-  for file in "$area_dir"/*.md; do
-    [[ "$file" == "$area_file" ]] && continue
-    clause=${file##*/}
-    clause=${clause%.md}
-    is_name "$clause" || fail "$file" "name is not lowercase words separated by hyphens"
-    links "$area_file" | grep -qx "$clause.md" || fail "$area_file" "does not list clause $clause"
-    check_clause "$file"
-  done
+  check_decision "$file"
 done
 exit "$status"

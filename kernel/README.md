@@ -8,5 +8,5 @@ The kernel for fab. Start with [`KERNEL.md`](KERNEL.md).
 | [`BOOTSTRAP.md`](BOOTSTRAP.md) | The task that builds a new fab. |
 | [`SYNC.md`](SYNC.md) | The task that syncs the charter of a fab with a kernel version. |
 | [`TERMS.md`](TERMS.md) | The terms of the kernel, with their meanings. |
-| [`CLAUSES.md`](CLAUSES.md) | The clause format. |
+| [`DECISIONS.md`](DECISIONS.md) | The decision format. |
 | [`charter/`](charter/README.md) | The first charter. |

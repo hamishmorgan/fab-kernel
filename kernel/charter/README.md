@@ -1,8 +1,13 @@
 # Charter
 
-The first charter for a fab. Sync copies it into the fab, and gives the owner the question of each open clause. `CLAUSES.md` in the kernel defines the format.
+The first charter for a fab: a set of decisions. Sync copies it into the fab, and gives the owner the question of each open decision. `DECISIONS.md` in the kernel defines the format.
 
-1. [Trust](trust/README.md): how agents learn the rules of the fab, who approves each change, and how the fab protects the paths that need the most approval.
-2. [Quality](quality/README.md): how the fab finds the mistakes in a change before it merges.
-3. [Records](records/README.md): what the fab writes down, and what it finds again when it needs it.
-4. [Kernel](kernel/README.md): how the fab relates to the kernel after bootstrap.
+1. [Charter first](charter-first.md)
+2. [Trust levels](trust-levels.md)
+3. [Protected paths](protected-paths.md)
+4. [Merges without the owner](merges-without-owner.md)
+5. [Protection mechanism](protection-mechanism.md)
+6. [Change proposals](change-proposals.md)
+7. [Independent review](independent-review.md)
+8. [Facts that can be found again](derivable-facts.md)
+9. [Kernel versions](kernel-versions.md)
