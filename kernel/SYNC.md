@@ -39,7 +39,7 @@ The change from base to new is what the kernel changed. The change from base to 
    1. If a source that the owner gave has the answer, write it as the `Value`, and the owner's reason as the `Reason`.
    2. Otherwise, leave the clause without a `Value`. If a factor is about the environment, look at the environment, and put what you find in the proposal.
 3. **Make the files that the trust clauses need.** For each agent harness that the fab uses, make sure that it loads the instructions of `trust/charter-first`. Make sure that the fab has a trust record, and that its rules give the paths in `trust/protected-paths` the level `protected`. Do not set up the protection mechanism.
-4. **Check and review.** Make sure that the charter follows [`CLAUSES.md`](CLAUSES.md), and that the files from step 3 exist. Then get the review that the clause `quality/independent-review` describes. The goal of this task is the goal of the review, and the three inputs are its inputs. If the fab cannot get the review, say so in the proposal.
+4. **Check and review.** Make sure that the charter follows [`CLAUSES.md`](CLAUSES.md), and that the files from step 3 exist. Then get the review that the clause `quality/independent-review` in the charter from step 1 describes. The goal of this task is the goal of the review, and the three inputs are its inputs. If the charter has no such clause, or the fab cannot get the review, say so in the proposal.
 5. **Propose the change.** Make one change to the fab that the owner can review, and accept or reject as a whole. Do not make it part of the accepted history of the fab yourself. Use the version control identity that the environment has. Do not make one up. If the environment has none, stop, and say so. The description of the proposal tells the owner:
    - each change to the charter, with its reason
    - each clause where you combined changes, with the owner's version and the kernel's version
@@ -47,6 +47,6 @@ The change from base to new is what the kernel changed. The change from base to 
    - each open clause without an answer, with its question and its factors
    - each answer that makes an indicator of a clause false, with that indicator
    - each change to the files from step 3
-   - the findings of the review that remain
+   - each review finding that remains, or why no review was done
 
 The owner can change the proposal before accepting it, for example to answer an open clause, or to reject one change. The `kernel` field names the new version also when the owner rejects changes, so that the next sync does not propose them again.
