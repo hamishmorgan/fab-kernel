@@ -40,30 +40,24 @@ expect "nested directory" 'mkdir trust/sub && cp trust/levels.md trust/sub/'
 expect "does not list clause levels" 'sed -i "/levels.md/d" trust/README.md'
 expect "lists missing clause levels" 'rm trust/levels.md'
 expect "not lowercase words" 'mv trust/levels.md trust/Levels.md && sed -i "s/levels.md/Levels.md/" trust/README.md'
-expect "no strength" 'sed -i "/^strength:/d" trust/levels.md'
-expect "invalid strength" 'sed -i "s/^strength: recommended/strength: strong/" trust/levels.md'
-expect "invalid strength" 'sed -i "s/^strength: recommended/strength: default/" trust/levels.md'
+expect "clause has frontmatter" 'sed -i "1s/^/---\nstrength: open\n---\n\n/" trust/levels.md'
 expect "does not exist" 'cd .. && rm -rf c'
 expect "unexpected file" 'printf -- "---\nstrength: open\n---\n# Stray\n" > stray.md'
 expect "unexpected file" 'touch trust/notes.txt'
 expect "empty section Reason" 'sed -i "/^## Reason$/,/^## /{/^[^#]/d}" trust/levels.md'
-expect "unexpected frontmatter field source" 'sed -i "s/^strength: recommended/strength: recommended\nsource: abc123/" trust/levels.md'
 expect "more than one title" 'sed -i "s/^## Reason$/# Other\n\n## Reason/" trust/levels.md'
 expect "unknown section Notes" 'sed -i "s/^## Indicators$/## Notes/" trust/levels.md'
 expect "out of order" 'sed -i "s/^## Value$/## TEMP/; s/^## Reason$/## Value/; s/^## TEMP$/## Reason/" trust/levels.md'
-expect "no Value" 'sed -i "/^## Value$/,/^A value\.$/d" trust/levels.md'
+expect "no Question and no Value" 'sed -i "/^## Value$/,/^A value\.$/d" trust/levels.md'
 expect "no Reason" 'sed -i "/^## Reason$/,/^A reason\.$/d" trust/levels.md'
-expect "has a Question" 'sed -i "s/^## Value$/## Question\n\nA question?\n\n## Value/" trust/levels.md'
-expect "no Question" 'sed -i "/^## Question$/,/^A question?$/d" trust/mechanism.md'
+expect "open clause has a Value" 'sed -i "s/^## Value$/## Question\n\nA question?\n\n## Value/" trust/levels.md'
+expect "Factors without a Question" 'sed -i "/^## Question$/,/^A question?$/d" trust/mechanism.md'
 expect "open clause has a Value" 'sed -i "s/^## Reason$/## Value\n\nA value.\n\n## Reason/" trust/mechanism.md'
 
-# Fab mode. The fab sample is the kernel sample after bootstrap: each clause
-# has a source, and the README of the charter has the kernel field.
+# Fab mode. The fab sample is the kernel sample after sync: the README of the charter
+# has the kernel field.
 make_fab() {
   sed -i "1s/^/---\nkernel: abc123\n---\n\n/" README.md
-  for clause in trust/levels.md trust/mechanism.md; do
-    sed -i "s/^strength: \(.*\)$/strength: \1\nsource: abc123/" "$clause"
-  done
 }
 
 # expect_fab <expected error text, or "" for no error> <change to make>
@@ -95,10 +89,7 @@ expect_fab "" 'printf "# Owner clause\n\n## Value\n\nA value.\n\n## Reason\n\nA 
 expect_fab "no kernel field" 'sed -i "/^kernel:/d" README.md'
 expect_fab "kernel field has no value" 'sed -i "s/^kernel:.*/kernel:/" README.md'
 expect_fab "empty section Value" 'sed -i "s/^## Reason$/## Value\n\n## Reason/" trust/mechanism.md'
-expect_fab "no source" 'sed -i "/^source:/d" trust/levels.md'
-expect_fab "source without strength" 'sed -i "/^strength:/d" trust/levels.md'
-expect_fab "no Value" 'sed -i "/^## Value$/,/^A value\.$/d" trust/levels.md'
-expect "unexpected frontmatter field source" 'sed -i "s/^strength: recommended/strength: recommended\nsource: abc123/" trust/levels.md'
+expect_fab "no Question and no Value" 'sed -i "/^## Value$/,/^A value\.$/d" trust/levels.md'
 
 if ((failures)); then
   echo "$failures test(s) failed"

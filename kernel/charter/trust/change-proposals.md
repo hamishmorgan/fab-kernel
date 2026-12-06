@@ -1,7 +1,3 @@
----
-strength: recommended
----
-
 # Change proposals
 
 ## Value

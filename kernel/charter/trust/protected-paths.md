@@ -1,7 +1,3 @@
----
-strength: recommended
----
-
 # Protected paths
 
 ## Value

@@ -1,7 +1,3 @@
----
-strength: open
----
-
 # Protection mechanism
 
 ## Question

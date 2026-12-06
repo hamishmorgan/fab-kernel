@@ -22,7 +22,7 @@ https://github.com/hamishmorgan/fab-kernel/blob/main/kernel/KERNEL.md
 Read that file first and follow it.
 ```
 
-When the agent needs a decision from you, it stops and asks.
+The agent does not wait for you. It proposes the fab as one change for you to review, with each decision that is yours to make.
 
 ## Key concepts
 

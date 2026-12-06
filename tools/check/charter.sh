@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Checks a charter against the format in kernel/CLAUSES.md.
 # Usage: charter.sh [--fab] [charter directory]. The default is kernel/charter.
-# With --fab, it checks the charter of a fab: clauses have a source, open clauses can
-# have a value, the owner can add clauses, and the README of the charter has the kernel field.
+# With --fab, it checks the charter of a fab: open clauses can have a value, and the README
+# of the charter has the kernel field.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 shopt -s nullglob
@@ -41,26 +41,9 @@ empty_sections() {
 links() { grep -o '](\([^)]*\))' "$1" | sed 's/^](//; s/)$//' || true; }
 
 check_clause() {
-  local file=$1 strength="" source="" key value
-  while IFS=: read -r key value; do
-    value="${value#"${value%%[![:space:]]*}"}"
-    case "$key" in
-      strength) strength=$value ;;
-      source) if ((fab)); then source=$value; else fail "$file" "unexpected frontmatter field source"; fi ;;
-      *) fail "$file" "unexpected frontmatter field $key" ;;
-    esac
-  done < <(frontmatter "$file")
-  if ((fab)) && [[ -z "$strength" ]]; then
-    # A clause that the owner added has no strength and no source.
-    [[ -z "$source" ]] || fail "$file" "source without strength"
-  else
-    case "$strength" in
-      open | recommended) ;;
-      "") fail "$file" "no strength" ;;
-      *) fail "$file" "invalid strength $strength" ;;
-    esac
-    if ((fab)) && [[ -z "$source" ]]; then fail "$file" "no source"; fi
-  fi
+  local file=$1
+  # The sections of a clause show its strength, so a clause has no frontmatter.
+  [[ "$(head -1 "$file")" != "---" ]] || fail "$file" "clause has frontmatter"
 
   local order=(Question Factors Value Reason Indicators) titles=0 last=-1 section i found
   local -A has=()
@@ -86,12 +69,12 @@ check_clause() {
   ((titles == 0)) && fail "$file" "no title"
   ((titles > 1)) && fail "$file" "more than one title"
   [[ -n "${has[Reason]:-}" ]] || fail "$file" "no Reason"
-  if [[ "$strength" == open ]]; then
-    [[ -n "${has[Question]:-}" ]] || fail "$file" "open clause has no Question"
+  if [[ -n "${has[Question]:-}" ]]; then
+    # An open clause. In a fab, the owner's answer is its Value.
     if ((!fab)) && [[ -n "${has[Value]:-}" ]]; then fail "$file" "open clause has a Value"; fi
   else
-    [[ -n "${has[Value]:-}" ]] || fail "$file" "no Value"
-    [[ -z "${has[Question]:-}" && -z "${has[Factors]:-}" ]] || fail "$file" "clause that is not open has a Question or Factors"
+    [[ -n "${has[Value]:-}" ]] || fail "$file" "no Question and no Value"
+    [[ -z "${has[Factors]:-}" ]] || fail "$file" "Factors without a Question"
   fi
   return 0
 }

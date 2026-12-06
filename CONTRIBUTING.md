@@ -4,7 +4,7 @@ How to work on the kernel, for humans and agents. Agents also read [`AGENTS.md`]
 
 ## What we develop
 
-The kernel: a first charter, and the procedure to bootstrap a fab from it. The kernel has no authority over a fab. The owner of each fab controls its charter.
+The kernel: a first charter, and the tasks that build and update a fab. The kernel has no authority over a fab. The owner of each fab controls its charter.
 
 ### Clauses
 
@@ -35,6 +35,7 @@ Only `kernel/` is part of the kernel.
 - Bootstrap needs only the capabilities in the requirements of [`kernel/KERNEL.md`](kernel/KERNEL.md#requirements). These are requirements of bootstrap, not rules for a fab.
 - Name no specific tool, agent harness, or service. A fab discovers what is available, and the owner chooses.
 - Use markdown only, with frontmatter for structured data.
+- Put each task in its own file. A task that includes another task refers to it, and does not repeat its steps. So the tasks can share parts, and each part has one authority.
 - Put no agent instruction file, such as `AGENTS.md` or `CLAUDE.md`, in `kernel/`. Bootstrap copies `kernel/` into each fab, and some agent harnesses load such files automatically.
 - A bootstrap starts from one prompt that contains the URL of `kernel/KERNEL.md`. So `KERNEL.md` tells the agent to get only the `kernel/` directory, and to record its version. A fab never has the other files of this repository.
 - Fabs that track the kernel read only `kernel/`.

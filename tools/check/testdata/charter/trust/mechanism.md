@@ -1,7 +1,3 @@
----
-strength: open
----
-
 # Mechanism
 
 ## Question

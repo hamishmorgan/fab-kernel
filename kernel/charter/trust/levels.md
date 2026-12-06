@@ -1,7 +1,3 @@
----
-strength: recommended
----
-
 # Trust levels
 
 ## Value
