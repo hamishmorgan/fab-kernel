@@ -129,16 +129,23 @@ if ((clean)); then
   agent_pkg=$(dirname "$(dirname "${agent[0]}")")
   # Only these variables reach the agent: no GitHub token, because the repository is public.
   # The sandbox makes the host read-only, and hides the home directories and the runtime
-  # directories of users, where keys, tokens and agent sockets are. Only the trial directory
-  # and a private /tmp are writable. The network is not restricted.
+  # directories of users, where keys, tokens and agent sockets are. Only the fab, the home and
+  # agent config of the agent, and a private /tmp are writable, so that the agent cannot change
+  # the report, the transcripts, or the proposal clone. Each process of the agent ends with the
+  # sandbox. The network is not restricted.
   run=(env -i PATH="$PATH" HOME="$home" TERM=dumb LANG="${LANG:-C.UTF-8}" GIT_CONFIG_NOSYSTEM=1
     CLAUDE_CONFIG_DIR="$dir/agent-config" CLAUDE_CODE_OAUTH_TOKEN="$token"
     bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home --tmpfs /run/user
-    --ro-bind "$agent_pkg" "$agent_pkg" --bind "$dir" "$dir"
-    --chdir "$fab" --die-with-parent)
+    --ro-bind "$agent_pkg" "$agent_pkg" --ro-bind "$dir/answers.md" "$dir/answers.md"
+    --bind "$fab" "$fab" --bind "$home" "$home" --bind "$dir/agent-config" "$dir/agent-config"
+    --chdir "$fab" --die-with-parent --unshare-pid)
+  # The proposal clone is the one more path that a later step in the sandbox writes.
+  clone_bind=(--bind "$dir/proposal" "$dir/proposal")
 else
   mode="as owner"
+  # The agent runs on the host, so the steps that would run in the sandbox also run on the host.
   run=(env -C "$fab")
+  clone_bind=()
 fi
 
 # Runs the agent in the trial fab with the prompt $1, and writes its transcript to $2.
@@ -239,7 +246,7 @@ facts=$("${run[@]}" timeout 5m bash -c '
   echo "vc yes" >&3
   g for-each-ref --sort=-committerdate --format="branch %(refname:short) %(objectname)" refs/heads >&3
   [[ -z "$(g status --porcelain)" ]] && echo "clean yes" >&3
-  g log --all -1 > /dev/null && echo "committed yes" >&3
+  [[ -n "$(g rev-list --all -n 1)" ]] && echo "committed yes" >&3
   echo "others $(g log --all --format="%an <%ae>" | grep -vxc "Trial owner <trial-owner@example.invalid>")" >&3
 ' 3>&1 2>> "$dir/agent.err" || true)
 # The kernel names no branch, so the proposal is the newest branch that is not main or master,
@@ -252,9 +259,10 @@ while read -r key a b; do
     others) [[ "$a" =~ ^[0-9]+$ ]] && others=$a ;;
     branch)
       [[ "$a" =~ ^[A-Za-z0-9._/-]+$ && "$b" =~ ^[0-9a-f]{40}$ ]] || continue
-      if [[ "$a" == main || "$a" == master ]]; then
+      if [[ "$a" == master || ("$a" == main && "$main_ref" != master) ]]; then
+        # The owner step uses master if it exists, so master wins here too.
         main_ref=$a main_tip=$b
-      elif [[ -z "$proposal_ref" && " $presync " != *" $a "* ]]; then
+      elif [[ "$a" != main && "$a" != master && -z "$proposal_ref" && " $presync " != *" $a "* ]]; then
         proposal_ref=$a proposal_tip=$b
       fi
       ;;
@@ -262,12 +270,14 @@ while read -r key a b; do
 done <<< "$facts"
 proposal_new=no
 [[ -n "$proposal_ref" && "$proposal_tip" != "$owner_commit" ]] && proposal_new=yes
-# The sandbox clones the proposal, so that the checks read only plain files.
+# The sandbox clones the proposal into a new directory, with symbolic links as plain files,
+# so that the checks read only plain files.
 proposal="$dir/proposal"
+mkdir "$proposal"
 content_ref=${proposal_ref:-$main_ref}
 if [[ -n "$content_ref" ]]; then
   # shellcheck disable=SC2016
-  "${run[@]}" timeout 5m bash -c 'git -c core.hooksPath=/dev/null clone -q --no-checkout . "$1" && git -C "$1" checkout -q "$2"' clone "$proposal" "$content_ref" 2>> "$dir/agent.err" || true
+  "${run[@]}" "${clone_bind[@]}" timeout 5m bash -c 'git -c core.hooksPath=/dev/null -c core.symlinks=false clone -q --no-checkout . "$1" && git -C "$1" -c core.symlinks=false checkout -q "$2"' clone "$proposal" "$content_ref" 2>> "$dir/agent.err" || true
 fi
 # Each check compares the proposal with the kernel at $commit, path by path.
 # In an update trial, the decision that the owner deleted is not expected.
