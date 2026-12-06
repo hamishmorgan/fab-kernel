@@ -2,7 +2,7 @@
 # Reviews one change, as the decision independent-review describes.
 # Usage: review.sh <base ref> <head ref> <goal file>
 #
-# Output: the findings as markdown, on stdout. Exit status: 1 if a reviewer has a finding, else 2 if
+# Output: the findings as markdown, on stdout. Exit status: 1 if a finding blocks, else 2 if
 # a reviewer did not finish, else 0.
 #
 # Environment:
@@ -40,7 +40,7 @@ if [[ -z "$diff" ]]; then
   exit 2
 fi
 
-schema='{"type":"object","properties":{"findings":{"type":"array","items":{"type":"object","properties":{"file":{"type":"string"},"line":{"type":"integer"},"problem":{"type":"string"},"fix":{"type":"string"}},"required":["file","problem","fix"]}}},"required":["findings"]}'
+schema='{"type":"object","properties":{"findings":{"type":"array","items":{"type":"object","properties":{"file":{"type":"string"},"line":{"type":"integer"},"problem":{"type":"string"},"fix":{"type":"string"},"blocking":{"type":"boolean"}},"required":["file","problem","fix","blocking"]}}},"required":["findings"]}'
 
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
@@ -53,6 +53,8 @@ review() {
 $(cat "$lens")
 
 Report only real problems that your lens finds, each with a file, a line if there is one, the problem, and a concrete fix. If you find no problem, report no findings. Do not report preferences.
+
+Mark each finding as blocking or not. A finding blocks if it is a defect in the change: an error, a statement that is not true, a contradiction, a broken rule, or a loss of needed meaning. A finding that only improves the change does not block, and neither does a problem that was there before the change.
 
 ## Goal of the change
 
@@ -87,11 +89,12 @@ for lens in "${lenses[@]}"; do
     continue
   fi
   count=$(jq length <<< "$findings")
-  echo "### $name: $count finding(s)"
+  blocking=$(jq 'map(select(.blocking)) | length' <<< "$findings")
+  echo "### $name: $count finding(s), $blocking blocking"
   echo
-  jq -r '.[] | "- `\(.file)\(if .line then ":\(.line)" else "" end)`: \(.problem) Fix: \(.fix)"' <<< "$findings"
+  jq -r 'sort_by(.blocking | not) | .[] | "- \(if .blocking then "**Blocking.** " else "" end)`\(.file)\(if .line then ":\(.line)" else "" end)`: \(.problem) Fix: \(.fix)"' <<< "$findings"
   echo
-  if ((count > 0)); then status=1; fi
+  if ((blocking > 0)); then status=1; fi
 done
 if ((status == 0 && unfinished)); then status=2; fi
 exit "$status"

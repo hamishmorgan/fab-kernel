@@ -74,7 +74,7 @@ jobs:
           cat "$RUNNER_TEMP/findings.md"
           case $status in
             0) result=clean ;;
-            1) result=findings ;;
+            1) result=blocking ;;
             *) result=error ;;
           esac
 
@@ -87,15 +87,15 @@ jobs:
           gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
 
           case $result in
-            clean) set_status success "No findings" ;;
+            clean) set_status success "No blocking findings" ;;
             error) set_status error "The review did not finish. See the comment." ;;
-            findings)
+            blocking)
               # One comment for each review. Only the start of a comment counts, because findings can quote
               # the marker.
               reviews=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
-                --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- fab-review: findings -->"))) | .id' |
+                --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- fab-review: blocking -->"))) | .id' |
                 wc -l)
-              set_status failure "Findings in $reviews review(s)"
+              set_status failure "Blocking findings in $reviews review(s)"
               if ((reviews >= 5)); then
                 gh pr edit "$PR" --add-label blocked
               fi

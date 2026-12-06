@@ -2,13 +2,13 @@
 
 The review that the decision [`independent-review`](../../kernel/charter/independent-review.md) describes, as code.
 
-[`review.sh`](review.sh) starts one reviewer for each lens in [`lenses/`](lenses/), in parallel. A lens is one aspect of a change to check, such as the length of the text. One reviewer does not check every aspect at once. A reviewer gets the diff, the goal, and the repository, and only tools that read files. The review is clean when no reviewer has a finding. The review does not fix findings, merge, or decide a blocked pull request.
+[`review.sh`](review.sh) starts one reviewer for each lens in [`lenses/`](lenses/), in parallel. A lens is one aspect of a change to check, such as the length of the text. One reviewer does not check every aspect at once. A reviewer gets the diff, the goal, and the repository, and only tools that read files. The reviewer marks each finding that blocks: a defect, not an improvement. The review is clean when no finding blocks. Each push gets a new review, also a push that only fixes findings that do not block. The review does not fix findings, merge, or decide a blocked pull request.
 
 The workflow [`review.yml`](../../.github/workflows/review.yml) runs the review for each push to a pull request, after the workflow `Checks` passes. It posts the findings as a comment, and sets the commit status `Review`. GitHub runs the workflow, the review code, and the lenses from `main`, so a pull request cannot change them for its own review. The reviewer reads the rules, such as the checklist in `AGENTS.md`, from the change.
 
 The goal is the `## Goal` section of the pull request description. The reviewer does not get the rest of the description, because it contains the conclusions of the maker.
 
-After five reviews with findings, the workflow adds the label `blocked`, and the maintainer decides.
+After five reviews with blocking findings, the workflow adds the label `blocked`, and the maintainer decides.
 
 The workflow needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN`, from `claude setup-token`. Pull requests from forks get no review, because GitHub does not give the workflow the pull request of a branch of a fork. The maintainer reviews them.
 
