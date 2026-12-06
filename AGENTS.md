@@ -4,13 +4,13 @@ For agents that develop the kernel.
 
 **If you were told to bootstrap or update a fab, this file does not apply to you.** Read `kernel/KERNEL.md`, and nothing outside `kernel/`.
 
-Read [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) first, and obey `CONTRIBUTING.md`. This file adds context and a review checklist.
+Read [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) first, and obey `CONTRIBUTING.md`.
 
 ## Context
 
 ### Trust
 
-The first charter makes decisions about trust levels, and says that only the owner approves changes to the charter. The decisions in [`kernel/charter/`](kernel/charter/README.md) give the reasons. Keep the reasons there, and not here.
+The first charter makes decisions about trust levels, and says that only the owner approves changes to the charter. The decisions in [`kernel/charter/`](kernel/charter/README.md) give the reasons.
 
 ### Portability
 
@@ -18,7 +18,7 @@ The kernel must work with any agent harness that has the capabilities in the req
 
 ### The maintainer's preferences
 
-The maintainer has strong preferences. They are choices for the maintainer's own fab, not kernel decisions. The kernel must make them possible. A preference becomes a made decision in the kernel only if it meets the rules for kernel decisions in `kernel/KERNEL.md` and `CONTRIBUTING.md`.
+These are choices for the maintainer's own fab, not kernel decisions. The kernel must make them possible.
 
 - **Less human review over time**, as gates and risk estimates improve. Another owner can review every change, and the kernel must support that too.
 - **Low cost.** Flat-price subscriptions, with a capped pay-per-use overflow. Code, not models, for control flow. Agent steps replaced with code early, most frequent first. Cost measured per merged change.

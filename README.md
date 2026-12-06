@@ -26,7 +26,7 @@ The agent does not wait for you. It proposes the fab as one change for you to re
 
 ## Key concepts
 
-This is a summary. The kernel defines these concepts.
+The kernel defines these concepts.
 
 - **Self-building.** A fab starts with the agent setup that you already have. Over time, it replaces agent steps with code: each job becomes a script, then a full component. The fab maintains itself and your other projects.
 - **Charter.** The decisions that a fab obeys. Bootstrap writes the first charter from the kernel and your answers. After that, the charter belongs to the fab, and it is the main source of trust in the fab.

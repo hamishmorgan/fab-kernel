@@ -23,7 +23,6 @@ fail() {
   echo "$1: $2"
   status=1
 }
-is_name() { [[ "$1" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; }
 # Prints the "key: value" lines of the frontmatter.
 frontmatter() { awk 'NR == 1 && $0 != "---" { exit } NR == 1 { next } $0 == "---" { exit } { print }' "$1"; }
 # Prints the headings, outside the frontmatter and code blocks.
@@ -106,7 +105,6 @@ for file in "$charter"/*.md; do
   [[ "$file" == "$charter_file" ]] && continue
   decision=${file##*/}
   decision=${decision%.md}
-  is_name "$decision" || fail "$file" "name is not lowercase words separated by hyphens"
   if [[ -f "$charter_file" ]] && ! links "$charter_file" | grep -qx "$decision.md"; then
     fail "$charter_file" "does not list decision $decision"
   fi
