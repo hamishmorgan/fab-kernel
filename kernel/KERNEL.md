@@ -8,7 +8,7 @@ The **kernel** is the starting point for each fab. It contains a first charter, 
 
 Each fab has its own **charter**: a set of **decisions** that the fab obeys. A decision is one topic of the fab, with a value and the reason for that value. The charter lives in the fab, and the owner controls it. The first charter comes from the kernel. After that, the owner can change any part of it.
 
-A decision is **open** until it has a value, and then it is **made**. The kernel makes a decision only if a strong reason that applies to most owners supports one value. If a good value depends on the owner, the kernel leaves the decision open. [`DECISIONS.md`](DECISIONS.md) defines the decision format.
+A decision without a value is **open**, and a decision with a value is **made**. The kernel makes a decision only if a strong reason that applies to most owners supports one value. If a good value depends on the owner, the kernel leaves the decision open. [`DECISIONS.md`](DECISIONS.md) defines the decision format.
 
 ## Requirements
 

@@ -9,9 +9,9 @@ The owner is not present. The result of this task is a proposal: one change to t
 The proposal:
 
 - contains each change from the kernel version, combined with the owner's earlier changes
-- keeps each change that the owner made, except where the proposal shows otherwise
+- keeps each change by the owner, except where the proposal shows otherwise
 - gives each open decision an answer from a source that the owner gave, or leaves it open
-- gives the fab the files that two decisions need: the instructions of `charter-first`, and the trust record (the list of the trust level of each path) of `trust-levels`
+- gives the fab the files that two decisions need: the instructions of `charter-first`, and the trust record of `trust-levels`
 - sets the `kernel` field of the charter to the kernel version
 - tells the owner what to review
 

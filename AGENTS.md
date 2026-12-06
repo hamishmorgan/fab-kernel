@@ -29,7 +29,7 @@ The maintainer has strong preferences. They are choices for the maintainer's own
 A reviewer, human or agent, answers each question for a change. Each answer must be yes.
 
 1. **Owner autonomy.** Can an owner still change any part of their fab, and leave the kernel? Where the kernel thinks a choice is unwise, does it explain the risk instead of preventing the choice?
-2. **Open or made.** Is each kernel decision open if a good value depends on the owner, made only if a strong reason that applies to most owners supports one value, and absent from the kernel otherwise?
+2. **Open or made.** Does each kernel decision obey the rules for kernel decisions in `CONTRIBUTING.md`, and state its reason?
 3. **Values over proxies.** Does each decision value state its intention, with indicators only as evidence?
 4. **Kernel rules.** Does `kernel/` obey the rules for `kernel/` in `CONTRIBUTING.md`?
 5. **Conventions.** Does the change obey the conventions in `CONTRIBUTING.md`?

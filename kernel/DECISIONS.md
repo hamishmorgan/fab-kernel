@@ -1,15 +1,15 @@
 # Decisions
 
-A charter is a set of decisions. A decision is one topic of a fab, with a value that the fab obeys and the reason for that value. An open decision has a question and no value. When the owner answers it, it is made. This document defines the decision format. The kernel and each fab use the same format.
+[`KERNEL.md`](KERNEL.md) defines a decision, and open and made decisions. This document defines the decision format. The kernel and each fab use the same format.
 
 ## Open and made decisions
 
-A decision is open until it has a value. Then it is made. The sections show which it is, so the file does not record it:
+The sections show whether a decision is open or made, so the file does not record it:
 
 - An open decision has a `Question`, and no `Value`.
 - A made decision has a `Value`. When the owner answers an open decision, the decision keeps its `Question`, and gets a `Value`.
 
-The kernel makes a decision only if a strong reason that applies to most owners supports one value. If a good value depends on the owner, the kernel leaves the decision open. An open decision never suggests an answer, because a suggestion biases the owner.
+An open decision never suggests an answer, because a suggestion biases the owner.
 
 Until the owner answers an open decision, it tells agents: do not choose a value, give the question to the owner.
 

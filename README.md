@@ -30,9 +30,9 @@ This is a summary. The kernel defines these concepts.
 
 - **Self-building.** A fab starts with the agent setup that you already have. Over time, it replaces agent steps with code: each job becomes a script, then a full component. The fab maintains itself and your other projects.
 - **Charter.** The decisions that a fab obeys. Bootstrap writes the first charter from the kernel and your answers. After that, the charter belongs to the fab, and it is the main source of trust in the fab.
-- **Decisions.** The parts of a charter. Each decision is *open* (you answer it) or *made* (it has a value and a reason). The kernel makes a decision only when we have a strong reason, and we say why. You can change every decision.
-- **Deliberate friction.** Gates, such as tests, lint, and reviews, add friction to each change. The kernel recommends a review of each change after the other gates, by a reviewer that did not make it. Trust levels decide which changes need your approval. When friction blocks a better solution, agents report it instead of working around it.
-- **Trust levels.** Different parts of a fab need different levels of approval. The kernel recommends that changes to the charter, and to the files that protect it, need yours.
+- **Decisions.** The parts of a charter. Each decision is *open* (you answer it) or *made* (it has a value and a reason). The kernel makes a decision only when a strong reason applies to most owners, and it says why. You can change every decision.
+- **Deliberate friction.** Gates, such as tests, lint, and reviews, add friction to each change. The first charter asks for a review of each change after the other gates, by a reviewer that did not make it. Trust levels decide which changes need your approval. When friction blocks a better solution, agents report it instead of working around it.
+- **Trust levels.** Different parts of a fab need different levels of approval. The first charter says that changes to the charter, and to the files that protect it, need yours.
 - **Kernel tracking.** This is optional. When the kernel changes, the fab proposes matching changes to its charter, and you accept or reject each one.
 
 ## Contributing
