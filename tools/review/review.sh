@@ -17,7 +17,8 @@ if (($# != 3)); then
   echo "Usage: $0 <base ref> <head ref> <goal file>" >&2
   exit 2
 fi
-base=$1 head=$2 goal_file=$3
+base=$1 head=$2
+goal_file=$(realpath "$3")
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$(git rev-parse --show-toplevel)"
 
