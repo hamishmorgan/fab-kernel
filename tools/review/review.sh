@@ -10,6 +10,8 @@
 #   FAB_REVIEW_MODEL   the model. The default is claude-opus-5-5.
 #   FAB_REVIEW_BUDGET  the maximum cost of each reviewer, in US dollars. The default is 5.
 set -euo pipefail
+# A command that fails is an error, not a finding.
+trap 'exit 2' ERR
 
 if (($# != 3)); then
   echo "Usage: $0 <base ref> <head ref> <goal file>" >&2

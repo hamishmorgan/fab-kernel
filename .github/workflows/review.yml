@@ -88,7 +88,7 @@ jobs:
 
           case $result in
             clean) set_status success "No findings" ;;
-            error) set_status error "A reviewer did not finish" ;;
+            error) set_status error "The review did not finish. See the comment." ;;
             findings)
               # One comment for each review. Only the start of a comment counts, because findings can quote
               # the marker.
