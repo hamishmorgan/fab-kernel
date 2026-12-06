@@ -42,7 +42,7 @@ The change from base to new is what the kernel changed. The change from base to 
 3. **Make the files that the trust clauses need.** For each agent harness that the fab uses, make sure that it loads the instructions of `trust/charter-first`. Make sure that the fab has a trust record, and that its rules give the paths in `trust/protected-paths` the level `protected`. Do not set up the protection mechanism.
 4. **Validate.**
    1. Make sure that the charter follows [`CLAUSES.md`](CLAUSES.md), and that the files from step 3 exist.
-   2. If you can start a second agent, ask it to check the result against the goal of this task, with the three inputs. Do not give it your conclusions. Show its findings to the owner.
+   2. Start a second agent, and ask it to check the result against the goal of this task, with the three inputs. Do not give it your conclusions. Show its findings to the owner. If the environment cannot start a second agent, tell the owner, so that the owner checks with more care. Your own check is not a replacement: an agent does not find its own mistakes reliably.
 5. **Review with the owner.** Show the owner:
    - each change to the charter, with its reason
    - each clause where you combined changes, with the owner's version and the kernel's version
