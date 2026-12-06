@@ -29,6 +29,8 @@ Only `kernel/` is part of the kernel.
 
 ### Rules for `kernel/`
 
+- **Less is more.** The kernel is the minimum that grows a working fab: a seed, not a sapling. Specify nothing that does not matter. If you can remove something with no loss of quality, correctness, or completeness, remove it. Some words in the kernel are also prompts for agents, so a change that keeps the meaning can still change what an agent does. Run a trial before you merge a change to `kernel/`.
+
 - Bootstrap needs only the capabilities in the requirements of [`kernel/KERNEL.md`](kernel/KERNEL.md#requirements). These are requirements of bootstrap, not rules for a fab.
 - Name no specific tool, agent harness, or service. A fab discovers what is available, and the owner chooses.
 - Use markdown only, with frontmatter for structured data.
