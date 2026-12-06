@@ -19,6 +19,8 @@ The kernel uses these terms, with these meanings only. The most important terms 
 | approval | A recorded decision that a change can merge. |
 | friction | The cost that a check or an approval adds to a change. |
 | gate | A check that a change must pass, for example tests, lint, or a review. |
+| review | A check of a change against its goal, by an agent or a person that did not make the change. |
+| finding | A problem that a review reports. |
 | friction report | A record of friction that blocked a solution that seemed better. |
 | trust level | How much approval a change to a path in a fab needs. |
 | trust record | The list of rules that gives the trust level of each path in one project. |

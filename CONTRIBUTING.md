@@ -60,8 +60,9 @@ Only `kernel/` is part of the kernel.
 2. Keep one topic in each branch and pull request.
 3. Run `tools/check/all.sh` before you push. [`tools/check/README.md`](tools/check/README.md) describes the checks.
 4. Explain the change in the pull request description. Keep the description correct until the merge, because it becomes the commit message.
-5. Only the maintainer merges. Agents and fabs open issues and pull requests. They never merge.
-6. Each commit on `main` is a complete, reviewed kernel version, and its message describes the change. The repository allows only squash merges, and the pull request title and description become the commit message.
+5. Before you open the pull request, get the review that [`quality/independent-review`](kernel/charter/quality/independent-review.md) describes, of the change and its description. The description is part of the change, because it becomes the commit message. The reviewer also gets the [review checklist](AGENTS.md#review-checklist). Put each finding that remains in the pull request description.
+6. Only the maintainer merges. Agents and fabs open issues and pull requests. They never merge.
+7. Each commit on `main` is a complete, reviewed kernel version, and its message describes the change. The repository allows only squash merges, and the pull request title and description become the commit message.
 
 Each commit on `main` is a kernel version that a fab can use. A trial fab can use a branch.
 
