@@ -2,7 +2,7 @@
 
 ## Value
 
-Each change passes its other gates, such as tests and lint, and then gets a review, before it merges and before the owner approves it. The reviewer is an agent or a person that did not make the change. The reviewer gets the change, its goal, and its inputs, but not the conclusions of the agent or person that made the change, and not the findings of earlier reviews. If a review has findings, the maker of the change fixes each one or records why not, and the review repeats, up to three reviews in total. Each finding of the last review that is not fixed is recorded with the change, with its reason.
+Each change passes its other gates, and then gets a review, before it merges and before the owner approves it. The reviewer is an agent or a person that did not make the change. The reviewer gets the change, its goal, and its inputs, but not the conclusions of the agent or person that made the change, and not the findings of earlier reviews. If a review has findings, the maker of the change fixes each one or records why not, and the review repeats, up to three reviews in total. Each finding of the last review that is not fixed is recorded with the change, with its reason.
 
 ## Reason
 
