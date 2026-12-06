@@ -2,7 +2,7 @@
 
 ## Value
 
-Each change passes its other gates (checks that a change must pass, such as tests), and then gets a review, before it merges and before the owner approves it. The reviewer is an agent or a person that did not make the change. The reviewer gets the change, its goal, and its inputs, but not the conclusions of the agent or person that made the change, and not the findings of earlier reviews.
+Each change passes its other gates (checks that a change must pass, such as tests), and then gets a review, before it merges and before the owner approves it. The reviewer is an agent or a person that did not make the change. The reviewer gets the change, its goal, and its inputs, but not the conclusions of the agent or person that made the change, other than reasons in the change itself, and not the findings of earlier reviews.
 
 Code, not the maker of the change, starts each review and records its findings. A change merges only after a review of its final version has no findings, or after the owner accepts it. If the maker does not agree with a finding, it writes its reason in the change, where the next reviewer reads it. After five reviews with findings, the change goes to the owner as blocked, with the findings of the last review. Until the fab has this code, the maker starts the reviews, and says so with the change.
 

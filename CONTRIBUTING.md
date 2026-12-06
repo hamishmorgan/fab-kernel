@@ -19,7 +19,7 @@ The kernel: a first charter, and the tasks that build and update a fab.
 | --- | --- |
 | `kernel/` | The kernel. |
 | `tools/` | Tools for work on the kernel, for example the checks and the trial harness. |
-| `.github/` | Issue templates and repository settings. |
+| `.github/` | The workflows that run the checks and the review. |
 | `.githooks/` | Git hooks, for example the secret check before each commit. |
 | `*.md` in the root | Documents for work on the kernel. |
 | `LICENSE` | The license of the repository: MIT. |
@@ -56,7 +56,7 @@ The kernel: a first charter, and the tasks that build and update a fab.
 2. Keep one topic in each branch and pull request.
 3. Run `tools/check/all.sh` before you push. [`tools/check/README.md`](tools/check/README.md) describes the checks.
 4. Explain the change in the pull request description. Start it with a `## Goal` section: what the change must do, without your conclusions. Keep the description correct until the merge.
-5. The review that [`independent-review`](kernel/charter/independent-review.md) describes runs for each push, after the checks. [`tools/review/`](tools/review/README.md) describes it. The pull request merges only after a review with no findings, or when the maintainer accepts it. If you do not agree with a finding, write your reason in the change, not only in a comment on the pull request.
+5. The review that [`independent-review`](kernel/charter/independent-review.md) describes runs for each push, after the checks. [`tools/review/`](tools/review/README.md) describes it. The pull request merges only after a review of its last push has no findings, or when the maintainer accepts it. If you do not agree with a finding, write your reason in the change, not only in a comment on the pull request.
 6. Only the maintainer merges. Agents and fabs open issues and pull requests.
 7. Each commit on `main` is a complete, reviewed kernel version. The repository allows only squash merges, and the pull request title and description become the commit message.
 
