@@ -2,18 +2,16 @@
 
 A charter is a set of decisions. A decision is one topic of a fab, with a value that the fab obeys and the reason for that value. An open decision has no value until the owner answers it. This document defines the decision format. The kernel and each fab use the same format.
 
-## Strengths
+## Open and made decisions
 
-Each kernel decision has one of two strengths. The sections of the decision show its strength, so the decision does not record it.
+A decision is open until it has a value. Then it is made. The sections show which it is, so the file does not record it:
 
-| Strength | Meaning | Sections in the kernel |
-| --- | --- | --- |
-| Open | A good value depends on the owner's context. | `Question`, and no `Value`. Sync gives the question to the owner. |
-| Recommended | A strong reason that applies to most owners supports the value. | `Value`, and no `Question`. |
+- An open decision has a `Question`, and no `Value`.
+- A made decision has a `Value`. When the owner answers an open decision, it keeps its `Question`, and it is made.
 
-An open decision never suggests an answer. A suggestion biases the owner. If a strong reason supports one answer for most owners, the decision is recommended.
+The kernel makes a decision only if a strong reason that applies to most owners supports one value. Otherwise, it leaves the decision open, for the owner. An open decision never suggests an answer, because a suggestion biases the owner.
 
-The owner can answer an open decision later. Until then, the decision has no `Value`, and it tells agents: do not choose a value, give the question to the owner.
+Until the owner answers an open decision, it tells agents: do not choose a value, give the question to the owner.
 
 ## Conflicts
 
@@ -93,7 +91,7 @@ The same decision in a fab, after the owner answers:
 <the owner's reason>
 ```
 
-A recommended decision, and a decision that the owner adds, have the same form as the fab decision above, without `## Question` and `## Factors`.
+A decision that the kernel made, and a decision that the owner adds, have the same form as the fab decision above, without `## Question` and `## Factors`.
 
 ## Kernel version
 

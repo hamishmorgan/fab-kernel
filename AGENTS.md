@@ -18,7 +18,7 @@ The kernel must work with any agent harness that has the capabilities in the req
 
 ### The maintainer's preferences
 
-The maintainer has strong preferences. They are choices for the maintainer's own fab, not kernel decisions. The kernel must make them possible. A preference becomes a recommended decision only if it meets the strength rules in `CONTRIBUTING.md`.
+The maintainer has strong preferences. They are choices for the maintainer's own fab, not kernel decisions. The kernel must make them possible. A preference becomes a made decision in the kernel only if it meets the rules for kernel decisions in `CONTRIBUTING.md`.
 
 - **Less human review over time**, as gates and risk estimates improve. Another owner can review every change, and the kernel must support that too.
 - **Low cost.** Flat-price subscriptions, with a capped pay-per-use overflow. Code, not models, for control flow. Agent steps replaced with code early, most frequent first. Cost measured per merged change.
@@ -29,7 +29,7 @@ The maintainer has strong preferences. They are choices for the maintainer's own
 A reviewer, human or agent, answers each question for a change. Each answer must be yes.
 
 1. **Owner autonomy.** Can an owner still change any part of their fab, and leave the kernel? Where the kernel thinks a choice is unwise, does it explain the risk instead of preventing the choice?
-2. **Strength.** Does each decision have the weakest strength that fits, and state its reason?
+2. **Open or made.** Is each kernel decision open if a good value depends on the owner, and made only with a reason that applies to most owners?
 3. **Values over proxies.** Does each decision value state its intention, with indicators only as evidence?
 4. **Kernel rules.** Does `kernel/` obey the rules for `kernel/` in `CONTRIBUTING.md`?
 5. **Conventions.** Does the change obey the conventions in `CONTRIBUTING.md`?
