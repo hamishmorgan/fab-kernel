@@ -16,6 +16,8 @@ jobs:
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.pull_requests[0] != null
+    # Holds the token, for main only. See tools/review/README.md.
+    environment: review
     runs-on: ubuntu-latest
     permissions:
       contents: read

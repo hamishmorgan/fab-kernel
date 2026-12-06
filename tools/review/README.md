@@ -10,7 +10,7 @@ The goal is the `## Goal` section of the pull request description. The reviewer 
 
 After five reviews with blocking findings, the workflow adds the label `blocked`, and the maintainer decides.
 
-The workflow needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN`, from `claude setup-token`. Pull requests from forks get no review, because GitHub does not give the workflow the pull request of a branch of a fork. The maintainer reviews them.
+The workflow needs the secret `CLAUDE_CODE_OAUTH_TOKEN`, from `claude setup-token`, in the environment `review`. That environment allows only `main`, so a workflow on a branch cannot read the token. Pull requests from forks get no review, because GitHub does not give the workflow the pull request of a branch of a fork. The maintainer reviews them.
 
 To review a change before you push, check out its head, and run:
 
