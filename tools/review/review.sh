@@ -2,10 +2,6 @@
 # Reviews one change, as the decision independent-review describes.
 # Usage: review.sh <base ref> <head ref> <goal file>
 #
-# It starts one reviewer for each lens in lenses/, in parallel. Each reviewer is an agent that
-# did not make the change. It gets the diff, the goal, and the repository at the head ref, and
-# nothing else from the maker. It has only tools that read files.
-#
 # Output: the findings as markdown, on stdout. Exit status: 0 if no reviewer has a finding,
 # 1 if a reviewer has a finding, 2 if a reviewer did not finish.
 #
@@ -50,11 +46,11 @@ trap 'rm -rf "$out"' EXIT
 review() {
   local lens=$1 name prompt
   name=$(basename "$lens" .md)
-  prompt="You review one change to this repository. You did not make the change. Read only. Do not try to change files.
+  prompt="You review one change to this repository. You did not make the change. Do not try to change files.
 
 $(cat "$lens")
 
-Report only real problems that your lens finds, each with a file, a line if there is one, the problem, and a concrete fix. If you find no problem, report no findings. Do not report preferences, and do not report problems outside your lens.
+Report only real problems that your lens finds, each with a file, a line if there is one, the problem, and a concrete fix. If you find no problem, report no findings. Do not report preferences.
 
 ## Goal of the change
 
@@ -66,8 +62,8 @@ $goal
 $diff
 \`\`\`"
   # --restricted removes the tools that run commands, ignores settings files, and keeps the file tools
-  # in the checkout. With --tools, the reviewer has only tools that read. The prompt goes on stdin, because a long diff
-  # is too long for one argument.
+  # in the checkout. The prompt goes on stdin, because a long diff is too long for
+  # one argument.
   "$agent" -p --restricted --strict-mcp-config --tools Read,Grep,Glob --permission-prompts none \
     --model "$model" --max-budget-usd "$budget" --output-format json --json-schema "$schema" \
     > "$out/$name.json" 2> "$out/$name.err" <<< "$prompt" || true

@@ -1,0 +1,110 @@
+# The review that the decision independent-review describes. See tools/review/README.md.
+#
+# It runs after the workflow Checks passes for a pull request: the other gates run first. GitHub runs
+# this file, and the review code, from the default branch. So a pull request cannot change its own
+# review. The result is the commit status "Review" on the head of the pull request.
+name: Review
+
+on:
+  workflow_run:
+    workflows: [Checks]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    # GitHub gives no pull request for a branch of a fork, so only branches of this repository get a
+    # review. The maintainer reviews pull requests from forks.
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.pull_requests[0] != null
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # To post the findings, and to add the label blocked.
+      pull-requests: write
+      issues: write
+      # To set the commit status.
+      statuses: write
+    concurrency:
+      group: review-${{ github.event.workflow_run.pull_requests[0].number }}
+      cancel-in-progress: true
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+      HEAD: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      # The review code, from the default branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: trusted
+          persist-credentials: false
+      # The change. The reviewer reads it, and nothing from it runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: change
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=pending -f context=Review \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null
+      - run: npm install --global @anthropic-ai/claude-code@2.1.337
+      - name: Review
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          set_status() {
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state="$1" -f context=Review \
+              -f description="$2" -f target_url="$url" > /dev/null
+          }
+          if [[ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]]; then
+            set_status error "No token for the reviewer"
+            exit 1
+          fi
+          # Text from the pull request stays in files, and never goes into this script.
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$RUNNER_TEMP/pr.json"
+          base=$(jq -r .base.sha "$RUNNER_TEMP/pr.json")
+          # The goal is the "## Goal" section of the description. The rest contains the conclusions of
+          # the maker, so the reviewer does not get it.
+          jq -r '.body // ""' "$RUNNER_TEMP/pr.json" |
+            awk '/^## / { goal = ($0 ~ /^## Goal[[:space:]]*$/); next } goal' > "$RUNNER_TEMP/goal.md"
+
+          set +e
+          (cd change && ../trusted/tools/review/review.sh "$base" HEAD "$RUNNER_TEMP/goal.md") \
+            > "$RUNNER_TEMP/findings.md" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/findings.md"
+          case $status in
+            0) result=clean ;;
+            1) result=findings ;;
+            *) result=error ;;
+          esac
+
+          {
+            echo "<!-- fab-review: $result -->"
+            echo "## Review of ${HEAD:0:7}: $result"
+            echo
+            cat "$RUNNER_TEMP/findings.md"
+          } > "$RUNNER_TEMP/comment.md"
+          gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
+
+          case $result in
+            clean) set_status success "No findings" ;;
+            error) set_status error "A reviewer did not finish" ;;
+            findings)
+              reviews=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+                --jq '.[] | select(.user.login == "github-actions[bot]") | .body' |
+                grep -c -- '<!-- fab-review: findings -->' || true)
+              set_status failure "Findings in $reviews review(s)"
+              if ((reviews >= 5)); then
+                gh pr edit "$PR" --add-label blocked
+              fi
+              ;;
+          esac
+          exit "$status"

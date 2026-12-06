@@ -1,4 +1,4 @@
-## Your lens: correctness and loss
+# Lens: correctness and loss
 
 Find what the change makes wrong, or what it loses. Read the full files that the change touches, not only the diff.
 
