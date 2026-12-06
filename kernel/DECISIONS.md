@@ -9,6 +9,8 @@ The sections show whether a decision is open or made, so the file does not recor
 - An open decision has a `Question`, and no `Value`.
 - A made decision has a `Value`. When the owner answers an open decision, the decision keeps its `Question`, and gets a `Value`.
 
+An open decision never suggests an answer, because a suggestion biases the owner.
+
 Until the owner answers an open decision, it tells agents: do not choose a value, give the question to the owner.
 
 ## Conflicts
@@ -29,8 +31,8 @@ The charter has no subdirectories, because a category in a path forces a choice 
 
 - **One decision in each file.** Each decision then has its own history, its own change proposals, and its own trust level. Also, agents that change different decisions at the same time do not conflict.
 - **The identity of a decision is its file name,** without the extension, for example `trust-levels`. The identity links a fab decision to the kernel decision that it came from. So do not rename or move a decision file. To replace a decision, delete it and add a new decision.
-- **Order.** The `README.md` of the charter lists the decisions, broadest and most important first. Sync gives the questions of open decisions to the owner in this order.
-- **Names.** File names are lowercase words, separated by hyphens. The exception is `README.md`.
+- **Order.** The `README.md` of the charter links to each decision once, by its file name. It lists them broadest and most important first. Sync gives the questions of open decisions to the owner in this order.
+- **Names.** File names are lowercase words, separated by hyphens, and make sense without a category. The exception is `README.md`.
 
 ## Decision file
 
