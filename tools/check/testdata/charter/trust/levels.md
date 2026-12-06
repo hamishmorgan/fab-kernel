@@ -1,7 +1,3 @@
----
-strength: recommended
----
-
 # Levels
 
 ## Value

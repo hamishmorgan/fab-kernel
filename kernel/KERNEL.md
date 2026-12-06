@@ -4,11 +4,11 @@ A **fab** is a software factory. Agents in a fab build and maintain software pro
 
 Each fab has an **owner**: the person who makes the decisions for the fab.
 
-The **kernel** is the starting point for each fab. It contains a first charter, and the procedures that build and update a fab. The kernel has no authority over a fab.
+The **kernel** is the starting point for each fab. It contains a first charter, and the tasks that build and update a fab. The kernel has no authority over a fab.
 
 Each fab has its own **charter**: the principles and decisions that the fab obeys. The charter lives in the fab, and the owner controls it. The first charter comes from the kernel. After that, the owner can change any part of it.
 
-A charter is made of **clauses**. Each clause is one principle or one decision. Each clause from the kernel has a **strength**: open or recommended. The strength tells how strongly the kernel recommends the clause. [`CLAUSES.md`](CLAUSES.md) defines the strengths and the clause format.
+A charter is made of **clauses**. Each clause is one principle or one decision. Each clause from the kernel has a **strength**: open, if the owner makes the decision, or recommended, if the kernel makes it. [`CLAUSES.md`](CLAUSES.md) defines the strengths and the clause format.
 
 ## Requirements
 
@@ -30,10 +30,9 @@ Record which version of the kernel you got. Keep your copy of the kernel outside
 
 [`README.md`](README.md) lists the files of the kernel.
 
-## Build a fab
+## Tasks
 
-To build a new fab, follow [`BOOTSTRAP.md`](BOOTSTRAP.md).
+Each task is one file. A task that includes another task refers to it.
 
-## Update a fab
-
-To update a fab that tracks the kernel, follow [Kernel tracking](CLAUSES.md#kernel-tracking).
+- To build a new fab, do [`BOOTSTRAP.md`](BOOTSTRAP.md).
+- To update the charter of a fab to a new kernel version, do [`SYNC.md`](SYNC.md).

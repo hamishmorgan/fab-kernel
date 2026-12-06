@@ -7,11 +7,13 @@ The kernel uses these terms, with these meanings only. The most important terms 
 | fab | A software factory: agents that build and maintain software projects. |
 | owner | The person who owns a fab and makes its decisions. |
 | project | A codebase that a fab builds and maintains. The fab is one of its own projects. |
-| kernel | The documents that each fab starts from: a first charter, and the procedures that build and update a fab. |
-| bootstrap | The procedure that builds a new fab from the kernel. |
+| kernel | The documents that each fab starts from: a first charter, and the tasks that build and update a fab. |
+| task | A procedure in the kernel, in one file. |
+| bootstrap | The task that builds a new fab from the kernel. |
+| sync | The task that updates the charter of a fab to a kernel version, and keeps the owner's decisions. |
 | charter | The principles and decisions of one fab. It lives in the fab, the owner controls it, and it is the main source of trust in the fab. |
 | clause | The smallest unit of a charter: one principle or one decision. [`CLAUSES.md`](CLAUSES.md) defines the format. |
-| strength | How strongly the kernel recommends a clause: open or recommended. |
+| strength | Who makes the decision of a kernel clause: the owner (open) or the kernel (recommended). |
 | area | A group of related clauses: one directory in a charter. |
 | indicator | A concrete signal that usually agrees with the value of a clause. It is evidence only. |
 | approval | A recorded decision that a change can merge. |
@@ -23,6 +25,6 @@ The kernel uses these terms, with these meanings only. The most important terms 
 | protected path | A path in a fab at the highest trust level, for example the charter. |
 | proposal | A change that waits for approval, with its evidence and its risk. |
 | kernel version | One state of the kernel. A fab records it, so that it can get the same files again. |
-| kernel tracking | A fab's option to receive kernel changes as proposals for its charter. |
+| kernel tracking | A fab's option to sync its charter with each new kernel version. |
 | component | A part of a fab that does one job. |
 | agent harness | The program that runs an agent and gives it tools. |

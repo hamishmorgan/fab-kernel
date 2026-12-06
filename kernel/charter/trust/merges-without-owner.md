@@ -1,7 +1,3 @@
----
-strength: open
----
-
 # Merges without the owner
 
 ## Question

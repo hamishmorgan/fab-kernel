@@ -1,7 +1,3 @@
----
-strength: recommended
----
-
 # Facts that can be found again
 
 ## Value

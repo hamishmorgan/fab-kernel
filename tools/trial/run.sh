@@ -140,7 +140,7 @@ minutes=$((($(date +%s) - start + 59) / 60))
 mark() { if eval "$2" > /dev/null 2>&1; then echo "- [x] $1"; else echo "- [ ] $1"; fi; }
 # Each check compares the trial fab with the kernel at $commit, path by path.
 kernel_paths=$(git ls-tree -r --name-only "$commit" kernel/charter | grep -v "README.md$" | sed "s|^kernel/charter/||")
-open_paths=$(git grep -l "^strength: open" "$commit" -- kernel/charter | sed "s|^$commit:kernel/charter/||")
+open_paths=$(git grep -l "^## Question$" "$commit" -- kernel/charter | sed "s|^$commit:kernel/charter/||")
 # Succeeds if the file has a Value section with content.
 has_value() { awk '/^#+ / { s = ($0 == "## Value"); next } s && NF { found = 1 } END { exit !found }' "$1" 2> /dev/null; }
 kernel_clauses=0 fab_clauses=0 open_total=0 open_answered=0
@@ -152,16 +152,11 @@ for path in $open_paths; do
   open_total=$((open_total + 1))
   if has_value "$fab/charter/$path"; then open_answered=$((open_answered + 1)); fi
 done
-# Each source field and the kernel field must name the kernel commit of the trial, in full or
-# as an abbreviation of at least 7 characters.
+# The kernel field must name the kernel commit of the trial, in full or as an abbreviation
+# of at least 7 characters.
+version=$( [[ -f "$fab/charter/README.md" ]] && sed -n "s/^kernel:[[:space:]]*//p" "$fab/charter/README.md" | head -1 || true)
 versions_ok=no
-if [[ -f "$fab/charter/README.md" ]]; then
-  versions_ok=yes
-  while IFS= read -r version; do
-    [[ ${#version} -ge 7 && "$commit" == "$version"* ]] || versions_ok=no
-  done < <(grep -rh -E "^(source|kernel):" "$fab/charter" | sed -E "s/^[a-z]+:[[:space:]]*//")
-  grep -q "^kernel:" "$fab/charter/README.md" || versions_ok=no
-fi
+if [[ ${#version} -ge 7 && "$commit" == "$version"* ]]; then versions_ok=yes; fi
 # The first init event and the last result event of the transcript. $dir is the trial directory.
 event() { jq -s -r --arg dir "$dir" "map(select($1)) | $2" "$dir/transcript.jsonl" 2> /dev/null || true; }
 init() { event '.type == "system" and .subtype == "init"' "first | $1"; }

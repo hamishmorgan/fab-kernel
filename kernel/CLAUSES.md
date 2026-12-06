@@ -4,16 +4,16 @@ A charter is made of clauses. A clause is the smallest unit of a charter: one pr
 
 ## Strengths
 
-Each kernel clause has a strength. The strength tells how strongly the kernel recommends the clause. There are two strengths:
+Each kernel clause has one of two strengths. The sections of the clause show its strength, so the clause does not record it.
 
-| Strength | Meaning | Effect in a fab |
+| Strength | Meaning | Sections in the kernel |
 | --- | --- | --- |
-| Open | A good value depends on the owner's context. | Bootstrap asks the owner the question of the clause. The owner can answer later. |
-| Recommended | A strong reason that applies to most owners supports the value. | Bootstrap copies the clause. Before the owner changes it, the fab shows the reason. |
+| Open | A good value depends on the owner's context. | `Question`, and no `Value`. Sync asks the owner the question. |
+| Recommended | A strong reason that applies to most owners supports the value. | `Value`, and no `Question`. |
 
 An open clause never suggests an answer. A suggestion biases the owner. If a strong reason supports one answer for most owners, the clause is recommended.
 
-The owner can answer an open clause later. Until then, the clause has no value, and the fab asks the owner when it needs the decision.
+The owner can answer an open clause later. Until then, the clause has no `Value`, and it tells agents: do not make this decision, ask the owner.
 
 ## Conflicts
 
@@ -33,46 +33,29 @@ charter/
 
 - **One clause in each file.** Each clause then has its own history, its own change proposals, and its own trust level. Also, agents that change different clauses at the same time do not conflict.
 - **The identity of a clause is its path in the charter,** without the extension, for example `trust/levels`. The identity links a fab clause to the kernel clause that it came from. So do not rename or move a clause file. To replace a clause, delete it and add a new clause.
-- **Order.** The `README.md` of the charter lists the areas, and the `README.md` of each area lists its clauses, broadest and most important first. Bootstrap asks the questions of open clauses in this order.
+- **Order.** The `README.md` of the charter lists the areas, and the `README.md` of each area lists its clauses, broadest and most important first. Sync asks the questions of open clauses in this order.
 - **Names.** File and directory names are lowercase words, separated by hyphens. The exception is `README.md`.
 
 ## Clause file
 
-A clause file has frontmatter and a body.
-
-### Frontmatter
-
-| Field | Use | Value |
-| --- | --- | --- |
-| `strength` | In each clause that came from the kernel | `open` or `recommended` |
-| `source` | In a fab, in each clause that came from the kernel | The kernel version that the clause is based on |
-
-A clause that the owner adds to a fab has neither field.
-
-### Body
-
-The body has these sections, in this order:
+A clause file has no frontmatter. It has these sections, in this order:
 
 | Section | Use | Content |
 | --- | --- | --- |
 | `# <topic>` | Always | The topic of the clause, as the title. |
-| `## Question` | Open clauses | The question that the owner answers. |
+| `## Question` | Open clauses only | The question that the owner answers. |
 | `## Factors` | Open clauses, optional | What the owner considers when they answer. State each factor neutrally. Do not suggest an answer, and do not choose or order the factors to favour one. |
-| `## Value` | Always, except in an open clause that the owner has not answered | What the clause states. The value is precise, but it can be abstract. |
+| `## Value` | Each clause, except an open clause that the owner has not answered | What the clause states. The value is precise, but it can be abstract. |
 | `## Reason` | Always | Why the value is correct. In an open clause in the kernel: why no good value exists without the owner's context. In a fab, the owner can replace the reason with their own. |
 | `## Indicators` | Optional | Concrete signals that usually agree with the value. Gates check indicators, and reviewers apply the value. When an indicator and the value disagree, the value wins, and the gate needs a fix. |
 
-### Templates
+## Templates
 
 The templates use placeholders, not real values, so that they do not suggest an answer.
 
 An open clause in the kernel:
 
 ```markdown
----
-strength: open
----
-
 # <topic>
 
 ## Question
@@ -91,11 +74,6 @@ strength: open
 The same clause in a fab, after the owner answers:
 
 ```markdown
----
-strength: open
-source: <kernel version>
----
-
 # <topic>
 
 ## Question
@@ -115,22 +93,14 @@ source: <kernel version>
 <the owner's reason>
 ```
 
-A recommended clause has the same form as the fab clause above, without `## Question` and `## Factors`. In the kernel, it also has no `source`.
+A recommended clause, and a clause that the owner adds, have the same form as the fab clause above, without `## Question` and `## Factors`.
 
-## Kernel tracking
+## Kernel version
 
-Each fab records the last kernel version that it compared its charter with, in the `kernel` field in the frontmatter of the `README.md` of its charter. If the `README.md` has no frontmatter, the fab adds it. Bootstrap sets the field to the kernel version that it used. In a fab that does not track the kernel, the field stays at that version.
+The `README.md` of the charter of a fab has frontmatter with one field, `kernel`: the last kernel version that the fab synced with. [`SYNC.md`](SYNC.md) sets it.
 
-When the kernel changes, a fab that tracks the kernel compares the kernel charter at `kernel` with the kernel charter at the new version. For each clause that changed, it makes one proposal:
-
-| Kernel change | Clause in the fab | Proposal |
-| --- | --- | --- |
-| Clause added | Not applicable | Add the clause. For an open clause, ask its question. |
-| Clause changed | Not changed by the owner | Replace the clause. |
-| Clause changed | Changed by the owner | Show the kernel change next to the owner's version. |
-| Clause deleted | Present | Delete the clause. |
-| Clause changed or deleted | Deleted by the owner | No proposal. |
-
-Then the fab sets `kernel` to the new version, so that it does not make the same proposals again. Each proposal stays open until the owner accepts or rejects it. When the owner accepts a proposal, the fab sets the `source` of the clause to the new version.
-
-The owner changed a clause if a section that came from the kernel differs from the kernel clause at `source`. In an open clause, the `Value` and `Reason` sections are the owner's, so they do not count.
+```markdown
+---
+kernel: <kernel version>
+---
+```
