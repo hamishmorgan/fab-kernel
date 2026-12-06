@@ -68,6 +68,8 @@ jobs:
           # Text from the pull request stays in files, and never goes into this script.
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$RUNNER_TEMP/pr.json"
           base=$(jq -r .base.sha "$RUNNER_TEMP/pr.json")
+          # main can move after the checkout, so the checkout can lack the base commit.
+          git -C change fetch --quiet --no-tags origin "$base"
           # Only the "## Goal" section. See tools/review/README.md.
           jq -r '.body // ""' "$RUNNER_TEMP/pr.json" |
             awk '/^## / { goal = ($0 ~ /^## Goal[[:space:]]*$/); next } goal' > "$RUNNER_TEMP/goal.md"
