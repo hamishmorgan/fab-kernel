@@ -37,6 +37,7 @@ empty_sections() {
        NF { c = 1 } END { if (s != "" && !c) print s }' "$1"
 }
 # Prints the targets of the markdown links in a file.
+is_name() { [[ "$1" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; }
 links() { grep -o '](\([^)]*\))' "$1" | sed 's/^](//; s/)$//' || true; }
 
 check_decision() {
@@ -105,6 +106,7 @@ for file in "$charter"/*.md; do
   [[ "$file" == "$charter_file" ]] && continue
   decision=${file##*/}
   decision=${decision%.md}
+  is_name "$decision" || fail "$file" "name is not lowercase words separated by hyphens"
   if [[ -f "$charter_file" ]] && ! links "$charter_file" | grep -qx "$decision.md"; then
     fail "$charter_file" "does not list decision $decision"
   fi

@@ -32,7 +32,7 @@ The charter has no subdirectories, because a category in a path forces a choice 
 - **One decision in each file.** Each decision then has its own history, its own change proposals, and its own trust level. Also, agents that change different decisions at the same time do not conflict.
 - **The identity of a decision is its file name,** without the extension, for example `trust-levels`. The identity links a fab decision to the kernel decision that it came from. So do not rename or move a decision file. To replace a decision, delete it and add a new decision.
 - **Order.** The `README.md` of the charter links to each decision once, by its file name. It lists them broadest and most important first. Sync gives the questions of open decisions to the owner in this order.
-- **Names.** File names make sense without a category.
+- **Names.** File names are lowercase words, separated by hyphens, and make sense without a category.
 
 ## Decision file
 

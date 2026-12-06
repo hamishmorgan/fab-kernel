@@ -85,7 +85,7 @@ A trial bootstraps a trial fab from one kernel version, with fixed answers for t
 
 ## Terms
 
-This repository also uses these terms:
+[`kernel/KERNEL.md`](kernel/KERNEL.md) defines the core concepts. This repository also uses these terms:
 
 | Term | Meaning |
 | --- | --- |

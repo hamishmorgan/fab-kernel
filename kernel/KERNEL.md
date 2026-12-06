@@ -25,6 +25,8 @@ The kernel is the `kernel/` directory of the repository that contains this file.
 
 Record which version of the kernel you got. Keep your copy of the kernel outside the fab, and delete it when you finish: with the version that you recorded, you can get the same files again.
 
+[`README.md`](README.md) lists the files of the kernel.
+
 ## Tasks
 
 - To build a new fab, do [`BOOTSTRAP.md`](BOOTSTRAP.md).
