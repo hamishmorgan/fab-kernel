@@ -26,7 +26,7 @@ The maintainer has strong preferences. They are choices for the maintainer's own
 
 ## Review checklist
 
-A reviewer, human or agent, answers each question for a change. Each answer must be yes.
+The reviewer with this checklist, human or agent, answers each question for a change. Each answer must be yes.
 
 1. **Owner autonomy.** Can an owner still change any part of their fab, and leave the kernel? Where the kernel thinks a choice is unwise, does it explain the risk instead of preventing the choice?
 2. **Open or made.** Does each kernel decision obey the rules in `kernel/KERNEL.md` and `CONTRIBUTING.md`, and state its reason?
