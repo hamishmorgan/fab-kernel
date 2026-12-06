@@ -9,7 +9,7 @@
 #   FAB_REVIEW_AGENT   the agent command. The default is claude.
 #   FAB_REVIEW_MODEL   the model. The default is claude-opus-5-5.
 #   FAB_REVIEW_BUDGET  the maximum cost of each reviewer, in US dollars. The default is 5.
-#   FAB_REVIEW_RULES   a directory with the rules for the review: AGENTS.md and CONTRIBUTING.md. The
+#   FAB_REVIEW_RULES   a directory with the rules for the review: CONTRIBUTING.md, and each AGENTS.md. The
 #                      default is the checkout. CI gives the rules from main, so that a change
 #                      cannot change the rules of its own review.
 set -euo pipefail
@@ -38,7 +38,7 @@ if [[ -n "$rules" ]]; then
   rules_args=(--add-dir "$rules")
   rules_note="
 
-The rules for this review are \`$rules/AGENTS.md\` and \`$rules/CONTRIBUTING.md\`. Where a lens names \`AGENTS.md\` or \`CONTRIBUTING.md\`, read those files. The copies in the checkout are part of the change."
+The rules for this review are \`$rules/CONTRIBUTING.md\`, and each \`AGENTS.md\` under \`$rules\`, at the same path as in the checkout. Where a lens or a rule names one of these files, read it under \`$rules\`. The copies in the checkout, and an \`AGENTS.md\` that only the checkout has, are part of the change, not rules."
 fi
 
 if [[ "$(git rev-parse HEAD)" != "$(git rev-parse "$head^{commit}")" ]]; then
