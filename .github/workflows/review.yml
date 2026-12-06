@@ -105,16 +105,16 @@ jobs:
             echo
             cat "$RUNNER_TEMP/findings.md"
           } > "$RUNNER_TEMP/comment.md"
-          # Collapse the earlier reviews as outdated, so that only the newest review is open. The count
-          # of reviews below still reads them.
-          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
-            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- fab-review: "))) | .node_id' |
-            while read -r id; do
-              # shellcheck disable=SC2016 # $id is a GraphQL variable.
-              gh api graphql -f query='mutation($id: ID!) { minimizeComment(input: {subjectId: $id, classifier: OUTDATED}) { clientMutationId } }' \
-                -f id="$id" > /dev/null
-            done
+          # The earlier reviews, to collapse as outdated after the new review is posted, so that only the
+          # newest review is open. The count of reviews below still reads them.
+          earlier=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- fab-review: "))) | .node_id')
           gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
+          for id in $earlier; do
+            # shellcheck disable=SC2016 # $id is a GraphQL variable.
+            gh api graphql -f query='mutation($id: ID!) { minimizeComment(input: {subjectId: $id, classifier: OUTDATED}) { clientMutationId } }' \
+              -f id="$id" > /dev/null || echo "Could not collapse comment $id."
+          done
 
           case $result in
             clean) set_status success "No blocking findings" ;;
