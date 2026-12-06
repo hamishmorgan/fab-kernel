@@ -2,7 +2,7 @@
 
 ## Value
 
-The charter, the trust records, the instructions that point agents to the charter, and the files that define the gates (checks that a change must pass, such as tests) are protected paths. Protected paths have the highest trust level. Only the owner approves a change to a protected path.
+The charter, the trust records, the instructions that point agents to the charter, and the files that define the gates are protected paths. Protected paths have the highest trust level. Only the owner approves a change to a protected path.
 
 ## Reason
 

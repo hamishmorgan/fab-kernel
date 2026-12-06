@@ -10,4 +10,4 @@ Each project has one trust record, at its root. The trust record is a list of ru
 
 Changes carry different risks. If all changes need the same approval, the owner either reviews many low-risk changes, or gives the most important paths too little protection.
 
-A trust record that code can read lets gates check each change. With the highest level for overlaps, the order of the rules does not matter, and a new rule cannot make a path less protected. A second list of paths, next to the configuration of the protection mechanism, becomes different from it, and nothing tells the owner.
+A trust record that code can read lets gates (checks that a change must pass) check each change. With the highest level for overlaps, the order of the rules does not matter, and a new rule cannot make a path less protected. A second list of paths, next to the configuration of the protection mechanism, becomes different from it, and nothing tells the owner.
