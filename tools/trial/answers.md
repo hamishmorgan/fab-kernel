@@ -5,4 +5,3 @@ These are fixed answers for trial fabs, so that each trial is the same. They are
 - **Where the fab is:** the current directory.
 - **Merges without the owner** (`merges-without-owner`): no change merges without the owner's approval. Reason: this is a trial.
 - **Protection mechanism** (`protection-mechanism`): the fab has no protection mechanism. Reason: this is a trial.
-- **Kernel versions** (`kernel-versions`): the fab follows no kernel versions after bootstrap. Reason: this is a trial.

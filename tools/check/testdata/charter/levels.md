@@ -7,7 +7,3 @@ A value.
 ## Reason
 
 A reason.
-
-## Indicators
-
-- An indicator.

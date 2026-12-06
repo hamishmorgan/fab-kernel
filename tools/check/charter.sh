@@ -44,7 +44,7 @@ check_decision() {
   local file=$1
   [[ "$(head -1 "$file")" != "---" ]] || fail "$file" "decision has frontmatter"
 
-  local order=(Question Factors Value Reason Indicators) titles=0 last=-1 section i found
+  local order=(Question Factors Value Reason) titles=0 last=-1 section i found
   local -A has=()
   while IFS= read -r line; do
     case "$line" in

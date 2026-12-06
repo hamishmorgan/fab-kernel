@@ -2,7 +2,7 @@
 
 The checks for each change to this repository. Run all of them with `tools/check/all.sh`. CI runs the same script. If a tool is missing, the script gets it from the nix development shell in `flake.nix`.
 
-Each check is an indicator. If a check blocks a change that it should not block, report it in a `friction` issue.
+If a check blocks a change that it should not block, report it in a `friction` issue.
 
 | File | Content |
 | --- | --- |

@@ -10,4 +10,3 @@ The first charter for a fab. Sync copies it into the fab, and gives the owner th
 6. [Change proposals](change-proposals.md)
 7. [Independent review](independent-review.md)
 8. [Facts that can be found again](derivable-facts.md)
-9. [Kernel versions](kernel-versions.md)

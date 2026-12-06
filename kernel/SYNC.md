@@ -45,7 +45,6 @@ The change from base to new is what the kernel changed. The change from base to 
    - each decision where you combined changes, with the owner's version and the kernel's version
    - each answer that you found, with its source
    - each open decision, with its question and its factors
-   - each answer that makes an indicator of a decision false, with that indicator
    - each change to the files from step 3
    - each review finding that remains, or why no review was done
 
