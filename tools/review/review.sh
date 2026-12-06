@@ -2,8 +2,8 @@
 # Reviews one change, as the decision independent-review describes.
 # Usage: review.sh <base ref> <head ref> <goal file>
 #
-# Output: the findings as markdown, on stdout. Exit status: 0 if no reviewer has a finding,
-# 1 if a reviewer has a finding, 2 if a reviewer did not finish.
+# Output: the findings as markdown, on stdout. Exit status: 1 if a reviewer has a finding, else 2 if
+# a reviewer did not finish, else 0.
 #
 # Environment:
 #   FAB_REVIEW_AGENT   the agent command. The default is claude.
@@ -73,7 +73,7 @@ lenses=("$here"/lenses/*.md)
 for lens in "${lenses[@]}"; do review "$lens" & done
 wait
 
-status=0
+status=0 unfinished=0
 for lens in "${lenses[@]}"; do
   name=$(basename "$lens" .md)
   if ! findings=$(jq -ec '(if type == "array" then .[] | select(.type == "result") else . end) | .structured_output.findings // empty' "$out/$name.json" 2> /dev/null); then
@@ -81,7 +81,7 @@ for lens in "${lenses[@]}"; do
     echo
     tail -5 "$out/$name.err" | sed 's/^/    /'
     echo
-    status=2
+    unfinished=1
     continue
   fi
   count=$(jq length <<< "$findings")
@@ -89,6 +89,7 @@ for lens in "${lenses[@]}"; do
   echo
   jq -r '.[] | "- `\(.file)\(if .line then ":\(.line)" else "" end)`: \(.problem) Fix: \(.fix)"' <<< "$findings"
   echo
-  if ((count > 0 && status == 0)); then status=1; fi
+  if ((count > 0)); then status=1; fi
 done
+if ((status == 0 && unfinished)); then status=2; fi
 exit "$status"

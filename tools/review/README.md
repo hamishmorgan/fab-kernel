@@ -2,7 +2,7 @@
 
 The review that the decision [`independent-review`](../../kernel/charter/independent-review.md) describes, as code.
 
-[`review.sh`](review.sh) starts one reviewer for each lens in [`lenses/`](lenses/), in parallel, because one reviewer does not check every aspect at once. A reviewer gets the diff, the goal, and the repository, and only tools that read files. The review is clean when no reviewer has a finding.
+[`review.sh`](review.sh) starts one reviewer for each lens in [`lenses/`](lenses/), in parallel. A lens is one aspect of a change to check, such as the length of the text. One reviewer does not check every aspect at once. A reviewer gets the diff, the goal, and the repository, and only tools that read files. The review is clean when no reviewer has a finding. The review does not fix findings, merge, or decide a blocked pull request.
 
 The workflow [`review.yml`](../../.github/workflows/review.yml) runs the review for each push to a pull request, after the workflow `Checks` passes. It posts the findings as a comment, and sets the commit status `Review`. GitHub runs the workflow, the review code, and the lenses from `main`, so a pull request cannot change them for its own review. The reviewer reads the rules, such as the checklist in `AGENTS.md`, from the change. A change to this directory takes effect after it merges.
 

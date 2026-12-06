@@ -11,8 +11,7 @@ permissions:
 
 jobs:
   review:
-    # GitHub gives no pull request for a branch of a fork, so only branches of this repository get a
-    # review. The maintainer reviews pull requests from forks.
+    # No pull request for a branch of a fork. See tools/review/README.md.
     if: >-
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
@@ -63,8 +62,7 @@ jobs:
           # Text from the pull request stays in files, and never goes into this script.
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$RUNNER_TEMP/pr.json"
           base=$(jq -r .base.sha "$RUNNER_TEMP/pr.json")
-          # The goal is the "## Goal" section of the description. The rest contains the conclusions of
-          # the maker, so the reviewer does not get it.
+          # Only the "## Goal" section. See tools/review/README.md.
           jq -r '.body // ""' "$RUNNER_TEMP/pr.json" |
             awk '/^## / { goal = ($0 ~ /^## Goal[[:space:]]*$/); next } goal' > "$RUNNER_TEMP/goal.md"
 
