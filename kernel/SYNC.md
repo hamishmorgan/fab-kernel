@@ -35,7 +35,7 @@ The change from base to new is what the kernel changed. The change from base to 
 ## Steps
 
 1. **Combine the changes.** Apply the kernel changes to the current charter, and keep the owner's changes. Where the kernel and the owner changed the same decision, write a combined version, and keep the owner's version and the kernel's version for the proposal. If the kernel deleted a decision that the owner changed, keep the decision, and put the deletion in the proposal.
-2. **Answer the open decisions.** In charter order, for each open decision, and each decision that the owner answered whose `Question` or `Factors` changed:
+2. **Answer the open decisions.** For each open decision, and each decision that the owner answered whose `Question` or `Factors` changed:
    1. If a source that the owner gave has the answer, write it as the `Value`, and the owner's reason as the `Reason`.
    2. Otherwise, leave the decision without a `Value`. If a factor is about the environment, look at the environment, and put what you find in the proposal.
 3. **Make the files that `charter-first` and `trust-levels` need.** For each agent harness that the fab uses, make sure that it loads the instructions of `charter-first`. Make sure that the fab has a trust record, and that its rules give the paths in `protected-paths` the level `protected`. Do not set up the protection mechanism.

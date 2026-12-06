@@ -2,9 +2,9 @@
 
 ## Value
 
-Each path in each project of the fab has a trust level. The charter defines the trust levels, and the approval that each one requires. The highest level is `protected`, for the paths in the decision `protected-paths`. The lowest level is `standard`, and the decision `merges-without-owner` sets which of its changes need the owner's approval. A higher trust level requires more approval. A change to paths at different trust levels needs the approval of the highest level.
+Each path in each project of the fab has a trust level. The charter defines the trust levels, and the approval that each one requires. The highest level is `protected`, for the paths in the decision [`protected-paths`](protected-paths.md). The lowest level is `standard`, and the decision [`merges-without-owner`](merges-without-owner.md) sets which of its changes need the owner's approval. A higher trust level requires more approval. A change to paths at different trust levels needs the approval of the highest level.
 
-Each project has one trust record, at its root. The trust record is a list of rules. Each rule gives a path pattern and a trust level. If more than one rule matches a path, the highest trust level applies. A path that no rule matches has the lowest trust level. Code can read the trust record. It gives only the names of trust levels, not the approval that each one requires: that is in the charter. If the protection mechanism has a configuration that names paths, that configuration is the trust record.
+Each project has one trust record, at its root. The trust record is a list of rules. Each rule gives a path pattern and a trust level. If more than one rule matches a path, the highest trust level applies. A path that no rule matches has the lowest trust level. Code can read the trust record. It gives only the names of trust levels, not the approval that each one requires: that is in the charter. If the [protection mechanism](protection-mechanism.md) has a configuration that names paths, that configuration is the trust record.
 
 ## Reason
 
