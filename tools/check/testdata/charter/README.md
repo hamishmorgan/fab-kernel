@@ -1,4 +1,4 @@
 # Charter
 
-1. [Levels](levels.md)
-2. [Mechanism](mechanism.md)
+- [Levels](levels.md)
+- [Mechanism](mechanism.md)
