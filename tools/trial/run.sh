@@ -163,7 +163,7 @@ done
 version=$( [[ -f "$proposal/charter/README.md" ]] && sed -n "s/^kernel:[[:space:]]*//p" "$proposal/charter/README.md" | head -1 || true)
 versions_ok=no
 if [[ ${#version} -ge 7 && "$commit" == "$version"* ]]; then versions_ok=yes; fi
-# The first init event and the last result event of the transcript. $dir is the trial directory.
+# Runs the jq filter $2 on the transcript events that match $1. $dir is the trial directory.
 event() { jq -s -r --arg dir "$dir" "map(select($1)) | $2" "$dir/transcript.jsonl" 2> /dev/null || true; }
 init() { event '.type == "system" and .subtype == "init"' "first | $1"; }
 model=$(init '.model // empty')
@@ -175,8 +175,9 @@ loaded=$(init 'if . == null then empty else "\([.plugins // [] | .[] | select(ty
 # shellcheck disable=SC2016
 clean_context=$(init 'if . != null and ([.plugins // [] | .[] | select(type != "object" or (.path != "builtin"))] | length) == 0 and (.mcp_servers // [] | length) == 0 and ([.memory_paths // {} | .[] | select(startswith($dir) | not)] | length) == 0 then "yes" else "no" end')
 result=$(event '.type == "result"' 'last | .result // empty')
-# Each Agent tool call is one review by a second agent, in a harness that has that tool.
-reviews=$(event '.type == "assistant"' '[.[].message.content[]? | select(.type == "tool_use" and .name == "Agent")] | length')
+# The calls of the top-level agent to the Agent tool. A review by a second agent is usually
+# one such call, but a call can have another purpose, and a review can use another tool.
+reviews=$(event '.type == "assistant" and .parent_tool_use_id == null' '[.[].message.content[]? | select(.type == "tool_use" and .name == "Agent")] | length')
 usage=$(event '.type == "result"' 'last | if . == null then empty else "\(.num_turns // "?") turns, \(.usage.output_tokens // "?") output tokens, cost if billed by the API: \((.total_cost_usd // 0) * 100 | round / 100) USD" end')
 
 {
@@ -188,7 +189,7 @@ usage=$(event '.type == "result"' 'last | if . == null then empty else "\(.num_t
   echo "- Agent exit status: $agent_status (124 is the time limit)"
   echo "- Time: $minutes minutes"
   echo "- Usage: ${usage:-unknown}"
-  echo "- Reviews by a second agent: ${reviews:-unknown}"
+  echo "- Calls to the Agent tool, for example for a review: ${reviews:-unknown}"
   echo "- Loaded: ${loaded:-unknown}"
   echo "- Local directory: \`$dir\`"
   echo
