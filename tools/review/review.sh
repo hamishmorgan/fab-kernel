@@ -80,7 +80,7 @@ wait
 status=0
 for lens in "${lenses[@]}"; do
   name=$(basename "$lens" .md)
-  if ! findings=$(jq -ec '.structured_output.findings // empty' "$out/$name.json" 2> /dev/null); then
+  if ! findings=$(jq -ec '(if type == "array" then .[] | select(.type == "result") else . end) | .structured_output.findings // empty' "$out/$name.json" 2> /dev/null); then
     echo "### $name: the reviewer did not finish"
     echo
     tail -5 "$out/$name.err" | sed 's/^/    /'
