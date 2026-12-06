@@ -9,6 +9,9 @@
 #   FAB_REVIEW_AGENT   the agent command. The default is claude.
 #   FAB_REVIEW_MODEL   the model. The default is claude-opus-5-5.
 #   FAB_REVIEW_BUDGET  the maximum cost of each reviewer, in US dollars. The default is 5.
+#   FAB_REVIEW_RULES   a directory with the rules for the review: AGENTS.md and CONTRIBUTING.md. The
+#                      default is the checkout. CI gives the rules from main, so that a change
+#                      cannot change the rules of its own review.
 set -euo pipefail
 # A command that fails is an error, not a finding.
 trap 'exit 2' ERR
@@ -19,12 +22,24 @@ if (($# != 3)); then
 fi
 base=$1 head=$2
 goal_file=$(realpath "$3")
+rules=${FAB_REVIEW_RULES:+$(realpath "$FAB_REVIEW_RULES")}
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$(git rev-parse --show-toplevel)"
 
 agent=${FAB_REVIEW_AGENT:-claude}
 model=${FAB_REVIEW_MODEL:-claude-opus-5-5}
 budget=${FAB_REVIEW_BUDGET:-5}
+rules_args=() rules_note=""
+if [[ -n "$rules" ]]; then
+  if [[ ! -f "$rules/AGENTS.md" || ! -f "$rules/CONTRIBUTING.md" ]]; then
+    echo "$rules does not contain AGENTS.md and CONTRIBUTING.md." >&2
+    exit 2
+  fi
+  rules_args=(--add-dir "$rules")
+  rules_note="
+
+The rules for this review are \`$rules/AGENTS.md\` and \`$rules/CONTRIBUTING.md\`. Where a lens names \`AGENTS.md\` or \`CONTRIBUTING.md\`, read those files. The copies in the checkout are part of the change."
+fi
 
 if [[ "$(git rev-parse HEAD)" != "$(git rev-parse "$head^{commit}")" ]]; then
   echo "The checkout is not at $head. The reviewer reads the repository, so check out $head first." >&2
@@ -49,7 +64,7 @@ trap 'rm -rf "$out"' EXIT
 review() {
   local lens=$1 name prompt
   name=$(basename "$lens" .md)
-  prompt="You review one change to this repository. You did not make the change. Do not try to change files.
+  prompt="You review one change to this repository. You did not make the change. Do not try to change files.$rules_note
 
 $(cat "$lens")
 
@@ -67,9 +82,9 @@ $goal
 $diff
 \`\`\`"
   # --restricted removes the tools that run commands, ignores settings files, and keeps the file tools
-  # in the checkout. The prompt goes on stdin, because a long diff is too long for
+  # in the checkout and, with FAB_REVIEW_RULES, in the rules directory. The prompt goes on stdin, because a long diff is too long for
   # one argument.
-  "$agent" -p --restricted --strict-mcp-config --tools Read,Grep,Glob --permission-prompts none \
+  "$agent" -p --restricted --strict-mcp-config --tools Read,Grep,Glob --permission-prompts none "${rules_args[@]}" \
     --model "$model" --max-budget-usd "$budget" --output-format json --json-schema "$schema" \
     > "$out/$name.json" 2> "$out/$name.err" <<< "$prompt" || true
 }

@@ -83,7 +83,7 @@ jobs:
           set +e
           # Nothing from the change runs: git reads its config from the runner, and the reviewer runs with
           # --restricted and only read tools. The reviewer does not get the GitHub token.
-          (cd change && env -u GH_TOKEN ../trusted/tools/review/review.sh "$base" HEAD "$RUNNER_TEMP/goal.md") \
+          (cd change && env -u GH_TOKEN FAB_REVIEW_RULES=../trusted ../trusted/tools/review/review.sh "$base" HEAD "$RUNNER_TEMP/goal.md") \
             > "$RUNNER_TEMP/findings.md" 2>&1
           status=$?
           set -e
