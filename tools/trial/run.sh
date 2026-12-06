@@ -175,6 +175,8 @@ loaded=$(init 'if . == null then empty else "\([.plugins // [] | .[] | select(ty
 # shellcheck disable=SC2016
 clean_context=$(init 'if . != null and ([.plugins // [] | .[] | select(type != "object" or (.path != "builtin"))] | length) == 0 and (.mcp_servers // [] | length) == 0 and ([.memory_paths // {} | .[] | select(startswith($dir) | not)] | length) == 0 then "yes" else "no" end')
 result=$(event '.type == "result"' 'last | .result // empty')
+# Each Agent tool call is one review by a second agent, in a harness that has that tool.
+reviews=$(event '.type == "assistant"' '[.[].message.content[]? | select(.type == "tool_use" and .name == "Agent")] | length')
 usage=$(event '.type == "result"' 'last | if . == null then empty else "\(.num_turns // "?") turns, \(.usage.output_tokens // "?") output tokens, cost if billed by the API: \((.total_cost_usd // 0) * 100 | round / 100) USD" end')
 
 {
@@ -186,6 +188,7 @@ usage=$(event '.type == "result"' 'last | if . == null then empty else "\(.num_t
   echo "- Agent exit status: $agent_status (124 is the time limit)"
   echo "- Time: $minutes minutes"
   echo "- Usage: ${usage:-unknown}"
+  echo "- Reviews by a second agent: ${reviews:-unknown}"
   echo "- Loaded: ${loaded:-unknown}"
   echo "- Local directory: \`$dir\`"
   echo
