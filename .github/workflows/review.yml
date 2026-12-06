@@ -67,7 +67,9 @@ jobs:
             awk '/^## / { goal = ($0 ~ /^## Goal[[:space:]]*$/); next } goal' > "$RUNNER_TEMP/goal.md"
 
           set +e
-          (cd change && ../trusted/tools/review/review.sh "$base" HEAD "$RUNNER_TEMP/goal.md") \
+          # Nothing from the change runs: git reads its config from the runner, and the reviewer runs with
+          # --restricted and only read tools. The reviewer does not get the GitHub token.
+          (cd change && env -u GH_TOKEN ../trusted/tools/review/review.sh "$base" HEAD "$RUNNER_TEMP/goal.md") \
             > "$RUNNER_TEMP/findings.md" 2>&1
           status=$?
           set -e
