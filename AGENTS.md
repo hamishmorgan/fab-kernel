@@ -10,7 +10,7 @@ Read [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) first, an
 
 ### Trust
 
-The kernel recommends trust levels, and that only the owner approves changes to the charter. The decisions in [`kernel/charter/`](kernel/charter/README.md) give the reasons. Keep the reasons there, and not here.
+The kernel recommends trust levels, and that only the owner approves changes to the charter. The decisions `charter-first`, `trust-levels`, `protected-paths`, `merges-without-owner`, `protection-mechanism`, and `change-proposals` in [`kernel/charter/`](kernel/charter/README.md) give the reasons. Keep the reasons there, and not here.
 
 ### Portability
 

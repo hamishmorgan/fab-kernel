@@ -2,14 +2,14 @@
 
 This task syncs the charter of a fab with one kernel version. Bootstrap does it once, to make the first charter. A fab that tracks the kernel does it again for each new kernel version.
 
-The owner is not present. The result of this task is a proposal: one change to the fab that the owner reviews later, and accepts or rejects. The charter is a protected path, so the decisions of the charter apply to this task as to each change.
+The owner is not present. The result of this task is a proposal: one change to the fab that the owner reviews later, and accepts or rejects. The charter is a protected path, so the decisions about trust levels and protected paths apply to this task as to each change.
 
 ## Goal
 
 The proposal:
 
 - contains each change from the kernel version, combined with the owner's earlier changes
-- changes nothing that the owner wrote, except where the proposal shows the change
+- changes none of the owner's changes, except where the proposal shows the change
 - gives each open decision an answer from a source that the owner gave, or leaves it open
 - gives the fab the files that two decisions need: the instructions of `charter-first`, and the trust record of `trust-levels`
 - sets the `kernel` field of the charter to the kernel version

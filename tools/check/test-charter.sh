@@ -16,14 +16,20 @@ if ! out=$("$check" "$sample" 2>&1); then
   failures=$((failures + 1))
 fi
 
-# expect <expected error text> <change to make, as shell commands>
+# expect <expected error text, or "" for no error> <change to make, as shell commands>
 expect() {
   local want=$1 change=$2 out
   rm -rf "$tmp/c"
   cp -r "$sample" "$tmp/c"
   (cd "$tmp/c" && eval "$change")
   if out=$("$check" "$tmp/c" 2>&1); then
-    echo "FAIL: no error for: $change"
+    if [[ -n "$want" ]]; then
+      echo "FAIL: no error for: $change"
+      failures=$((failures + 1))
+    fi
+  elif [[ -z "$want" ]]; then
+    echo "FAIL: unexpected error for: $change"
+    echo "$out"
     failures=$((failures + 1))
   elif [[ "$out" != *"$want"* ]]; then
     echo "FAIL: expected \"$want\" for: $change"
@@ -39,6 +45,7 @@ expect "unexpected directory" 'mkdir sub'
 expect "lists unexpected target sub/x.md" 'echo "3. [X](sub/x.md)" >> README.md'
 expect "lists unexpected target README.md" 'echo "3. [Self](README.md)" >> README.md'
 expect "lists decision levels more than once" 'echo "3. [Levels](levels.md)" >> README.md'
+expect "" 'echo "See [the site](https://example.invalid), [the order](#charter), and [the notes](../notes.md)." >> README.md'
 expect "lists missing decision levels" 'rm levels.md'
 expect "not lowercase words" 'mv levels.md Levels.md && sed -i "s/levels.md/Levels.md/" README.md'
 expect "decision has frontmatter" 'sed -i "1s/^/---\nstrength: open\n---\n\n/" levels.md'

@@ -80,7 +80,7 @@ A trial bootstraps a trial fab from one kernel version, with fixed answers for t
 | Label | Use |
 | --- | --- |
 | `kernel` | Work on `kernel/`. |
-| `maintainer` | A question for the maintainer. Closed `maintainer` issues record the choices of the maintainer. |
+| `maintainer` | A question for the maintainer. Closed `maintainer` issues record the choices of the maintainer. This repository is not a fab, so these choices are not charter decisions. |
 | `trial` | A trial report: the kernel commit, how far bootstrap got, where it stopped, which parts of the kernel the agent misread, and usage. |
 | `friction` | A friction report: the gate, the blocked solution, why it seemed better, and what was done instead. |
 | `spec-gap` | Part of the kernel is unclear, contradictory, or incomplete. |
