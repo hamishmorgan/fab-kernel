@@ -8,13 +8,10 @@ The kernel: a first charter, and the tasks that build and update a fab. The kern
 
 ### Decisions
 
-A charter is a set of decisions. [`kernel/DECISIONS.md`](kernel/DECISIONS.md) defines the decision format and the strengths. When you add a decision to the kernel, choose its strength in this order:
+[`kernel/KERNEL.md`](kernel/KERNEL.md) says which decisions the kernel makes, and which it leaves open. [`kernel/DECISIONS.md`](kernel/DECISIONS.md) defines the decision format. When you add a decision to the kernel, also obey these rules:
 
-1. If a good value depends on the owner's context, the decision is open.
-2. If a strong reason that applies to most owners supports the value, the decision is recommended.
-3. Otherwise, the decision does not belong in the kernel. The fab chooses the value itself.
-
-If the value will probably change within six months, the decision is open. A fact about the environment, such as which agent harnesses are installed, is not a decision: the fab discovers it.
+- If `KERNEL.md` neither makes the decision nor leaves it open, the decision does not belong in the kernel. The fab chooses the value.
+- If the value will probably change within six months, leave the decision open. A fact about the environment, such as which agent harnesses are installed, is not a decision: the fab discovers it.
 
 ## Layout
 
@@ -48,7 +45,7 @@ Only `kernel/` is part of the kernel.
   - Put anything that belongs to a time in an issue: choices, plans, status, and trial results. If the files describe something that does not work, an issue records the gap.
 - **Clear, correct, and concise.** Write only what is important, and write it once. Each statement has one reading. Precise means correct, not concrete: "seniority is the largest scope that a person can be accountable for" is abstract but precise. A vague statement has more than one reading. Do not write one.
 - **Broad first, and define before use.** In every document, section, list, and table, and in code, put the broadest and most important concepts first. Refer only to concepts that the reader already knows. A plain introduction at first use is sufficient. A table of terms can be at the end of a document, and its rows also go broad first.
-- **One term for each concept, and one concept for each term.** Use the terms in [`kernel/TERMS.md`](kernel/TERMS.md) and in [Terms](#terms). Add a term in the pull request that first uses it.
+- **One term for each concept, and one concept for each term.** Define a core concept once, in [`kernel/KERNEL.md`](kernel/KERNEL.md), or for this repository in [Terms](#terms). Define a specific term once, in the file where it first matters. Do not define a word that has its ordinary meaning.
 - **A `README.md` in each directory where a reader can ask "what is all this?".** It says what the directory contains. Instructions and other subjects go in other files.
 - **Do not record what a reader can find again by looking**, for example which tools are installed. Such a record becomes wrong when the facts change, and nothing tells the reader.
 - **Small files with one subject each.** When several agents change the same tree at the same time, small files rarely conflict, and a long shared file conflicts often.
@@ -89,7 +86,7 @@ A trial bootstraps a trial fab from one kernel version, with fixed answers for t
 
 ## Terms
 
-[`kernel/TERMS.md`](kernel/TERMS.md) defines the terms of the kernel. This repository also uses these terms:
+[`kernel/KERNEL.md`](kernel/KERNEL.md) defines the core concepts of the kernel. This repository also uses these terms:
 
 | Term | Meaning |
 | --- | --- |
