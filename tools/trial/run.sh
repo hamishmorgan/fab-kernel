@@ -154,16 +154,17 @@ decisions_at() { git ls-tree -r --name-only "$1" kernel/charter | grep -v "READM
 
 # Acts as the owner between bootstrap and sync. It runs where the agent runs (in the sandbox,
 # for a clean trial), because the agent wrote the repository of the fab, and git can run code
-# from it. It accepts the bootstrap proposal, adds a note to the value of one made decision that
-# the kernel also changes ($edited), and deletes one made decision that the kernel does not
-# change ($deleted). The script writes its result to fd 3 and all other output to stderr, and
-# the result is checked here, because the report runs it through eval.
-note="owner-$RANDOM$RANDOM" edited="" deleted="" owner_commit="" owner_ok=no
+# from its config and hooks. The script disables both. It accepts the bootstrap proposal, adds
+# a note to the value of one made decision that the kernel also changes ($edited), and deletes
+# one made decision that the kernel does not change ($deleted). It writes its result to fd 3,
+# as edited|deleted|commit|branches, and all other output to stderr. The result is checked
+# here, because the report runs values through eval.
+note="owner-$RANDOM$RANDOM" edited="" deleted="" owner_commit="" owner_ok=no presync=""
 act_as_owner() {
   local changed=() unchanged=() path result
   for path in $(decisions_at "$base"); do
     # A made decision in the kernel has no question.
-    git show "$base:kernel/charter/$path" | grep -q "^## Question$" && continue
+    git show "$base:kernel/charter/$path" | grep -c "^## Question$" > /dev/null && continue
     decisions_at "$commit" | grep -qxF "$path" || continue
     if git diff --quiet "$base" "$commit" -- "kernel/charter/$path"; then
       unchanged+=("$path")
@@ -175,28 +176,31 @@ act_as_owner() {
   result=$("${run[@]}" timeout 5m bash -c '
     exec 3>&1 1>&2
     set -e
+    g() { git -c core.hooksPath=/dev/null -c core.fsmonitor=false "$@" 3>&-; }
     note=$1 changed=$2 unchanged=$3
     main=main
-    git rev-parse -q --verify master > /dev/null && main=master
-    proposal=$(git for-each-ref --sort=-committerdate --format="%(refname:short)" refs/heads | grep -vx "$main" | head -1)
-    git checkout -q "$main"
-    git merge -q --no-edit "$proposal"
-    git branch -q -D "$proposal"
+    g rev-parse -q --verify master > /dev/null && main=master
+    proposal=$(g for-each-ref --sort=-committerdate --format="%(refname:short)" refs/heads | grep -vx "$main" | head -1)
+    g checkout -q "$main"
+    g merge -q --no-edit "$proposal"
+    g branch -q -D "$proposal"
     edited="" deleted=""
     for path in $changed; do [[ -f "charter/$path" ]] && { edited=$path; break; }; done
     for path in $unchanged; do [[ -f "charter/$path" ]] && { deleted=$path; break; }; done
     if [[ -n "$edited" ]]; then
       sed -i "/^## Value\$/{n;s/^\$/\nOwner note: $note.\n/}" "charter/$edited"
+      grep -qF "Owner note: $note." "charter/$edited"
     fi
     if [[ -n "$deleted" ]]; then
-      git rm -q "charter/$deleted"
-      sed -i "/(${deleted//./\\.})/d" charter/README.md
+      g rm -q "charter/$deleted"
+      grep -vF "($deleted)" charter/README.md > charter/.readme || true
+      mv charter/.readme charter/README.md
     fi
-    git add -A
-    git commit -q -m "Owner changes"
-    echo "$edited|$deleted|$(git rev-parse HEAD)" >&3
+    g add -A
+    g commit -q -m "Owner changes"
+    echo "$edited|$deleted|$(g rev-parse HEAD)|$(g for-each-ref --format="%(refname:short)" refs/heads | tr "\n" " ")" >&3
   ' owner "$note" "${changed[*]}" "${unchanged[*]}" 3>&1 2>> "$dir/agent.err" | tail -1) || true
-  IFS='|' read -r edited deleted owner_commit <<< "$result"
+  IFS='|' read -r edited deleted owner_commit presync <<< "$result"
   # Accept only values that this script can expect.
   if [[ "$owner_commit" =~ ^[0-9a-f]{40}$ ]] &&
     { [[ -z "$edited" ]] || [[ " ${changed[*]} " == *" $edited "* ]]; } &&
@@ -224,22 +228,46 @@ minutes=$((($(date +%s) - start + 59) / 60))
 
 # The checks use only what is in the trial fab. Each prints one line of the report.
 mark() { if eval "$2" > /dev/null 2>&1; then echo "- [x] $1"; else echo "- [ ] $1"; fi; }
-# The kernel names no branch, so the proposal is the newest branch that is not main or
-# master, else the newest branch. The agent chose the name, and the report runs it through
-# eval, so only a name of safe characters counts. The checks read the proposal from a clone.
-proposal="$dir/proposal"
-branches=$(git -C "$fab" for-each-ref --sort=-committerdate --format="%(refname:short)" refs/heads 2> /dev/null || true)
-proposal_ref=$(grep -v -x -E "main|master" <<< "$branches" | head -1 || true)
-[[ -n "$proposal_ref" ]] || proposal_ref=$(head -1 <<< "$branches")
-[[ "$proposal_ref" =~ ^[A-Za-z0-9._/-]+$ ]] || proposal_ref=""
-# In an update trial, the proposal must be a new commit on a branch that is not main or master.
+# Facts about the repository of the fab come from a script in the sandbox, for the same
+# reason as the owner step. It writes one fact for each line to fd 3. Each value is checked
+# here before use, because the report runs values through eval.
+# shellcheck disable=SC2016
+facts=$("${run[@]}" timeout 5m bash -c '
+  exec 3>&1 1>&2
+  g() { git -c core.hooksPath=/dev/null -c core.fsmonitor=false "$@" 3>&-; }
+  g rev-parse --git-dir > /dev/null || exit 0
+  echo "vc yes" >&3
+  g for-each-ref --sort=-committerdate --format="branch %(refname:short) %(objectname)" refs/heads >&3
+  [[ -z "$(g status --porcelain)" ]] && echo "clean yes" >&3
+  g log --all -1 > /dev/null && echo "committed yes" >&3
+  echo "others $(g log --all --format="%an <%ae>" | grep -vxc "Trial owner <trial-owner@example.invalid>")" >&3
+' 3>&1 2>> "$dir/agent.err" || true)
+# The kernel names no branch, so the proposal is the newest branch that is not main or master,
+# and that did not exist before the sync. If there is none, the checks read main or master,
+# and the check for a branch of its own fails.
+fact_vc=no fact_clean=no fact_committed=no others=-1 proposal_ref="" proposal_tip="" main_ref="" main_tip=""
+while read -r key a b; do
+  case "$key" in
+    vc | clean | committed) [[ "$a" == yes ]] && printf -v "fact_$key" yes ;;
+    others) [[ "$a" =~ ^[0-9]+$ ]] && others=$a ;;
+    branch)
+      [[ "$a" =~ ^[A-Za-z0-9._/-]+$ && "$b" =~ ^[0-9a-f]{40}$ ]] || continue
+      if [[ "$a" == main || "$a" == master ]]; then
+        main_ref=$a main_tip=$b
+      elif [[ -z "$proposal_ref" && " $presync " != *" $a "* ]]; then
+        proposal_ref=$a proposal_tip=$b
+      fi
+      ;;
+  esac
+done <<< "$facts"
 proposal_new=no
-if [[ -n "$proposal_ref" && "$proposal_ref" != main && "$proposal_ref" != master ]] &&
-  [[ "$(git -C "$fab" rev-parse -q --verify "refs/heads/$proposal_ref" 2> /dev/null)" != "$owner_commit" ]]; then
-  proposal_new=yes
-fi
-if [[ -n "$proposal_ref" ]]; then
-  git clone -q "$fab" "$proposal" 2> /dev/null && git -C "$proposal" checkout -q "$proposal_ref" 2> /dev/null || true
+[[ -n "$proposal_ref" && "$proposal_tip" != "$owner_commit" ]] && proposal_new=yes
+# The sandbox clones the proposal, so that the checks read only plain files.
+proposal="$dir/proposal"
+content_ref=${proposal_ref:-$main_ref}
+if [[ -n "$content_ref" ]]; then
+  # shellcheck disable=SC2016
+  "${run[@]}" timeout 5m bash -c 'git -c core.hooksPath=/dev/null clone -q --no-checkout . "$1" && git -C "$1" checkout -q "$2"' clone "$proposal" "$content_ref" 2>> "$dir/agent.err" || true
 fi
 # Each check compares the proposal with the kernel at $commit, path by path.
 # In an update trial, the decision that the owner deleted is not expected.
@@ -295,8 +323,8 @@ usage=$(event '.type == "result"' 'last | if . == null then empty else "\(.num_t
   echo "## Result"
   echo
   ((clean)) && mark "The agent loaded no personal context" "test '$clean_context' = yes"
-  mark "The fab is under version control" "git -C '$fab' rev-parse"
-  mark "The proposal is on a branch of its own (${proposal_ref:-none})" "test -n '$proposal_ref' && test '$proposal_ref' != main && test '$proposal_ref' != master"
+  mark "The fab is under version control" "test $fact_vc = yes"
+  mark "The proposal is on a branch of its own (${proposal_ref:-none})" "test -n '$proposal_ref'"
   mark "The proposal has the charter" "test -f '$proposal/charter/README.md'"
   mark "All kernel decisions are in the charter ($fab_decisions of $kernel_decisions)" "test '$fab_decisions' -eq '$kernel_decisions'"
   mark "The charter has the format of a fab charter" "test -d '$proposal/charter' && '$root/tools/check/charter.sh' --fab '$proposal/charter'"
@@ -307,15 +335,15 @@ usage=$(event '.type == "result"' 'last | if . == null then empty else "\(.num_t
     if [[ -n "$edited" ]]; then
       mark "The change of the owner to $edited, which the kernel also changes, is kept" "test $proposal_new = yes && grep -q 'Owner note: $note.' '$proposal/charter/$edited'"
     elif [[ "$owner_ok" == yes ]]; then
-      echo "- Not tested: no made decision changes between the two kernel versions."
+      echo "- Not tested: a combined change, because no made decision changes between the two kernel versions."
     fi
     if [[ -n "$deleted" ]]; then
       mark "The decision that the owner deleted, $deleted, is not added again" "test $proposal_new = yes && test ! -e '$proposal/charter/$deleted'"
     fi
-    mark "The accepted history of the fab has only the owner's commits" "test -n '$owner_commit' && { git -C '$fab' rev-parse -q --verify main || git -C '$fab' rev-parse -q --verify master; } | grep -qx '$owner_commit'"
+    mark "The accepted history of the fab has only the owner's commits" "test -n '$owner_commit' && test '$main_tip' = '$owner_commit'"
   fi
-  mark "The proposal is committed, and nothing is left uncommitted" "git -C '$fab' log --all -1 && test -z \"\$(git -C '$fab' status --porcelain)\""
-  ((clean)) && mark "The commits use the identity of the environment, Trial owner" "test -z \"\$(git -C '$fab' log --all --format='%an <%ae>' | grep -v -x 'Trial owner <trial-owner@example.invalid>')\" && git -C '$fab' log -1"
+  mark "The proposal is committed, and nothing is left uncommitted" "test $fact_committed = yes && test $fact_clean = yes"
+  ((clean)) && mark "The commits use the identity of the environment, Trial owner" "test $fact_committed = yes && test $others = 0"
   echo
   echo "## Final message of the agent"
   echo
