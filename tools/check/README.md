@@ -9,6 +9,6 @@ Each check is an indicator. If a check blocks a change that it should not block,
 | [`all.sh`](all.sh) | Runs all the checks. It also runs markdown lint, the link check, shellcheck, and gitleaks over the full git history. |
 | [`kernel-structure.sh`](kernel-structure.sh) | Checks that `kernel/` contains only markdown files, and no agent instruction files. |
 | [`evergreen.sh`](evergreen.sh) | Checks for words that mark status or time. It ignores text in double quotes or backticks. |
-| [`charter.sh`](charter.sh) | Checks a charter against the format in `kernel/CLAUSES.md`. |
+| [`charter.sh`](charter.sh) | Checks a charter against the format in `kernel/DECISIONS.md`. |
 | [`test-charter.sh`](test-charter.sh) | Tests `charter.sh`. |
 | [`testdata/`](testdata/README.md) | Data for the tests. |

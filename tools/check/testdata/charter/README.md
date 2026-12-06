@@ -1,3 +1,4 @@
 # Charter
 
-1. [Trust](trust/README.md)
+1. [Levels](levels.md)
+2. [Mechanism](mechanism.md)

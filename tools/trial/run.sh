@@ -149,10 +149,10 @@ kernel_paths=$(git ls-tree -r --name-only "$commit" kernel/charter | grep -v "RE
 open_paths=$(git grep -l "^## Question$" "$commit" -- kernel/charter | sed "s|^$commit:kernel/charter/||")
 # Succeeds if the file has a Value section with content.
 has_value() { awk '/^#+ / { s = ($0 == "## Value"); next } s && NF { found = 1 } END { exit !found }' "$1" 2> /dev/null; }
-kernel_clauses=0 fab_clauses=0 open_total=0 open_answered=0
+kernel_decisions=0 fab_decisions=0 open_total=0 open_answered=0
 for path in $kernel_paths; do
-  kernel_clauses=$((kernel_clauses + 1))
-  if [[ -f "$proposal/charter/$path" ]]; then fab_clauses=$((fab_clauses + 1)); fi
+  kernel_decisions=$((kernel_decisions + 1))
+  if [[ -f "$proposal/charter/$path" ]]; then fab_decisions=$((fab_decisions + 1)); fi
 done
 for path in $open_paths; do
   open_total=$((open_total + 1))
@@ -199,9 +199,9 @@ usage=$(event '.type == "result"' 'last | if . == null then empty else "\(.num_t
   mark "The fab is under version control" "git -C '$fab' rev-parse"
   mark "The proposal is on a branch of its own (${proposal_ref:-none})" "test -n '$proposal_ref' && test '$proposal_ref' != main && test '$proposal_ref' != master"
   mark "The proposal has the charter" "test -f '$proposal/charter/README.md'"
-  mark "All kernel clauses are in the charter ($fab_clauses of $kernel_clauses)" "test '$fab_clauses' -eq '$kernel_clauses'"
+  mark "All kernel decisions are in the charter ($fab_decisions of $kernel_decisions)" "test '$fab_decisions' -eq '$kernel_decisions'"
   mark "The charter has the format of a fab charter" "test -d '$proposal/charter' && '$root/tools/check/charter.sh' --fab '$proposal/charter'"
-  mark "All open clauses have an answer ($open_answered of $open_total)" "test '$open_answered' -eq '$open_total'"
+  mark "All open decisions have an answer ($open_answered of $open_total)" "test '$open_answered' -eq '$open_total'"
   mark "The charter records the kernel version $short" "test '$versions_ok' = yes"
   mark "The proposal is committed, and nothing is left uncommitted" "git -C '$fab' log --all -1 && test -z \"\$(git -C '$fab' status --porcelain)\""
   ((clean)) && mark "The commits use the identity of the environment, Trial owner" "test -z \"\$(git -C '$fab' log --all --format='%an <%ae>' | grep -v -x 'Trial owner <trial-owner@example.invalid>')\" && git -C '$fab' log -1"

@@ -5,18 +5,17 @@ The kernel uses these terms, with these meanings only. The most important terms 
 | Term | Meaning |
 | --- | --- |
 | fab | A software factory: agents that build and maintain software projects. |
-| owner | The person who owns a fab and makes its decisions. |
+| owner | The person who controls a fab, including its charter. |
 | project | A codebase that a fab builds and maintains. The fab is one of its own projects. |
 | kernel | The documents that each fab starts from: a first charter, and the tasks that build and update a fab. |
 | task | A procedure in the kernel, in one file. |
 | bootstrap | The task that builds a new fab from the kernel. |
-| sync | The task that updates the charter of a fab to a kernel version, and keeps the owner's decisions. |
-| charter | The principles and decisions of one fab. It lives in the fab, the owner controls it, and it is the main source of trust in the fab. |
-| clause | The smallest unit of a charter: one principle or one decision. [`CLAUSES.md`](CLAUSES.md) defines the format. |
-| strength | Who makes the decision of a kernel clause: the owner (open) or the kernel (recommended). |
-| area | A group of related clauses: one directory in a charter. |
-| indicator | A concrete signal that usually agrees with the value of a clause. It is evidence only. |
-| approval | A recorded decision that a change can merge. |
+| sync | The task that updates the charter of a fab to a kernel version, and keeps the owner's changes. |
+| charter | The decisions of one fab. It lives in the fab, the owner controls it, and it is the main source of trust in the fab. |
+| decision | One topic of a fab, with a value that the fab obeys and the reason for that value. An open decision has no value until the owner answers it. A charter is a set of decisions. [`DECISIONS.md`](DECISIONS.md) defines the format. |
+| strength | Who gives the value of a kernel decision: the owner (open) or the kernel (recommended). |
+| indicator | A concrete signal that usually agrees with the value of a decision. It is evidence only. |
+| approval | A record that a person or agent agrees that a change can merge. |
 | friction | The cost that a check or an approval adds to a change. |
 | gate | A check that a change must pass, for example tests, lint, or a review. |
 | review | A check of a change against its goal, by an agent or a person that did not make the change. |
