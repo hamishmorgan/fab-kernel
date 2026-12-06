@@ -46,6 +46,6 @@ The change from base to new is what the kernel changed. The change from base to 
    - each answer that you found, with its source
    - each open decision, with its question and its factors
    - each change to the files from step 3
-   - each review finding that remains, or why no review was done
+   - who started the reviews, and each finding of the last review, or why no review was done
 
 The owner can change the proposal before accepting it, for example to answer an open decision, or to reject one change. The `kernel` field names the new version also when the owner rejects changes, so that the next sync does not propose them again.

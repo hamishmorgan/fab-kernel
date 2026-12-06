@@ -1,0 +1,116 @@
+# The review that the decision independent-review describes. See tools/review/README.md.
+name: Review
+
+on:
+  workflow_run:
+    workflows: [Checks]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    # No pull request for a branch of a fork. See tools/review/README.md.
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.pull_requests[0] != null
+    # Holds the token, for main only. See tools/review/README.md.
+    environment: review
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # To post the findings, and to add the label blocked.
+      pull-requests: write
+      issues: write
+      # To set the commit status.
+      statuses: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+      HEAD: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      # The review code, from the default branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: trusted
+          persist-credentials: false
+      # The change. The reviewer reads it, and nothing from it runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: change
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: npm install --global @anthropic-ai/claude-code@2.1.337
+      - name: Review
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          set_status() {
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state="$1" -f context=Review \
+              -f description="$2" -f target_url="$url" > /dev/null
+          }
+          # A run for an older push stops: the run for the newest push reviews the pull request. Runs do
+          # not cancel each other, because a run for an older push can start last.
+          is_head() { [[ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .head.sha)" == "$HEAD" ]]; }
+          if ! is_head; then
+            echo "$HEAD is no longer the head of the pull request."
+            exit 0
+          fi
+          set_status pending "Running"
+          if [[ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]]; then
+            set_status error "No token for the reviewer"
+            exit 1
+          fi
+          # Text from the pull request stays in files, and never goes into this script.
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$RUNNER_TEMP/pr.json"
+          base=$(jq -r .base.sha "$RUNNER_TEMP/pr.json")
+          # Only the "## Goal" section. See tools/review/README.md.
+          jq -r '.body // ""' "$RUNNER_TEMP/pr.json" |
+            awk '/^## / { goal = ($0 ~ /^## Goal[[:space:]]*$/); next } goal' > "$RUNNER_TEMP/goal.md"
+
+          set +e
+          # Nothing from the change runs: git reads its config from the runner, and the reviewer runs with
+          # --restricted and only read tools. The reviewer does not get the GitHub token.
+          (cd change && env -u GH_TOKEN ../trusted/tools/review/review.sh "$base" HEAD "$RUNNER_TEMP/goal.md") \
+            > "$RUNNER_TEMP/findings.md" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/findings.md"
+          if ! is_head; then
+            echo "A newer push arrived during the review. Its own run reviews it."
+            exit 0
+          fi
+          case $status in
+            0) result=clean ;;
+            1) result=blocking ;;
+            *) result=error ;;
+          esac
+
+          {
+            echo "<!-- fab-review: $result -->"
+            echo "## Review of ${HEAD:0:7}: $result"
+            echo
+            cat "$RUNNER_TEMP/findings.md"
+          } > "$RUNNER_TEMP/comment.md"
+          gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
+
+          case $result in
+            clean) set_status success "No blocking findings" ;;
+            error) set_status error "The review did not finish. See the comment." ;;
+            blocking)
+              # One comment for each review. Only the start of a comment counts, because findings can quote
+              # the marker.
+              reviews=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+                --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- fab-review: blocking -->"))) | .id' |
+                wc -l)
+              set_status failure "Blocking findings in $reviews review(s)"
+              if ((reviews >= 5)); then
+                gh pr edit "$PR" --add-label blocked
+              fi
+              ;;
+          esac
+          exit "$status"

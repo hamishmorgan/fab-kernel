@@ -19,7 +19,7 @@ The kernel: a first charter, and the tasks that build and update a fab.
 | --- | --- |
 | `kernel/` | The kernel. |
 | `tools/` | Tools for work on the kernel, for example the checks and the trial harness. |
-| `.github/` | Issue templates and repository settings. |
+| `.github/` | The workflows that run the checks and the review. |
 | `.githooks/` | Git hooks, for example the secret check before each commit. |
 | `*.md` in the root | Documents for work on the kernel. |
 | `LICENSE` | The license of the repository: MIT. |
@@ -55,8 +55,8 @@ The kernel: a first charter, and the tasks that build and update a fab.
 1. Start from an issue. A change that does not change meaning, such as a typo fix, can go directly to a pull request.
 2. Keep one topic in each branch and pull request.
 3. Run `tools/check/all.sh` before you push. [`tools/check/README.md`](tools/check/README.md) describes the checks.
-4. Explain the change in the pull request description. Keep the description correct until the merge.
-5. Before you open the pull request, get the review that [`independent-review`](kernel/charter/independent-review.md) describes, of the change and its description. One reviewer does not check every aspect at once, so use at least two reviewers, and give each one lens: one aspect to check, for example the length of the text, or the scope of the kernel. The reviewers work in parallel, to save time. The [review checklist](AGENTS.md#review-checklist) is one lens, and at least one reviewer has it. All the reviewers of one version of the change make one review. A reviewer checks the text that is there, and can miss what a removal lost. So if the change removes text, a reviewer in the same review checks that nothing needed is lost. If a fix removes text, a reviewer in the next review checks this. If no review follows, record the removal with the findings that remain. Put each finding that remains in the pull request description.
+4. Explain the change in the pull request description. Start it with a `## Goal` section: what the change must do, without your conclusions. Keep the description correct until the merge.
+5. The review that [`independent-review`](kernel/charter/independent-review.md) describes runs for each push, after the checks. [`tools/review/`](tools/review/README.md) describes it. The pull request merges only after a review of its last push has no blocking findings, or when the maintainer accepts it. You can move a finding that does not block to an issue. If you do not agree with a finding, write your reason in the change, not only in a comment on the pull request.
 6. Only the maintainer merges. Agents and fabs open issues and pull requests.
 7. Each commit on `main` is a complete, reviewed kernel version. The repository allows only squash merges, and the pull request title and description become the commit message.
 
@@ -82,6 +82,7 @@ A trial bootstraps a trial fab from one kernel version, with fixed answers for t
 | `spec-gap` | Part of the kernel is unclear, contradictory, or incomplete. |
 | `policy` | A change to a decision about gates, risk, or trust, in either direction. |
 | `tooling` | Work on `tools/` or on repository setup. |
+| `blocked` | A pull request with blocking findings in five reviews. The maintainer decides. |
 
 ## Terms
 
